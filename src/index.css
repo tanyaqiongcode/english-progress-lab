@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  @apply bg-page text-ink font-sans antialiased;
+  font-feature-settings: "tnum"; /* 数字等宽，评分对齐更整齐 */
+}
+
+/* 打印 / 存为 PDF：只输出报告内容 */
+@media print {
+  body {
+    background: #fff;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+}
+
+/* 细横向进度条（还原截图的低饱和蓝风格） */
+.scorebar {
+  @apply h-[3px] w-full rounded-full bg-line overflow-hidden;
+}
+.scorebar > span {
+  @apply block h-full rounded-full bg-accent transition-[width] duration-500;
+}
+
+/* 大号数字 */
+.big-number {
+  @apply font-bold tracking-tight leading-none;
+  font-variant-numeric: lining-nums;
+}
+
+:focus-visible {
+  @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-page;
+}

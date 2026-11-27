@@ -1,0 +1,38 @@
+{
+  "name": "english-progress-lab",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "English Progress Lab — AI 英语听说训练与能力评估平台（local-first，V1.0 MVP）",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "smoke": "node scripts/smoke-test.mjs http://localhost:4173"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.26.2",
+    "recharts": "^2.12.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/qrcode": "^1.5.5",
+    "@types/react": "^18.3.11",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.2",
+    "autoprefixer": "^10.4.20",
+    "globals": "^17.14.0",
+    "playwright": "^1.47.2",
+    "postcss": "^8.4.47",
+    "tailwindcss": "^3.4.13",
+    "typescript": "^5.6.3",
+    "typescript-eslint": "^8.74.0",
+    "vite": "^5.4.9",
+    "vitest": "^2.1.2"
+  }
+}

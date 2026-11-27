@@ -1,0 +1,250 @@
+/**
+ * 历史报告：列表 + 单条详情。
+ * 导出均为真实功能：复制文本 / 打印存 PDF / Word(.doc) / PNG 评分卡 / 分享卡页。
+ */
+
+import { useMemo, useState } from "react";
+import { Link, useNavigate, useParams } from "react-router-dom";
+import { useStore } from "../store";
+import { useLang } from "../lib/i18n";
+import { RUBRIC_VERSION, type AssessmentRecord } from "../lib/types";
+import { ieltsSpeakingDisplay } from "../lib/scoring";
+import { buildTextReport, exportWord, limitationsOf } from "../lib/report";
+import { DimensionRows, OverallPanel } from "../components/ScoreDisplay";
+import { Badge, Button, Card, EmptyState, SectionTitle } from "../components/ui";
+
+const ASSIST_KEY: Record<string, string> = {
+  independent: "commonIndependent",
+  assisted: "commonAssisted",
+  reading_aloud: "commonReadingAloud",
+  immediate_repetition: "commonImmediateRep",
+  delayed_recall: "commonDelayedRecall",
+};
+
+const TYPE_KEY: Record<string, string> = {
+  baseline: "commonBaseline",
+  midpoint: "commonMidpoint",
+  final: "commonFinal",
+  practice: "commonPractice",
+};
+
+export default function Reports() {
+  const { records, deleteRecord } = useStore();
+  const { t, lang } = useLang();
+  const { id } = useParams();
+  const navigate = useNavigate();
+  const [copied, setCopied] = useState(false);
+
+  const sorted = useMemo(
+    () => [...records].sort((a, b) => (b.assessmentDate + b.createdAt).localeCompare(a.assessmentDate + a.createdAt)),
+    [records]
+  );
+  const current: AssessmentRecord | null = id ? (sorted.find((r) => r.id === id) ?? null) : null;
+
+  async function copyReport(r: AssessmentRecord) {
+    const text = buildTextReport(r, lang);
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+    }
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 3000);
+  }
+
+  if (records.length === 0) {
+    return (
+      <div className="space-y-5">
+        <h1 className="text-2xl font-bold text-ink">{t("rpTitle")}</h1>
+        <EmptyState
+          title={t("rpEmpty")}
+          body={t("dashEmptyBody")}
+          actions={
+            <Link to="/assessment">
+              <Button>{t("dashStartBaseline")}</Button>
+            </Link>
+          }
+        />
+      </div>
+    );
+  }
+
+  if (!current) {
+    return (
+      <div className="space-y-5">
+        <h1 className="text-2xl font-bold text-ink">{t("rpTitle")}</h1>
+        <ul className="space-y-2.5">
+          {sorted.map((r) => (
+            <li key={r.id}>
+              <Link
+                to={`/reports/${r.id}`}
+                className="block rounded-card border border-line bg-card p-4 transition-colors hover:border-accent"
+              >
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <span className="text-sm text-ink">
+                    {r.assessmentDate}
+                    <span className="ml-2 text-xs text-ink2">
+                      {t(TYPE_KEY[r.assessmentType] ?? "commonPractice")} · {t(ASSIST_KEY[r.assistanceStatus] ?? "commonIndependent")}
+                      {r.trainingDay ? ` · ${t("commonDay", { n: r.trainingDay })}/14` : ""}
+                    </span>
+                  </span>
+                  <span className="flex items-center gap-2">
+                    {r.isDemo ? <Badge tone="warn">{t("commonDemo")}</Badge> : null}
+                    <span className="big-number text-xl text-ink">
+                      {r.overall !== null ? r.overall.toFixed(1) : "–"}
+                      <span className="text-xs font-normal text-ink2">/100</span>
+                    </span>
+                  </span>
+                </div>
+                <div className="scorebar mt-2.5">
+                  <span style={{ width: `${r.overall ?? 0}%` }} />
+                </div>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    );
+  }
+
+  const r = current;
+  const ielts = ieltsSpeakingDisplay(r.ieltsSpeaking);
+  const limits = limitationsOf(r, lang);
+
+  return (
+    <div className="space-y-5">
+      <div className="flex items-center justify-between gap-2 no-print">
+        <button type="button" onClick={() => navigate("/reports")} className="text-sm text-accent">
+          ← {t("rpTitle")}
+        </button>
+        <Button
+          variant="danger"
+          className="!px-3 !py-1.5 text-xs"
+          onClick={() => {
+            if (window.confirm(t("rpDeleteConfirm"))) {
+              deleteRecord(r.id);
+              navigate("/reports");
+            }
+          }}
+        >
+          {t("commonDelete")}
+        </Button>
+      </div>
+
+      <div>
+        <h1 className="text-xl font-bold text-ink sm:text-2xl">{t("rpDailyReview")}</h1>
+        <p className="mt-1 text-sm text-ink2">
+          {r.assessmentDate} · {t(TYPE_KEY[r.assessmentType] ?? "commonPractice")} · {t(ASSIST_KEY[r.assistanceStatus] ?? "commonIndependent")}
+          {r.trainingDay ? ` · ${t("commonDayOf14", { n: r.trainingDay })}` : ""} · rubric v{r.rubricVersion}
+          {r.practiceMinutes ? ` · ${r.practiceMinutes} ${t("commonMinutes")}` : ""}
+        </p>
+        {r.isDemo ? (
+          <div className="mt-2">
+            <Badge tone="warn">{t("commonDemo")}</Badge>
+          </div>
+        ) : null}
+      </div>
+
+      <OverallPanel record={r} delta={null} scoreLabel={t("dashFinalScore")} />
+
+      <Card className="px-5 py-2 sm:px-7">
+        <DimensionRows record={r} />
+      </Card>
+
+      {ielts.label ? (
+        <Card className="p-5">
+          <SectionTitle>{t("rpIelts")}</SectionTitle>
+          <p className="big-number text-3xl text-ink">
+            {ielts.label}
+            {!ielts.complete ? <span className="ml-2 align-middle text-xs font-normal text-ink2">{t("dashProvisional")}</span> : null}
+          </p>
+          <p className="mt-1 text-xs text-ink2">{t("disclaimerIelts")}</p>
+        </Card>
+      ) : null}
+
+      {r.ieltsListening ? (
+        <Card className="p-5">
+          <SectionTitle>{t("rpListening")}</SectionTitle>
+          <p className="text-sm text-ink">
+            {r.ieltsListening.correct}/40 → <span className="font-semibold">band {r.ieltsListening.band.toFixed(1)}</span>
+            <span className="ml-2 text-xs text-ink2">({t("rpLimitationManual")})</span>
+          </p>
+        </Card>
+      ) : null}
+
+      <div className="grid gap-5 md:grid-cols-2">
+        {r.strengths.length > 0 ? (
+          <Card className="p-5">
+            <SectionTitle>{t("rpStrengths")}</SectionTitle>
+            <ul className="list-inside list-disc space-y-1 text-sm text-ink">
+              {r.strengths.map((s, i) => <li key={i}>{s}</li>)}
+            </ul>
+          </Card>
+        ) : null}
+        {r.weaknesses.length > 0 ? (
+          <Card className="p-5">
+            <SectionTitle>{t("rpWeaknesses")}</SectionTitle>
+            <ul className="list-inside list-disc space-y-1 text-sm text-ink">
+              {r.weaknesses.map((s, i) => <li key={i}>{s}</li>)}
+            </ul>
+          </Card>
+        ) : null}
+        {r.grammarCorrections.length > 0 ? (
+          <Card className="p-5">
+            <SectionTitle>{t("rpCorrections")}</SectionTitle>
+            <ul className="space-y-1 text-sm text-ink">
+              {r.grammarCorrections.map((s, i) => <li key={i}>{s}</li>)}
+            </ul>
+          </Card>
+        ) : null}
+        {r.vocabularyRecommendations.length > 0 ? (
+          <Card className="p-5">
+            <SectionTitle>{t("rpVocab")}</SectionTitle>
+            <ul className="space-y-1 text-sm text-ink">
+              {r.vocabularyRecommendations.map((s, i) => <li key={i}>{s}</li>)}
+            </ul>
+          </Card>
+        ) : null}
+      </div>
+
+      {r.notes ? (
+        <Card className="p-5">
+          <SectionTitle>{t("asNotes")}</SectionTitle>
+          <p className="text-sm leading-relaxed text-ink2">{r.notes}</p>
+        </Card>
+      ) : null}
+
+      {limits.length > 0 ? (
+        <Card className="border-warn/30 p-5">
+          <SectionTitle>{t("rpLimitations")}</SectionTitle>
+          <ul className="list-inside list-disc space-y-1 text-sm text-warn">
+            {limits.map((s, i) => <li key={i}>{s}</li>)}
+          </ul>
+        </Card>
+      ) : null}
+
+      <Card className="p-5 no-print">
+        <SectionTitle hint={`rubric v${RUBRIC_VERSION}`}>Export</SectionTitle>
+        <div className="flex flex-wrap gap-2.5">
+          <Button variant="ghost" onClick={() => copyReport(r)}>
+            {copied ? t("commonCopied") + " ✓" : t("rpCopyReport")}
+          </Button>
+          <Button variant="ghost" onClick={() => window.print()}>
+            {t("rpPrintPdf")}
+          </Button>
+          <Button variant="ghost" onClick={() => exportWord(r, lang)}>
+            {t("rpExportWord")}
+          </Button>
+          <Link to="/card">
+            <Button variant="ghost">{t("rpExportPng")} / {t("rpShareCard")}</Button>
+          </Link>
+        </div>
+      </Card>
+    </div>
+  );
+}

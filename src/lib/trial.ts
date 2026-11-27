@@ -1,0 +1,108 @@
+/**
+ * 14 天英语进阶实验：训练日计算、阶段划分、每日日程按时长版本缩放。
+ * 用户从任意日期开始自己的 Day 1，不绑定固定日历日期。
+ */
+
+import type { TrialConfig } from "./types";
+
+export interface PhaseInfo {
+  day: number;
+  phase: "baseline" | "targeted" | "midpoint" | "adaptive" | "final";
+  phaseEn: string;
+  phaseZh: string;
+}
+
+export function phaseOf(day: number): Omit<PhaseInfo, "day"> {
+  if (day === 1) return { phase: "baseline", phaseEn: "Baseline Assessment", phaseZh: "基线测评" };
+  if (day <= 6) return { phase: "targeted", phaseEn: "Targeted Training", phaseZh: "定向训练" };
+  if (day === 7) return { phase: "midpoint", phaseEn: "Midpoint Assessment", phaseZh: "中期测评" };
+  if (day <= 13) return { phase: "adaptive", phaseEn: "Adaptive Training", phaseZh: "自适应训练" };
+  return { phase: "final", phaseEn: "Final Assessment", phaseZh: "最终测评" };
+}
+
+/** 今天是 Day 几？1–14；未开始返回 null；已超过 14 天返回 14（完成态由 UI 判断） */
+export function currentTrainingDay(trial: TrialConfig, today = new Date()): number | null {
+  if (!trial.joined || !trial.startDate) return null;
+  const start = parseLocalDate(trial.startDate);
+  if (!start) return null;
+  const startMid = new Date(start.getFullYear(), start.getMonth(), start.getDate());
+  const todayMid = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+  const diffDays = Math.round((todayMid.getTime() - startMid.getTime()) / 86400000);
+  if (diffDays < 0) return null;
+  return Math.min(14, diffDays + 1);
+}
+
+export function trainingDayOnDate(trial: TrialConfig, dateStr: string): number | null {
+  if (!trial.joined || !trial.startDate) return null;
+  const start = parseLocalDate(trial.startDate);
+  const d = parseLocalDate(dateStr);
+  if (!start || !d) return null;
+  const diffDays = Math.round(
+    (new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime() -
+      new Date(start.getFullYear(), start.getMonth(), start.getDate()).getTime()) / 86400000
+  );
+  if (diffDays < 0) return null;
+  return Math.min(14, diffDays + 1);
+}
+
+/** YYYY-MM-DD → 本地时区 Date（避免 new Date("2026-01-01") 被当成 UTC） */
+export function parseLocalDate(s: string): Date | null {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+  if (!m) return null;
+  const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  return Number.isNaN(d.getTime()) ? null : d;
+}
+
+export function toLocalDateStr(d: Date): string {
+  const mm = String(d.getMonth() + 1).padStart(2, "0");
+  const dd = String(d.getDate()).padStart(2, "0");
+  return `${d.getFullYear()}-${mm}-${dd}`;
+}
+
+/** 90 分钟版每日训练安排（模块，分钟） */
+export const BASE_SCHEDULE: Array<{ en: string; zh: string; minutes: number }> = [
+  { en: "Independent Speaking", zh: "独立口语", minutes: 20 },
+  { en: "Delayed Recall & Vocabulary Activation", zh: "延迟回忆与词汇激活", minutes: 15 },
+  { en: "Academic / Professional Speaking", zh: "学术或职场口语", minutes: 20 },
+  { en: "Listening & Shadowing", zh: "听力与跟读", minutes: 25 },
+  { en: "Assessment & Reflection", zh: "测评与复盘", minutes: 10 },
+];
+
+/**
+ * 按每日可用总时长缩放日程。
+ * 使用最大余数法把分钟数取整，保证各模块之和精确等于目标总时长。
+ */
+export function scaledSchedule(totalMinutes: number): Array<{ en: string; zh: string; minutes: number }> {
+  const baseTotal = BASE_SCHEDULE.reduce((a, b) => a + b.minutes, 0); // 90
+  const raw = BASE_SCHEDULE.map((m) => (m.minutes * totalMinutes) / baseTotal);
+  const floors = raw.map((r) => Math.floor(r));
+  let remainder = totalMinutes - floors.reduce((a, b) => a + b, 0);
+  // 余数按小数部分从大到小分配
+  const order = raw
+    .map((r, i) => ({ i, frac: r - Math.floor(r) }))
+    .sort((a, b) => b.frac - a.frac);
+  const result = [...floors];
+  let k = 0;
+  while (remainder > 0) {
+    result[order[k % order.length].i] += 1;
+    remainder -= 1;
+    k += 1;
+  }
+  return BASE_SCHEDULE.map((m, i) => ({ en: m.en, zh: m.zh, minutes: result[i] }));
+}
+
+/** 14 天进度完成度：已有训练记录的去重天数 / 应完成天数（上限 14） */
+export function trialCompletion(recordDates: string[], trial: TrialConfig, today = new Date()): {
+  daysDone: number;
+  daysPlanned: number;
+} {
+  const todayDay = currentTrainingDay(trial, today);
+  if (todayDay === null) return { daysDone: 0, daysPlanned: 0 };
+  const daysPlanned = Math.min(14, todayDay);
+  const valid = new Set(
+    recordDates
+      .map((d) => trainingDayOnDate(trial, d))
+      .filter((n): n is number => n !== null && n >= 1 && n <= daysPlanned)
+  );
+  return { daysDone: valid.size, daysPlanned };
+}

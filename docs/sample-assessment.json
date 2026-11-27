@@ -1,0 +1,56 @@
+{
+  "assessment_type": "baseline",
+  "assistance_status": "independent",
+  "assessment_date": "2026-11-28",
+  "training_day": 1,
+  "practice_minutes": 90,
+  "dimension_scores": {
+    "fluency": 72,
+    "grammar": 70,
+    "vocabulary": 72,
+    "listening": 75,
+    "reasoning": 65
+  },
+  "dimension_details": {
+    "fluency": {
+      "evidence": "Uses simple connectors (\"and\", \"but\", \"so\") consistently; long pauses before abstract topics.",
+      "errors": "Ideas drift without clear signposting within a topic.",
+      "suggestion": "Practise 60-second answers with a fixed frame: point → reason → example."
+    },
+    "grammar": {
+      "evidence": "Accurate simple sentences; errors concentrated in past-tense marking and articles.",
+      "errors": "Past tense marking; article usage under time pressure.",
+      "suggestion": "Daily 5-minute past-tense retell drill."
+    }
+  },
+  "ielts_speaking_estimate": {
+    "fluency_and_coherence": 5.5,
+    "lexical_resource": 5.5,
+    "grammatical_range_and_accuracy": 6.0,
+    "pronunciation": null
+  },
+  "strengths": [
+    "Consistent use of basic connectors in everyday topics",
+    "Clear pronunciation of common high-frequency words"
+  ],
+  "weaknesses": [
+    "Past-tense marking under time pressure",
+    "Number recognition at natural speed"
+  ],
+  "grammar_corrections": [
+    "yesterday I go to... → yesterday I went to...",
+    "I very like it → I really like it"
+  ],
+  "vocabulary_recommendations": [
+    "a significant improvement (instead of a big good change)"
+  ],
+  "improvement_suggestions": [
+    "Record a 2-minute daily diary, then re-express each answer once without new information"
+  ],
+  "next_session_plan": [
+    "Number-specific listening drills: prices, percentages, dates at natural speed"
+  ],
+  "assessment_limitations": [
+    "Text transcript only: pronunciation Not Assessed; IELTS estimate is provisional and low-confidence"
+  ]
+}
