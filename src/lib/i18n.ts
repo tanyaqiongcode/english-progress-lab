@@ -11,6 +11,7 @@ export type Bi = { zh: string; en: string };
 export const STR: Record<string, Bi> = {
   // ---------- 品牌 / 全局 ----------
   appName: { zh: "英语进阶实验室", en: "English Progress Lab" },
+  appTagline: { zh: "AI 英语听说能力训练与评估", en: "AI English Listening & Speaking Assessment" },
   slogan: { zh: "量化每一次进步，让英语真正成为你的沟通能力。", en: "Measure your progress. Speak with confidence." },
 
   navDashboard: { zh: "能力总览", en: "Dashboard" },
@@ -36,6 +37,9 @@ export const STR: Record<string, Bi> = {
   commonWeight: { zh: "权重", en: "Weight" },
   commonDay: { zh: "第 {n} 天", en: "Day {n}" },
   commonDayOf14: { zh: "14 天实验 · 第 {n} 天", en: "Day {n} of the 14-day trial" },
+  dayOf14Short: { zh: "第 {n} 天 / 14", en: "Day {n} / 14" },
+  overallScoreLabel: { zh: "综合能力评分", en: "Overall score" },
+  ieltsUnofficial: { zh: "非官方预估评分", en: "Provisional assessment" },
   commonNoData: { zh: "暂无数据", en: "No data yet" },
   commonIndependent: { zh: "独立表达", en: "Independent" },
   commonAssisted: { zh: "辅助表达", en: "Assisted" },
@@ -81,6 +85,9 @@ export const STR: Record<string, Bi> = {
   dashWeakness: { zh: "当前主要短板", en: "Current main weakness" },
   dashTodayTasks: { zh: "今日训练任务", en: "Today's training tasks" },
   dashTrialProgress: { zh: "14 天训练进度", en: "14-day trial progress" },
+  trackerTitle: { zh: "14-Day Progress Tracker", en: "14-Day Progress Tracker" },
+  trackerPending: { zh: "待完成", en: "Pending" },
+  trackerAssessmentDay: { zh: "测评日", en: "Assessment day" },
   dashStartPractice: { zh: "开始今日练习", en: "Start Today's Practice" },
   dashGenerateReport: { zh: "生成报告", en: "Generate Report" },
   dashJoinTrial: { zh: "加入 14 天训练计划", en: "Join the 14-day trial" },

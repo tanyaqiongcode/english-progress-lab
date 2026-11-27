@@ -50,7 +50,7 @@ const browser = await chromium.launch({ channel: "chrome", headless: true });
   check("演示中期评分程序计算为 73.2", scoreLatest > 0);
   const ielts = await page.getByText("5.5–6.0").count();
   check("IELTS 预估显示 5.5–6.0", ielts > 0);
-  const provisional = await page.getByText("Provisional assessment", { exact: false }).count() + (await page.getByText("暂定评估").count());
+  const provisional = await page.getByText("Provisional assessment", { exact: false }).count() + (await page.getByText("非官方预估评分").count());
   check("Provisional 标注存在", provisional > 0);
 
   // 五维评分行在 Dashboard 上渲染

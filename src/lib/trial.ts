@@ -106,3 +106,65 @@ export function trialCompletion(recordDates: string[], trial: TrialConfig, today
   );
   return { daysDone: valid.size, daysPlanned };
 }
+
+// ---------- 14 格 Day Tracker ----------
+
+export type TrialDayState = "done" | "today" | "missed" | "upcoming";
+
+export interface TrialDayStatus {
+  day: number; // 1–14
+  date: string; // YYYY-MM-DD
+  state: TrialDayState;
+  /** 该训练日最新一次有效评估的综合分（无记录为 null） */
+  overall: number | null;
+  /** Day 1 / 7 / 14 为基线 / 中期 / 最终测评日 */
+  isCheckpoint: boolean;
+}
+
+/**
+ * 逐日状态：有记录 → done；今天无记录 → today；
+ * 已过无记录 → missed（中性淡显，不做游戏化惩罚）；未到 → upcoming。
+ * 同一训练日多条记录取日期最新的 overall。
+ */
+export function trialDayStatuses(
+  trial: TrialConfig,
+  records: Array<{ assessmentDate: string; overall: number | null }>,
+  today = new Date()
+): TrialDayStatus[] {
+  const todayDay = currentTrainingDay(trial, today);
+  if (!trial.joined || !trial.startDate || todayDay === null) return [];
+  const todayStr = toLocalDateStr(today);
+
+  // day → 该日最新 overall（按日期排序后取末条）
+  const byDay = new Map<number, number | null>();
+  const sorted = [...records].sort((a, b) => a.assessmentDate.localeCompare(b.assessmentDate));
+  for (const r of sorted) {
+    const day = trainingDayOnDate(trial, r.assessmentDate);
+    if (day === null) continue;
+    byDay.set(day, r.overall);
+  }
+
+  const start = parseLocalDate(trial.startDate)!;
+  const out: TrialDayStatus[] = [];
+  for (let day = 1; day <= 14; day++) {
+    const d = new Date(start);
+    d.setDate(d.getDate() + (day - 1));
+    const date = toLocalDateStr(d);
+    const hasRecord = byDay.has(day);
+    const state: TrialDayState = hasRecord
+      ? "done"
+      : date === todayStr
+        ? "today"
+        : date < todayStr
+          ? "missed"
+          : "upcoming";
+    out.push({
+      day,
+      date,
+      state,
+      overall: byDay.get(day) ?? null,
+      isCheckpoint: day === 1 || day === 7 || day === 14,
+    });
+  }
+  return out;
+}

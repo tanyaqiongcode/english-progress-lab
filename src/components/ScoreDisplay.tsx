@@ -52,7 +52,7 @@ export function DimensionRows({
             </div>
             {showWeights ? (
               <p className="mt-1.5 text-xs text-ink2">
-                {t("commonWeight")}: {Math.round(dim.weight * 100)}%
+                {lang === "zh" ? `${dim.zh} · ` : ""}{t("commonWeight")}: {Math.round(dim.weight * 100)}%
               </p>
             ) : null}
             {assessed && (detail?.evidence || detail?.errors || detail?.suggestion) ? (
@@ -92,7 +92,8 @@ export function OverallPanel({
 }: {
   record: AssessmentRecord;
   delta: number | null;
-  scoreLabel: string;
+  /** 缺省为"综合能力评分"；报告页可传入更具体的标签 */
+  scoreLabel?: string;
   comparableText?: string;
 }) {
   const { t } = useLang();
@@ -103,7 +104,7 @@ export function OverallPanel({
     <Card className="p-5 sm:p-7">
       <div className="grid grid-cols-2 gap-6">
         <div>
-          <p className="text-sm text-ink2">{scoreLabel}</p>
+          <p className="text-sm text-ink2">{scoreLabel ?? t("overallScoreLabel")}</p>
           <p className="big-number mt-1.5 text-5xl text-ink sm:text-6xl">
             {record.overall !== null ? record.overall.toFixed(1) : "–"}
             <span className="ml-1 text-lg font-normal text-ink2">/100</span>
@@ -121,7 +122,7 @@ export function OverallPanel({
             {ielts.label || <span className="text-2xl font-normal text-ink2">{t("commonNotAssessed")}</span>}
           </p>
           {ielts.label ? (
-            <p className="mt-2 text-sm text-ink2">{t("dashProvisional")}</p>
+            <p className="mt-2 text-sm text-ink2">{t("ieltsUnofficial")}</p>
           ) : null}
         </div>
       </div>

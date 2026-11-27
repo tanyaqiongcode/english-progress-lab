@@ -8,8 +8,9 @@ import { useStore } from "../store";
 import { useLang } from "../lib/i18n";
 import { deltaVsComparable } from "../lib/scoring";
 import { currentTrainingDay, scaledSchedule, phaseOf, trialCompletion } from "../lib/trial";
-import { DIMENSIONS, RUBRIC_VERSION } from "../lib/types";
+import { DIMENSIONS } from "../lib/types";
 import { OverallPanel, DimensionRows } from "../components/ScoreDisplay";
+import { TrialTracker } from "../components/TrialTracker";
 import { Button, Card, EmptyState, SectionTitle, Badge } from "../components/ui";
 
 export default function Dashboard() {
@@ -102,14 +103,14 @@ export default function Dashboard() {
 
   const schedule = scaledSchedule(trial.dailyMinutes);
   const phase = day ? phaseOf(day) : null;
-  const scoreLabel =
+  const typeName =
     latest.assessmentType === "baseline"
-      ? t("dashBaselineScore")
+      ? t("commonBaseline")
       : latest.assessmentType === "midpoint"
         ? t("commonMidpoint")
         : latest.assessmentType === "final"
           ? t("commonFinal")
-          : t("dashFinalScore");
+          : t("commonPractice");
 
   return (
     <div className="space-y-6">
@@ -118,14 +119,21 @@ export default function Dashboard() {
           <p className="text-sm text-ink2">{dateLine}</p>
           <h1 className="mt-1 text-2xl font-bold text-ink">{t("dashTitle")}</h1>
           <p className="mt-1 text-sm text-ink2">
-            {day ? t("commonDayOf14", { n: day }) : t("dashTrainDays", { n: completion.daysDone })}
-            {phase ? <span className="ml-2">{lang === "zh" ? phase.phaseZh : phase.phaseEn}</span> : null}
+            {day ? t("dayOf14Short", { n: day }) : t("dashTrainDays", { n: completion.daysDone })}
+            {/* 阶段名与测评类型同名时只显示一次 */}
+            {[
+              phase ? (lang === "zh" ? phase.phaseZh : phase.phaseEn) : null,
+              typeName,
+            ]
+              .filter((x, i, arr) => x !== null && arr.indexOf(x) === i)
+              .map((x) => ` · ${x}`)
+              .join("")}
           </p>
         </div>
         {latest.isDemo ? <Badge tone="warn">{t("commonDemo")}</Badge> : null}
       </div>
 
-      <OverallPanel record={latest} delta={delta} scoreLabel={scoreLabel} />
+      <OverallPanel record={latest} delta={delta} />
 
       <Card className="px-5 py-2 sm:px-7">
         <DimensionRows record={latest} />
@@ -183,21 +191,7 @@ export default function Dashboard() {
       </Card>
 
       {trial.joined ? (
-        <Card className="p-5">
-          <SectionTitle hint={`${completion.daysDone}/${completion.daysPlanned || 14}`}>
-            {t("dashTrialProgress")}
-          </SectionTitle>
-          <div className="scorebar h-1.5" role="img" aria-label={`${completion.daysDone}/${14}`}>
-            <span
-              style={{
-                width: `${Math.round((completion.daysDone / Math.max(1, completion.daysPlanned || 14)) * 100)}%`,
-              }}
-            />
-          </div>
-          <p className="mt-2 text-xs leading-relaxed text-ink2">
-            {t("stTrialNote", { v: RUBRIC_VERSION })}
-          </p>
-        </Card>
+        <TrialTracker trial={trial} records={records} />
       ) : null}
     </div>
   );

@@ -6,7 +6,6 @@
 import { useState, type ReactNode } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { useLang } from "../lib/i18n";
-import { useStore } from "../store";
 
 const NAV = [
   { to: "/", key: "navDashboard", icon: "◎", bottom: true },
@@ -20,10 +19,8 @@ const NAV = [
 
 export function Layout({ children }: { children: ReactNode }) {
   const { t, lang, setLang } = useLang();
-  const { records } = useStore();
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
-  const hasData = records.length > 0;
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -132,8 +129,9 @@ export function Layout({ children }: { children: ReactNode }) {
       </nav>
 
       <footer className="hidden border-t border-line py-4 text-center text-xs text-ink2 md:block no-print">
+        <span className="font-medium text-ink2">{t("appTagline")}</span>
+        <span className="mx-2 text-line">·</span>
         {t("slogan")} · {t("disclaimerLocal")}
-        {hasData ? "" : ""}
       </footer>
     </div>
   );

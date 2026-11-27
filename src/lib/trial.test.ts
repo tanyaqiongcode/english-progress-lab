@@ -6,6 +6,7 @@ import {
   trialCompletion,
   trainingDayOnDate,
   parseLocalDate,
+  trialDayStatuses,
 } from "./trial";
 
 const trial = (startDate: string | null, joined = true, dailyMinutes: 15 | 30 | 45 | 60 | 90 = 90) => ({
@@ -100,5 +101,55 @@ describe("parseLocalDate", () => {
   it("非法输入", () => {
     expect(parseLocalDate("2026/11/28")).toBeNull();
     expect(parseLocalDate("")).toBeNull();
+  });
+});
+
+describe("trialDayStatuses（14 格 Day Tracker）", () => {
+  const t = trial("2026-11-27");
+  const today = new Date(2026, 11, 1); // Day 5
+
+  it("有记录 → done；今天 → today；已过无记录 → missed；未到 → upcoming", () => {
+    const statuses = trialDayStatuses(
+      t,
+      [
+        { assessmentDate: "2026-11-27", overall: 71.2 },
+        { assessmentDate: "2026-11-28", overall: null },
+      ],
+      today
+    );
+    expect(statuses).toHaveLength(14);
+    expect(statuses[0]).toMatchObject({ day: 1, state: "done", overall: 71.2, isCheckpoint: true });
+    expect(statuses[1]).toMatchObject({ day: 2, state: "done", overall: null, isCheckpoint: false });
+    expect(statuses[2]).toMatchObject({ day: 3, state: "missed" });
+    expect(statuses[4]).toMatchObject({ day: 5, state: "today" });
+    expect(statuses[5]).toMatchObject({ day: 6, state: "upcoming" });
+    expect(statuses[13]).toMatchObject({ day: 14, isCheckpoint: true });
+  });
+
+  it("同一训练日多条记录取日期最新的 overall", () => {
+    const statuses = trialDayStatuses(
+      t,
+      [
+        { assessmentDate: "2026-11-27", overall: 71.2 },
+        { assessmentDate: "2026-11-27", overall: 73.5 },
+      ],
+      today
+    );
+    expect(statuses[0].overall).toBe(73.5);
+  });
+
+  it("Day 1 / 7 / 14 为测评日标记", () => {
+    const statuses = trialDayStatuses(t, [], today);
+    expect(statuses.filter((s) => s.isCheckpoint).map((s) => s.day)).toEqual([1, 7, 14]);
+  });
+
+  it("未加入实验 → 空数组", () => {
+    expect(trialDayStatuses({ startDate: null, dailyMinutes: 90, joined: false }, [], today)).toEqual([]);
+  });
+
+  it("实验结束后全部日期均过，14 天封顶", () => {
+    const statuses = trialDayStatuses(t, [{ assessmentDate: "2026-12-10", overall: 75 }], new Date(2026, 11, 20));
+    expect(statuses[13]).toMatchObject({ day: 14, state: "done", overall: 75 });
+    expect(statuses[6]).toMatchObject({ day: 7, state: "missed" });
   });
 });

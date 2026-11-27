@@ -79,6 +79,19 @@ export function StoreProvider({ children }: { children: ReactNode }) {
           const keep = prev.filter((r) => !r.isDemo);
           return [...demoRecords(), ...keep];
         });
+        // 演示模式配套：未加入实验时按演示时间线开启（基线 6 天前 = Day 1），
+        // 让 14 格 Tracker 一起展示；用户已自行加入实验时不动其配置。
+        if (!trial.joined) {
+          const d = new Date();
+          d.setDate(d.getDate() - 6);
+          const mm = String(d.getMonth() + 1).padStart(2, "0");
+          const dd = String(d.getDate()).padStart(2, "0");
+          setTrial((prev) =>
+            prev.joined
+              ? prev
+              : { ...prev, joined: true, startDate: `${d.getFullYear()}-${mm}-${dd}` }
+          );
+        }
       },
       updateSettings(patch) {
         setSettings((prev) => ({ ...prev, ...patch }));
