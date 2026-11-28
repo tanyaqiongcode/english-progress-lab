@@ -441,10 +441,10 @@ export default function Assessment() {
   );
 }
 
-/** ChatGPT 常把 JSON 包在 ```json 围栏或正文里——提取首个平衡的 {...} 再解析 */
+/** ChatGPT 常把 JSON 包在代码围栏或正文里——取最后一个围栏块（正文里的示例围栏会被两段式提示词引出），再截取平衡的 {...} */
 function extractJsonText(raw: string): string {
-  const fence = raw.match(/```(?:json)?\s*([\s\S]*?)```/i);
-  const candidate = fence ? fence[1] : raw;
+  const fences = [...raw.matchAll(/```(?:json)?\s*([\s\S]*?)```/gi)];
+  const candidate = fences.length > 0 ? fences[fences.length - 1][1] : raw;
   const start = candidate.indexOf("{");
   const end = candidate.lastIndexOf("}");
   if (start >= 0 && end > start) return candidate.slice(start, end + 1);

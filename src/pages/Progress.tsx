@@ -124,7 +124,9 @@ export default function Progress() {
     { value: 0, label: t("prAll") },
   ];
 
-  if (records.length === 0) {
+  // 只有「本站无记录且 7plus 也无数据」才是真空状态——只有 7plus 数据的
+  // 老用户点进进步页必须能看到桥接卡，不能被提前 return 吞掉。
+  if (records.length === 0 && !ls7) {
     return (
       <div className="space-y-5">
         <h1 className="text-2xl font-bold text-ink">{t("prTitle")}</h1>

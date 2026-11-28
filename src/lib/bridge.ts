@@ -18,7 +18,7 @@ export interface Ls7DictationDay {
   ok: number;
   close: number;
   miss: number;
-  /** ok / (ok+close+miss)，0–1；总数为 0 时为 null */
+  /** (ok + close×0.5) / (ok+close+miss)——与 7plus core.js 同口径（拼写/单复数错计半分）；总数为 0 时为 null */
   accuracy: number | null;
 }
 
@@ -51,10 +51,17 @@ function dateKey(d: Date): string {
   return `${d.getFullYear()}-${mm}-${dd}`;
 }
 
-/** 与 7plus main.js 相同的连续打卡口径：当日 ≥3 项勾选记为打卡日 */
+/**
+ * 连续打卡天数（与 7plus main.js 同口径：当日 ≥3 项勾选记为打卡日）。
+ * 今天尚未勾满 3 项时从昨天起算——早上打开不应显示 0 天。
+ */
 function calcStreak(checkin: Record<string, boolean[]>, today = new Date()): number {
   let streak = 0;
   const d = new Date(today);
+  const todayRec = checkin[dateKey(d)];
+  if (!(todayRec && todayRec.filter(Boolean).length >= 3)) {
+    d.setDate(d.getDate() - 1);
+  }
   for (let i = 0; i < 3650; i++) {
     const rec = checkin[dateKey(d)];
     if (rec && rec.filter(Boolean).length >= 3) {
@@ -98,7 +105,8 @@ export function readLs7Bridge(storage: StorageLike, today = new Date()): Ls7Brid
         ok,
         close,
         miss,
-        accuracy: total > 0 ? ok / total : null,
+        // 7plus core.js 口径：close（拼写/单复数错）计半分
+        accuracy: total > 0 ? (ok + close * 0.5) / total : null,
       });
     }
   }

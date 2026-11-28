@@ -115,10 +115,16 @@ const browser = await chromium.launch({ channel: "chrome", headless: true });
   const svgCount = await page.locator("svg.recharts-surface").count();
   check("Progress 图表渲染", svgCount >= 1, `got ${svgCount}`);
 
-  // Speaking / Listening 诚实占位
+  // Speaking 练习台（模块 3）：真实工具，不再是 V1.1 占位
   await page.goto(base + "#/speaking", { waitUntil: "networkidle" });
-  const v11 = await page.getByText("V1.1", { exact: false }).count();
-  check("Speaking 未上线功能明确标注", v11 > 0);
+  const studio = await page.getByText("口语练习台").count();
+  check("Speaking 练习台上线", studio > 0);
+  const modeChips = await page.getByText("雅思 Part 2").count();
+  check("五大场景题库可见", modeChips > 0);
+  const startBtn = await page.getByText("开始准备计时").count() + await page.getByText("开始作答").count();
+  check("计时/录音入口存在", startBtn > 0);
+  const bridgeEntry = await page.getByText("听写工作台").count();
+  check("姊妹站听写台入口存在", bridgeEntry > 0);
 
   // P0-1 演示隔离：退出演示 → 回到真实空状态，真实数据未被污染
   await page.goto(base + "#/", { waitUntil: "networkidle" });

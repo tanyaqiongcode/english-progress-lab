@@ -169,6 +169,9 @@ export default function Dashboard() {
           <Link to="/assessment">
             <Button variant="ghost">{t("asAssessEntry")}</Button>
           </Link>
+          <Link to={`/card?id=${latest.id}`}>
+            <Button variant="ghost">{t("dashOpenShareCard")}</Button>
+          </Link>
           <Link to={`/reports/${latest.id}`}>
             <Button variant="ghost">{t("dashOpenReport")}</Button>
           </Link>

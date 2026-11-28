@@ -52,13 +52,6 @@ function font(size: number, weight = 400): string {
   return `${weight} ${size}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif`;
 }
 
-/** 双语标签：zh 版返回「中文」，en 返回 EN，bi 返回「中文 EN」拼接 */
-function label(zh: string, en: string, lang: CardLang): string {
-  if (lang === "zh") return zh;
-  if (lang === "en") return en;
-  return `${zh} ${en}`;
-}
-
 export function appUrl(): string {
   const base = import.meta.env.BASE_URL || "/";
   return `${location.origin}${base}`;
@@ -259,6 +252,12 @@ export async function drawScoreCard(
     // QR
     const qrSize = 170 * k;
     ctx.drawImage(qrImg, w - pad - qrSize, h - pad - qrSize - 30 * k, qrSize, qrSize);
+    // 二维码旁的中文引导（bi/zh 用中文文案，小红书受众）
+    ctx.fillStyle = p.ink;
+    ctx.font = font(22 * k, 600);
+    ctx.textAlign = "right";
+    ctx.fillText(T("cardFooterPrompt", opts.lang === "en" ? "en" : "zh"), w - pad, h - pad - qrSize - 52 * k);
+    ctx.textAlign = "left";
   } else {
     // ===== 16:9 横版布局：左信息 + 右五维 =====
     let y = pad;
@@ -334,6 +333,9 @@ export async function drawScoreCard(
     ctx.font = font(20 * k, 600);
     ctx.fillText(appUrl(), pad, h - pad - qrSize - 18 * k);
     ctx.drawImage(qrImg, pad, h - pad - qrSize, qrSize, qrSize);
+    ctx.fillStyle = p.ink;
+    ctx.font = font(24 * k, 600);
+    ctx.fillText(T("cardFooterPrompt", opts.lang === "en" ? "en" : "zh"), pad + qrSize + 28 * k, h - pad - qrSize + 40 * k);
     ctx.fillStyle = p.ink2;
     ctx.font = font(19 * k);
     const disc = T("disclaimerIelts", opts.lang === "en" ? "en" : "zh");
@@ -354,7 +356,7 @@ export async function drawScoreCard(
       const assessed = score !== null && score !== undefined;
       ctx.fillStyle = assessed ? p.ink : p.ink2;
       ctx.font = font(24 * k, 500);
-      ctx.fillText(label(dim.zh, dim.en, opts.lang), rx, ry + 24 * k);
+      ctx.fillText(dim.en, rx, ry + 24 * k, rw - 130 * k);
       ctx.font = font(26 * k, 600);
       const scoreStr = assessed ? `${score}/100` : T("commonNotAssessed", opts.lang === "en" ? "en" : "zh");
       ctx.fillStyle = assessed ? p.ink : p.ink2;
@@ -368,7 +370,10 @@ export async function drawScoreCard(
       }
       ctx.fillStyle = p.ink2;
       ctx.font = font(18 * k);
-      ctx.fillText(`${T("commonWeight", opts.lang === "en" ? "en" : "zh")}: ${Math.round(dim.weight * 100)}%`, rx, barY + 30 * k);
+      const weightText = opts.lang === "en"
+        ? `${T("commonWeight", "en")}: ${Math.round(dim.weight * 100)}%`
+        : `${dim.zh} · ${T("commonWeight", "zh")}: ${Math.round(dim.weight * 100)}%`;
+      ctx.fillText(weightText, rx, barY + 30 * k);
       ry += rowH;
     }
   }

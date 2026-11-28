@@ -81,6 +81,19 @@ export function buildTextReport(r: AssessmentRecord, lang: UiLanguage): string {
   list("rpWeaknesses", r.weaknesses);
   list("rpCorrections", r.grammarCorrections);
   list("rpVocab", r.vocabularyRecommendations);
+  list("rpImprovement", r.improvementSuggestions ?? []);
+  list("rpNextSession", r.nextSessionPlan ?? []);
+  if (r.transcript) {
+    L.push("");
+    L.push(`## ${t("rpTranscript", lang)}`);
+    L.push(r.transcript);
+  }
+  if (r.improvedAnswer) {
+    L.push("");
+    L.push(`## ${t("rpImprovedAnswer", lang)}`);
+    L.push(r.improvedAnswer);
+  }
+  list("rpAssessLimitations", r.assessmentLimitations ?? []);
   if (r.notes) {
     L.push("");
     L.push(`## ${t("asNotes", lang)}`);
@@ -135,6 +148,11 @@ export function buildWordHtml(r: AssessmentRecord, lang: UiLanguage): string {
   ${sec(t("rpWeaknesses", lang), r.weaknesses)}
   ${sec(t("rpCorrections", lang), r.grammarCorrections)}
   ${sec(t("rpVocab", lang), r.vocabularyRecommendations)}
+  ${sec(t("rpImprovement", lang), r.improvementSuggestions ?? [])}
+  ${sec(t("rpNextSession", lang), r.nextSessionPlan ?? [])}
+  ${r.transcript ? `<h3>${esc(t("rpTranscript", lang))}</h3><p>${esc(r.transcript)}</p>` : ""}
+  ${r.improvedAnswer ? `<h3>${esc(t("rpImprovedAnswer", lang))}</h3><p>${esc(r.improvedAnswer)}</p>` : ""}
+  ${sec(t("rpAssessLimitations", lang), r.assessmentLimitations ?? [])}
   ${r.notes ? sec(t("asNotes", lang), [r.notes]) : ""}
   ${limits.length > 0 ? sec(t("rpLimitations", lang), limits) : ""}
   <p style="color:#737373;font-size:11px">English Progress Lab · rubric v${RUBRIC_VERSION} · ${esc(t("disclaimerIelts", lang))}</p>

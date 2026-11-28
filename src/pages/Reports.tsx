@@ -153,10 +153,11 @@ export default function Reports() {
         ) : null}
       </div>
 
-      <OverallPanel record={r} delta={comparison.delta} deltaSubject={comparison.subject} scoreLabel={t("dashFinalScore")} />
-
-      <Card className="px-5 py-2 sm:px-7">
-        <DimensionRows record={r} />
+      <Card className="p-5 sm:p-7">
+        <OverallPanel record={r} delta={comparison.delta} deltaSubject={comparison.subject} scoreLabel={t("dashFinalScore")} embedded />
+        <div className="mt-5 border-t border-line pt-1">
+          <DimensionRows record={r} />
+        </div>
       </Card>
 
       {ielts.label ? (
@@ -215,6 +216,42 @@ export default function Reports() {
         ) : null}
       </div>
 
+      {(r.improvementSuggestions?.length ?? 0) > 0 ? (
+        <Card className="p-5">
+          <SectionTitle>{t("rpImprovement")}</SectionTitle>
+          <ul className="list-inside list-disc space-y-1 text-sm text-ink">
+            {r.improvementSuggestions!.map((x, i) => <li key={i}>{x}</li>)}
+          </ul>
+        </Card>
+      ) : null}
+      {(r.nextSessionPlan?.length ?? 0) > 0 ? (
+        <Card className="p-5">
+          <SectionTitle>{t("rpNextSession")}</SectionTitle>
+          <ul className="list-inside list-disc space-y-1 text-sm text-ink">
+            {r.nextSessionPlan!.map((x, i) => <li key={i}>{x}</li>)}
+          </ul>
+        </Card>
+      ) : null}
+      {r.transcript ? (
+        <Card className="p-5">
+          <SectionTitle>{t("rpTranscript")}</SectionTitle>
+          <p className="whitespace-pre-wrap text-sm leading-relaxed text-ink">{r.transcript}</p>
+        </Card>
+      ) : null}
+      {r.improvedAnswer ? (
+        <Card className="p-5">
+          <SectionTitle>{t("rpImprovedAnswer")}</SectionTitle>
+          <p className="whitespace-pre-wrap text-sm leading-relaxed text-ink">{r.improvedAnswer}</p>
+        </Card>
+      ) : null}
+      {(r.assessmentLimitations?.length ?? 0) > 0 ? (
+        <Card className="p-5">
+          <SectionTitle>{t("rpAssessLimitations")}</SectionTitle>
+          <ul className="list-inside list-disc space-y-1 text-sm text-warn">
+            {r.assessmentLimitations!.map((x, i) => <li key={i}>{x}</li>)}
+          </ul>
+        </Card>
+      ) : null}
       {r.notes ? (
         <Card className="p-5">
           <SectionTitle>{t("asNotes")}</SectionTitle>

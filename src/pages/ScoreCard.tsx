@@ -35,6 +35,7 @@ export default function ScoreCard() {
   const [theme, setTheme] = useState<CardTheme>("light");
   const [cardLang, setCardLang] = useState<CardLang>("bi");
   const [summary, setSummary] = useState("");
+  const [pngUrl, setPngUrl] = useState<string | null>(null);
   const [savedMsg, setSavedMsg] = useState("");
 
   const record: AssessmentRecord | null = sorted.find((r) => r.id === selectedId) ?? sorted[sorted.length - 1] ?? null;
@@ -47,8 +48,33 @@ export default function ScoreCard() {
 
   useEffect(() => {
     if (!record || !canvasRef.current) return;
-    drawScoreCard(canvasRef.current, record, { ratio, theme, lang: cardLang, summary, delta }).catch(() => undefined);
+    drawScoreCard(canvasRef.current, record, { ratio, theme, lang: cardLang, summary, delta })
+      .then(() => {
+        // 生成 dataURL：手机端长按 <img> 即可保存到相册（<a download> 在 iOS/微信里体验差）
+        try {
+          setPngUrl(canvasRef.current?.toDataURL("image/png") ?? null);
+        } catch {
+          setPngUrl(null);
+        }
+      })
+      .catch(() => undefined);
   }, [record, ratio, theme, cardLang, summary, delta]);
+
+  const nav = navigator as Navigator & { canShare?: (data: ShareData) => boolean };
+  const canShareFiles = typeof nav.share === "function" && typeof nav.canShare === "function";
+
+  async function shareCard() {
+    if (!pngUrl) return;
+    try {
+      const blob = await (await fetch(pngUrl)).blob();
+      const file = new File([blob], "english-progress-scorecard.png", { type: "image/png" });
+      if (nav.canShare?.({ files: [file] })) {
+        await nav.share({ files: [file], title: "English Progress Lab" });
+      }
+    } catch {
+      // 用户取消分享属正常，忽略
+    }
+  }
 
   if (records.length === 0 || !record) {
     return (
@@ -130,6 +156,14 @@ export default function ScoreCard() {
         />
       </div>
 
+      {pngUrl ? (
+        <div className="md:hidden">
+          {/* 手机端长按此图保存到相册（iOS Safari / 微信内置浏览器的 download 体验差） */}
+          <img src={pngUrl} alt={t("scTitle")} className="w-full rounded-card border border-line" />
+          <p className="mt-1.5 text-xs text-ink2">{t("cardShareHint")}</p>
+        </div>
+      ) : null}
+
       <div className="flex flex-wrap items-center gap-3">
         <Button
           onClick={() => {
@@ -140,6 +174,11 @@ export default function ScoreCard() {
         >
           {t("scSavePng")} ({size.w}×{size.h})
         </Button>
+        {canShareFiles ? (
+          <Button variant="ghost" onClick={shareCard}>
+            {t("cardShareButton")}
+          </Button>
+        ) : null}
         <span className="text-sm text-ok">{savedMsg}</span>
       </div>
       <p className="text-xs text-ink2">{lang === "zh" ? `二维码与网址指向当前部署地址，保存后真实可扫。` : "The QR code points to the deployed URL — scannable after saving."}</p>

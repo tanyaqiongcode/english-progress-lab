@@ -42,7 +42,7 @@ describe("readLs7Bridge（同源数据桥，只读 7plus 键）", () => {
     expect(b!.dictationDays).toBe(20);
     expect(b!.dictation).toHaveLength(14); // 只取最近 14 天
     expect(b!.dictation[0].date).toBe("2026-11-07");
-    expect(b!.dictation[0].accuracy).toBeCloseTo(8 / 11, 5); // i=7 → miss=1
+    expect(b!.dictation[0].accuracy).toBeCloseTo(9 / 11, 5); // i=7 → miss=1；(8+2×0.5)/11 与 7plus 同口径
   });
 
   it("placement 结构映射", () => {
@@ -52,5 +52,16 @@ describe("readLs7Bridge（同源数据桥，只读 7plus 键）", () => {
 
   it("损坏 JSON 按不存在处理", () => {
     expect(readLs7Bridge(mockStorage({ "ls7-checkin": "{broken" }))).toBeNull();
+  });
+
+  it("早晨场景：今天未打满 3 项 → 从昨天起算连续天数", () => {
+    const today = new Date(2026, 11, 28);
+    const store: Record<string, boolean[]> = {
+      "2026-12-28": [true, false, false], // 今天只勾了 1 项
+      "2026-12-27": [true, true, true],
+      "2026-12-26": [true, true, true],
+    };
+    const b = readLs7Bridge(mockStorage({ "ls7-checkin": JSON.stringify(store) }), today);
+    expect(b!.streak).toBe(2); // 不因早上没打满而显示 0
   });
 });
