@@ -81,6 +81,7 @@ export function OverallPanel({
   scoreLabel,
   comparableText,
   deltaSubject,
+  embedded = false,
 }: {
   record: AssessmentRecord;
   delta: number | null;
@@ -89,6 +90,8 @@ export function OverallPanel({
   comparableText?: string;
   /** 比较对象说明（如 “D1 基线”），有 delta 时显示在数值旁 */
   deltaSubject?: { zh: string; en: string } | null;
+  /** true = 不渲染外层卡片（嵌入更大的合体卡使用） */
+  embedded?: boolean;
 }) {
   const { t, lang } = useLang();
   const ielts = ieltsSpeakingDisplay(record.ieltsSpeaking);
@@ -96,8 +99,8 @@ export function OverallPanel({
   const ieltsAssessed = [record.ieltsSpeaking?.fluencyCoherence, record.ieltsSpeaking?.lexicalResource, record.ieltsSpeaking?.grammaticalRangeAccuracy, record.ieltsSpeaking?.pronunciation]
     .filter((v) => v !== null && v !== undefined).length;
 
-  return (
-    <Card className="p-5 sm:p-7">
+  const inner = (
+    <>
       <div className="grid grid-cols-2 gap-6">
         <div>
           <p className="text-sm text-ink2">
@@ -115,7 +118,7 @@ export function OverallPanel({
             </div>
           ) : null}
         </div>
-        <div className="border-l border-line pl-6">
+        <div>
           <p className="text-sm text-ink2">{t("dashIeltsEstimate")}</p>
           <p className="big-number mt-1.5 text-4xl text-ink sm:text-5xl" aria-label={ielts.label || t("commonNotAssessed")}>
             {ielts.label || <span className="text-2xl font-normal text-ink2">{t("commonNotAssessed")}</span>}
@@ -155,6 +158,8 @@ export function OverallPanel({
           <p className="mt-1 font-medium text-warn">※ {t("commonDemo")}</p>
         ) : null}
       </div>
-    </Card>
+    </>
   );
+  if (embedded) return inner;
+  return <Card className="p-5 sm:p-7">{inner}</Card>;
 }

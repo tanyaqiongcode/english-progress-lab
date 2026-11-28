@@ -113,7 +113,12 @@ export default function Dashboard() {
         {latest.isDemo ? <Badge tone="warn">{t("commonDemo")}</Badge> : null}
       </div>
 
-      <OverallPanel record={latest} delta={delta} deltaSubject={deltaSubject} />
+      <Card className="p-5 sm:p-7">
+        <OverallPanel record={latest} delta={delta} deltaSubject={deltaSubject} embedded />
+        <div className="mt-5 border-t border-line pt-1">
+          <DimensionRows record={latest} />
+        </div>
+      </Card>
 
       {trial.joined ? (
         <TrialTracker trial={trial} records={records} />
@@ -170,9 +175,6 @@ export default function Dashboard() {
         </div>
       </Card>
 
-      <Card className="px-5 py-2 sm:px-7">
-        <DimensionRows record={latest} />
-      </Card>
 
     </div>
   );

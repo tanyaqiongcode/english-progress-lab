@@ -20,10 +20,12 @@ import {
   ReferenceLine,
 } from "recharts";
 import { useStore } from "../store";
+import { currentStorage } from "../lib/storage";
 import { useLang } from "../lib/i18n";
 import { DIMENSIONS, type AssessmentRecord } from "../lib/types";
 import { trialCompletion, toLocalDateStr } from "../lib/trial";
 import { progressComparison } from "../lib/progress";
+import { readLs7Bridge } from "../lib/bridge";
 import { Card, EmptyState, SectionTitle, Badge } from "../components/ui";
 
 type RangeKey = 7 | 14 | 30 | 90 | 0;
@@ -106,6 +108,9 @@ export default function Progress() {
     return [...m.entries()].sort((a, b) => b[1] - a[1]).slice(0, 6);
   }, [filtered]);
 
+  // 同源数据桥：雅思听口站（ielts-listen-speak-7plus）的打卡/听写/定位数据（只读）
+  const ls7 = useMemo(() => readLs7Bridge(currentStorage()), []);
+
   const completion = trialCompletion(
     records.filter((r) => r.overall !== null).map((r) => r.assessmentDate),
     trial
@@ -180,6 +185,64 @@ export default function Progress() {
           <p className="text-sm text-ink2">{t("prNeedMore")}</p>
         </Card>
       )}
+
+      {ls7 ? (
+        <Card className="p-5">
+          <SectionTitle
+            hint={
+              <a
+                href="https://tanyaqiongcode.github.io/ielts-listen-speak-7plus/practice.html"
+                target="_blank"
+                rel="noopener"
+                className="text-accent hover:underline"
+              >
+                {t("bridgeOpen")}
+              </a>
+            }
+          >
+            {t("bridgeTitle")}
+          </SectionTitle>
+          <div className="grid gap-4 sm:grid-cols-3">
+            <div>
+              <p className="text-xs text-ink2">{t("bridgePlacement")}</p>
+              <p className="mt-1 text-lg font-semibold text-ink">
+                {ls7.placement ? `${ls7.placement.tier}` : "–"}
+                <span className="ml-2 text-xs font-normal text-ink2">{ls7.placement?.date}</span>
+              </p>
+            </div>
+            <div>
+              <p className="text-xs text-ink2">{t("bridgeStreak")}</p>
+              <p className="mt-1 text-lg font-semibold text-ink">
+                {ls7.streak} {lang === "zh" ? "天" : "days"}
+                {ls7.checkinToday ? (
+                  <span className="ml-2 text-xs font-normal text-ink2">
+                    {t("bridgeCheckinToday", { checked: ls7.checkinToday.checked, total: ls7.checkinToday.total })}
+                  </span>
+                ) : null}
+              </p>
+            </div>
+            <div>
+              <p className="text-xs text-ink2">{t("bridgeDictationDays", { n: ls7.dictationDays })}</p>
+              <p className="mt-1 text-lg font-semibold text-ink">
+                {ls7.dictation.filter((d) => d.accuracy !== null).length} {lang === "zh" ? "个有效日" : "active days"}
+              </p>
+            </div>
+          </div>
+          {ls7.dictation.some((d) => d.accuracy !== null) ? (
+            <div className="mt-4 h-36">
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart data={ls7.dictation.map((d) => ({ date: d.date.slice(5), accuracy: d.accuracy !== null ? Math.round(d.accuracy * 100) : null }))} margin={{ top: 8, right: 8, left: -22, bottom: 0 }}>
+                  <XAxis dataKey="date" tick={{ fontSize: 10, fill: "#737373" }} tickLine={false} axisLine={{ stroke: "#E5E5E5" }} />
+                  <YAxis domain={[0, 100]} tick={{ fontSize: 10, fill: "#737373" }} tickLine={false} axisLine={false} unit="%" />
+                  <Tooltip contentStyle={{ borderRadius: 8, border: "1px solid #E5E5E5", fontSize: 12 }} formatter={(value) => [`${value}%`, t("bridgeDictation")]} />
+                  <Bar dataKey="accuracy" fill="#7897BB" radius={[3, 3, 0, 0]} maxBarSize={22} />
+                </BarChart>
+              </ResponsiveContainer>
+              <p className="mt-1 text-[11px] text-ink2">{t("bridgeDictation")}</p>
+            </div>
+          ) : null}
+        </Card>
+      ) : null}
 
       <div className="grid gap-5 md:grid-cols-2">
         {radarData.length >= 3 ? (

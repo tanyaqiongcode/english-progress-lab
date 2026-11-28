@@ -358,6 +358,20 @@ export const STR: Record<string, Bi> = {
     en: "Day {n} / 14 · {done} days recorded",
   },
   prDeltaVsBaseline: { zh: "较基线 {delta}", en: "{delta} vs baseline" },
+  bridgeTitle: { zh: "听力工作台数据 · 来自雅思听口站", en: "Listening workbench data · from the IELTS site" },
+  bridgePlacement: { zh: "定位档位", en: "Placement tier" },
+  bridgeStreak: { zh: "连续打卡", en: "Check-in streak" },
+  bridgeCheckinToday: { zh: "今日 {checked}/{total} 项", en: "{checked}/{total} today" },
+  bridgeDictation: { zh: "听写正确率（最近 14 天）", en: "Dictation accuracy (last 14 days)" },
+  bridgeDictationDays: { zh: "累计听写 {n} 天", en: "{n} days of dictation" },
+  bridgeOpen: { zh: "打开听写台 ↗", en: "Open workbench ↗" },
+  bridgeEntryHint: {
+    zh: "想现在就开口练？姊妹站（雅思听口 7plus）提供每日更新的 BBC/CNN 素材与纯前端听写台，数据与本站同源互通。",
+    en: "Want to practise right now? Our sister IELTS site serves daily BBC/CNN feeds and a zero-setup dictation workbench; data is shared on this origin.",
+  },
+  bridgeLinkSpeaking: { zh: "口语训练体系", en: "Speaking system" },
+  bridgeLinkDictation: { zh: "听写工作台", en: "Dictation workbench" },
+  bridgeLinkMaterials: { zh: "素材库", en: "Materials" },
 };
 
 export function translate(key: string, lang: UiLanguage, vars?: Record<string, string | number>): string {

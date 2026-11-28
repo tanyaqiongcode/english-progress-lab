@@ -29,6 +29,17 @@ export default function Listening() {
 
       <Card className="p-5">
         <p className="text-sm leading-relaxed text-ink2">{t("liBody")}</p>
+        <div className="mt-4 border-t border-line pt-4 text-sm leading-relaxed text-ink2">
+          <p>{t("bridgeEntryHint")}</p>
+          <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+            <a href="https://tanyaqiongcode.github.io/ielts-listen-speak-7plus/practice.html" target="_blank" rel="noopener" className="text-accent underline-offset-2 hover:underline">
+              {t("bridgeLinkDictation")} ↗
+            </a>
+            <a href="https://tanyaqiongcode.github.io/ielts-listen-speak-7plus/materials.html" target="_blank" rel="noopener" className="text-accent underline-offset-2 hover:underline">
+              {t("bridgeLinkMaterials")} ↗
+            </a>
+          </div>
+        </div>
         <div className="mt-4 flex flex-wrap gap-3">
           <Link
             to="/assessment"

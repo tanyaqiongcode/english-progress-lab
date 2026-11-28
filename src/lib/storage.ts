@@ -42,6 +42,11 @@ export function setStorageBackend(s: StorageLike | null): void {
   backend = s;
 }
 
+/** 当前存储后端（供同源数据桥只读兄弟站的 localStorage 键；测试可注入） */
+export function currentStorage(): StorageLike {
+  return store();
+}
+
 function store(): StorageLike {
   if (backend) return backend;
   if (typeof localStorage !== "undefined") return localStorage;
