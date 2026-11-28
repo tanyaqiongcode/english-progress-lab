@@ -6,7 +6,9 @@ import { useEffect, useRef, useState } from "react";
 import { useStore } from "../store";
 import { Link } from "react-router-dom";
 import { normalizeEnumValue, useLang } from "../lib/i18n";
-import { exportBundle, parseImported } from "../lib/storage";
+import { clearAllData, currentStorage, exportBundle, parseImported } from "../lib/storage";
+import { readNumberHistory } from "../lib/numbers";
+import { readRecallState } from "../lib/recall";
 import { BASE_SCHEDULE, scaledSchedule } from "../lib/trial";
 import { RUBRIC_VERSION, type AssessmentRecord, type TrialConfig } from "../lib/types";
 import { Button, Card, Field, SectionTitle, Select, inputCls } from "../components/ui";
@@ -40,7 +42,10 @@ export default function SettingsPage() {
   }
 
   function doExport() {
-    const bundle = exportBundle(records, settings, trial);
+    const bundle = exportBundle(records, settings, trial, {
+      numberDrills: readNumberHistory(currentStorage()) as Record<string, unknown>,
+      recallState: readRecallState(currentStorage()) as Record<string, unknown>,
+    });
     const blob = new Blob([JSON.stringify(bundle, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -59,6 +64,9 @@ export default function SettingsPage() {
       replaceRecords(mergeById(records, result.records));
       if (result.settings) updateSettings(result.settings);
       if (result.trial) updateTrial(result.trial as TrialConfig);
+      // v1.1 备份包：随包恢复数字训练与延迟回忆状态
+      if (result.numberDrills) currentStorage().setItem("epl.v1.numbers", JSON.stringify(result.numberDrills));
+      if (result.recallState) currentStorage().setItem("epl.v1.recall", JSON.stringify(result.recallState));
       setImportWarn(result.warnings);
       flash(t("asImportOk", { n: result.records.length }));
     } catch (e) {
@@ -261,6 +269,8 @@ export default function SettingsPage() {
             variant="danger"
             onClick={() => {
               if (window.confirm(t("stClearAllConfirm"))) {
+                clearDemoData();
+                clearAllData(); // records/settings/trial/demo/numbers/recall 全部键
                 replaceRecords([]);
                 updateSettings({ onboarded: true });
                 updateTrial({ startDate: null, joined: false });

@@ -168,7 +168,7 @@ export default function Dashboard() {
           ) : null}
           <p className="mt-2.5 text-sm">
             <span className="text-ink2">{t("dashPrescription", { name: lang === "zh" ? prescription.label.zh : prescription.label.en })} </span>
-            <Link to={`/playbook#${prescription.anchor}`} className="text-accent underline-offset-2 hover:underline">
+            <Link to={`/playbook?sec=${prescription.anchor}`} className="text-accent underline-offset-2 hover:underline">
               {lang === "zh" ? "训练指南" : "Playbook"} →
             </Link>
             <span className="text-line"> · </span>

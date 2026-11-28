@@ -4,7 +4,7 @@
 
 一个 local-first 的 AI 英语听说训练与能力评估 Web App。五维能力评分、IELTS 口语预估、14 天进阶实验、小红书分享评分卡——所有数据默认保存在你自己的浏览器里，无需注册。
 
-> **V1.0 (MVP)** 已上线：`https://tanyaqiongcode.github.io/english-progress-lab/`
+> **V1.1（合并版）** 已上线：`https://tanyaqiongcode.github.io/english-progress-lab/`
 
 ---
 
@@ -40,7 +40,7 @@ npm run smoke        # Playwright 冒烟测试（需先 build + preview）
 - qrcode（评分卡二维码，运行时指向真实部署地址）
 - HashRouter（GitHub Pages 静态托管友好，刷新不 404）
 - localStorage 持久化（local-first，无账号体系）
-- Vitest（49 个单元测试）+ Playwright（26 项冒烟测试）
+- Vitest（118 个单元测试）+ Playwright（36 项冒烟测试）
 
 ## 目录结构
 
@@ -111,7 +111,7 @@ scripts/smoke-test.mjs   # Playwright 冒烟测试
 
 ## 测试
 
-- `npm test`：**49 个单元测试全部通过**（加权/归一化/浮点修正/范围校验/可比性守门/日程缩放/导入校验/备份一致性）
+- `npm test`：**118 个单元测试全部通过**（加权/归一化/浮点修正/范围校验/可比性守门/日程缩放/导入校验/备份一致性/演示隔离/检查点口径/延迟回忆/定位校验）
 - `npm run smoke`：**26 项冒烟测试全部通过**（PRD 第 19 节验收清单 1/2/3/4/5/7/9/15 + 导出入口 + 图表渲染 + 移动端视口）
 - 演示数据模块加载时自校验总分必须等于 71.2，防止评分引擎回归
 

@@ -125,6 +125,9 @@ export function saveTrial(t: TrialConfig): void {
 export function clearAllData(): void {
   for (const key of Object.values(KEYS)) store().removeItem(key);
   clearDemoStorage();
+  // 本站自有的训练数据键（数字辨音 / 延迟回忆）——不清理会在"清除全部"后残留
+  store().removeItem("epl.v1.numbers");
+  store().removeItem("epl.v1.recall");
 }
 
 // ---------- 演示模式命名空间 ----------
@@ -164,7 +167,12 @@ export function clearDemoStorage(): void {
 
 // ---------- 导出 / 导入 ----------
 
-export function exportBundle(records: AssessmentRecord[], settings: Settings, trial: TrialConfig): DataBundle {
+export function exportBundle(
+  records: AssessmentRecord[],
+  settings: Settings,
+  trial: TrialConfig,
+  extras?: { numberDrills?: Record<string, unknown>; recallState?: Record<string, unknown> }
+): DataBundle {
   return {
     app: "english-progress-lab",
     schemaVersion: 1,
@@ -172,6 +180,8 @@ export function exportBundle(records: AssessmentRecord[], settings: Settings, tr
     records,
     settings,
     trial,
+    ...(extras?.numberDrills ? { numberDrills: extras.numberDrills } : {}),
+    ...(extras?.recallState ? { recallState: extras.recallState } : {}),
   };
 }
 
@@ -179,6 +189,8 @@ export interface ImportResult {
   records: AssessmentRecord[];
   settings?: Settings;
   trial?: TrialConfig;
+  numberDrills?: Record<string, unknown>;
+  recallState?: Record<string, unknown>;
   warnings: string[];
 }
 
@@ -201,6 +213,12 @@ export function parseImported(raw: unknown): ImportResult {
       records,
       settings: sanitizeSettings(obj.settings),
       trial: sanitizeTrial(obj.trial),
+      numberDrills: (obj.numberDrills && typeof obj.numberDrills === "object" ? obj.numberDrills : undefined) as
+        | Record<string, unknown>
+        | undefined,
+      recallState: (obj.recallState && typeof obj.recallState === "object" ? obj.recallState : undefined) as
+        | Record<string, unknown>
+        | undefined,
       warnings,
     };
   }

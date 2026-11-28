@@ -3,7 +3,8 @@
  * 复述 / 三档画像 / 分级素材）。Dashboard 短板卡会直达对应处方锚点。
  */
 
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
+import { useEffect } from "react";
 import { useLang } from "../lib/i18n";
 import { PLAYBOOK_SECTIONS } from "../lib/playbook";
 import { SisterSwitch } from "./Listening";
@@ -11,6 +12,21 @@ import { Card, SectionTitle } from "../components/ui";
 
 export default function Playbook() {
   const { t, lang } = useLang();
+  const [search] = useSearchParams();
+
+  // HashRouter 下不能用 href="#anchor"（会把地址改写成 #intensive 触发路由回首页）；
+  // 目录用 scrollIntoView 按钮，Dashboard 直达链接带 ?sec= 参数自动定位。
+  function scrollTo(id: string) {
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  useEffect(() => {
+    const sec = search.get("sec");
+    if (sec) {
+      window.setTimeout(() => scrollTo(sec), 150);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -28,9 +44,14 @@ export default function Playbook() {
       <Card className="p-4">
         <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-sm">
           {PLAYBOOK_SECTIONS.map((sec) => (
-            <a key={sec.id} href={`#${sec.id}`} className="text-accent underline-offset-2 hover:underline">
+            <button
+              key={sec.id}
+              type="button"
+              onClick={() => scrollTo(sec.id)}
+              className="text-accent underline-offset-2 hover:underline"
+            >
               {lang === "zh" ? sec.title.zh : sec.title.en}
-            </a>
+            </button>
           ))}
           <Link to="/placement" className="text-accent underline-offset-2 hover:underline">{t("liPlacementLink")}</Link>
         </div>

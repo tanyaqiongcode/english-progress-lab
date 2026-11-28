@@ -64,7 +64,7 @@ export default function ScoreCard() {
         }
       })
       .catch(() => undefined);
-  }, [record, ratio, theme, cardLang, summary, delta]);
+  }, [record, ratio, theme, cardLang, summary, delta, trackerStrip]);
 
   const nav = navigator as Navigator & { canShare?: (data: ShareData) => boolean };
   const canShareFiles = typeof nav.share === "function" && typeof nav.canShare === "function";
