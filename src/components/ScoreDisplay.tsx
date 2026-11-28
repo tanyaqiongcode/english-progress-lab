@@ -26,16 +26,7 @@ export function DimensionRows({
         return (
           <li key={dim.id} className="py-3.5">
             <div className="flex items-baseline justify-between gap-3">
-              <span className="text-[15px] text-ink">
-                {lang === "zh" ? (
-                  <>
-                    {dim.en}
-                    <span className="ml-1.5 text-xs text-ink2">{dim.zh}</span>
-                  </>
-                ) : (
-                  dim.en
-                )}
-              </span>
+              <span className="text-[15px] text-ink">{dim.en}</span>
               <span className="shrink-0 text-[15px] font-semibold text-ink" aria-label={assessed ? `${score}` : t("commonNotAssessed")}>
                 {assessed ? (
                   <>
@@ -89,22 +80,30 @@ export function OverallPanel({
   delta,
   scoreLabel,
   comparableText,
+  deltaSubject,
 }: {
   record: AssessmentRecord;
   delta: number | null;
   /** 缺省为"综合能力评分"；报告页可传入更具体的标签 */
   scoreLabel?: string;
   comparableText?: string;
+  /** 比较对象说明（如 “D1 基线”），有 delta 时显示在数值旁 */
+  deltaSubject?: { zh: string; en: string } | null;
 }) {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const ielts = ieltsSpeakingDisplay(record.ieltsSpeaking);
   const isPartial = !record.overallComplete;
+  const ieltsAssessed = [record.ieltsSpeaking?.fluencyCoherence, record.ieltsSpeaking?.lexicalResource, record.ieltsSpeaking?.grammaticalRangeAccuracy, record.ieltsSpeaking?.pronunciation]
+    .filter((v) => v !== null && v !== undefined).length;
 
   return (
     <Card className="p-5 sm:p-7">
       <div className="grid grid-cols-2 gap-6">
         <div>
-          <p className="text-sm text-ink2">{scoreLabel ?? t("overallScoreLabel")}</p>
+          <p className="text-sm text-ink2">
+            {scoreLabel ?? t("overallScoreLabel")}
+            <span className="ml-1.5 text-xs">· {t("overallWeightedHint")}</span>
+          </p>
           <p className="big-number mt-1.5 text-5xl text-ink sm:text-6xl">
             {record.overall !== null ? record.overall.toFixed(1) : "–"}
             <span className="ml-1 text-lg font-normal text-ink2">/100</span>
@@ -120,9 +119,20 @@ export function OverallPanel({
           <p className="text-sm text-ink2">{t("dashIeltsEstimate")}</p>
           <p className="big-number mt-1.5 text-4xl text-ink sm:text-5xl" aria-label={ielts.label || t("commonNotAssessed")}>
             {ielts.label || <span className="text-2xl font-normal text-ink2">{t("commonNotAssessed")}</span>}
+            {ielts.label && !ielts.complete ? (
+              <span className="ml-2 align-middle text-xs font-normal text-ink2">· {t("bandProvisionalRef")}</span>
+            ) : null}
           </p>
           {ielts.label ? (
-            <p className="mt-2 text-sm text-ink2">{t("ieltsUnofficial")}</p>
+            <p className="mt-2 text-sm text-ink2">
+              {t("ieltsEvidenceCount", { n: ieltsAssessed })}
+              {!ielts.complete && record.ieltsSpeaking && record.ieltsSpeaking.pronunciation === null ? (
+                <span> · {t("ieltsPronMissing")}</span>
+              ) : null}
+            </p>
+          ) : null}
+          {ielts.label ? (
+            <p className="mt-1 text-xs text-ink2">{t("ieltsUnofficial")}</p>
           ) : null}
         </div>
       </div>
@@ -130,7 +140,12 @@ export function OverallPanel({
       <div className="mt-5 border-t border-line pt-4 text-xs leading-relaxed text-ink2">
         {delta !== null ? (
           <p className={delta >= 0 ? "text-ok" : "text-warn"}>
-            {delta >= 0 ? `+${delta.toFixed(1)}` : delta.toFixed(1)} · {t("commonCompareLast")}
+            {delta >= 0 ? `+${delta.toFixed(1)}` : delta.toFixed(1)}
+            {deltaSubject ? (
+              <> · {t("commonCompareSubject", { subject: lang === "zh" ? deltaSubject.zh : deltaSubject.en })}</>
+            ) : (
+              <> · {t("commonCompareLast")}</>
+            )}
           </p>
         ) : (
           <p>{comparableText ?? t("commonNotComparable")}</p>

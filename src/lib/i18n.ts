@@ -174,7 +174,7 @@ export const STR: Record<string, Bi> = {
   prRadar: { zh: "五维能力雷达（最近一次评估）", en: "Five dimensions (latest assessment)" },
   prDailyMinutes: { zh: "每日练习时长", en: "Daily practice duration" },
   prTotalMinutes: { zh: "累计练习时长", en: "Total practice time" },
-  prTrialDone: { zh: "已完成 {done}/{planned} 天", en: "{done}/{planned} days done" },
+  prTrialDone: { zh: "第 {planned} 天 / 共 14 天 · 已记录 {done} 天", en: "Day {planned} / 14 · {done} days recorded" },
   prPhaseCompare: { zh: "基线 / 中期 / 最终对比", en: "Baseline / Midpoint / Final comparison" },
   prIndVsAssisted: { zh: "独立表达 vs 辅助表达（平均综合分）", en: "Independent vs assisted (mean overall)" },
   prGrammarFreq: { zh: "高频语法错误（来自导入/录入的纠正记录）", en: "Frequent grammar errors (from imported/entered corrections)" },
@@ -325,6 +325,39 @@ export const STR: Record<string, Bi> = {
   obDiffEasy: { zh: "轻松", en: "Easy" },
   obDiffMedium: { zh: "适中", en: "Medium" },
   obDiffHard: { zh: "挑战", en: "Challenging" },
+
+  // ---------- 口径修订（2026-11-28 线上核查反馈） ----------
+  commonCompareSubject: { zh: "较 {subject}", en: "vs {subject}" },
+  subjectPractice: { zh: "上次练习", en: "last practice" },
+  overallWeightedHint: { zh: "五维加权", en: "Five-dimension weighted" },
+  bandProvisionalRef: { zh: "暂定参考", en: "provisional reference" },
+  ieltsEvidenceCount: { zh: "已评 {n}/4 项", en: "{n}/4 criteria assessed" },
+  ieltsPronMissing: {
+    zh: "发音未评估（仅有文字转录）",
+    en: "Pronunciation not assessed (transcript only)",
+  },
+  demoBannerText: {
+    zh: "演示模式：以下为只读示例数据，不影响你的真实实验。",
+    en: "Demo mode: read-only sample data. Your real experiment is untouched.",
+  },
+  demoExit: { zh: "退出演示", en: "Exit demo" },
+  demoEnter: { zh: "载入演示", en: "Load demo" },
+  dashDayCounter: {
+    zh: "第 {n} 天 / 共 14 天 · 已记录 {done} 天",
+    en: "Day {n} / 14 · {done} days recorded",
+  },
+  asAssessEntry: { zh: "录入或导入测评", en: "Enter or import an assessment" },
+  dashWeaknessAndNext: { zh: "当前短板与下一项练习", en: "Current weakness & next drill" },
+  trackerLegendDone: { zh: "已完成", en: "Recorded" },
+  trackerLegendToday: { zh: "今天", en: "Today" },
+  trackerLegendMissed: { zh: "已过 · 无记录", en: "Past · no record" },
+  trackerLegendUpcoming: { zh: "未到", en: "Upcoming" },
+  trackerLegendCheckpoint: { zh: "D1/D7/D14 = 测评日", en: "D1/D7/D14 = assessment day" },
+  trackerDayCounter: {
+    zh: "第 {n} 天 / 共 14 天 · 已记录 {done} 天",
+    en: "Day {n} / 14 · {done} days recorded",
+  },
+  prDeltaVsBaseline: { zh: "较基线 {delta}", en: "{delta} vs baseline" },
 };
 
 export function translate(key: string, lang: UiLanguage, vars?: Record<string, string | number>): string {

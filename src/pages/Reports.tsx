@@ -9,6 +9,7 @@ import { useStore } from "../store";
 import { useLang } from "../lib/i18n";
 import { RUBRIC_VERSION, type AssessmentRecord } from "../lib/types";
 import { ieltsSpeakingDisplay } from "../lib/scoring";
+import { progressComparison } from "../lib/progress";
 import { buildTextReport, exportWord, limitationsOf } from "../lib/report";
 import { DimensionRows, OverallPanel } from "../components/ScoreDisplay";
 import { Badge, Button, Card, EmptyState, SectionTitle } from "../components/ui";
@@ -115,6 +116,8 @@ export default function Reports() {
   const r = current;
   const ielts = ieltsSpeakingDisplay(r.ieltsSpeaking);
   const limits = limitationsOf(r, lang);
+  // 与 Dashboard / 进步页同一套可比口径（lib/progress.ts）
+  const comparison = progressComparison(records, r);
 
   return (
     <div className="space-y-5">
@@ -150,7 +153,7 @@ export default function Reports() {
         ) : null}
       </div>
 
-      <OverallPanel record={r} delta={null} scoreLabel={t("dashFinalScore")} />
+      <OverallPanel record={r} delta={comparison.delta} deltaSubject={comparison.subject} scoreLabel={t("dashFinalScore")} />
 
       <Card className="px-5 py-2 sm:px-7">
         <DimensionRows record={r} />

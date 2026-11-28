@@ -22,6 +22,13 @@ const KEYS = {
   trial: "epl.v1.trial",
 };
 
+/** 演示模式独立命名空间：与真实实验数据物理隔离，退出演示即整体清除。 */
+const DEMO_KEYS = {
+  active: "epl.v1.demo.active",
+  records: "epl.v1.demo.records",
+  trial: "epl.v1.demo.trial",
+};
+
 export interface StorageLike {
   getItem(key: string): string | null;
   setItem(key: string, value: string): void;
@@ -112,6 +119,42 @@ export function saveTrial(t: TrialConfig): void {
 
 export function clearAllData(): void {
   for (const key of Object.values(KEYS)) store().removeItem(key);
+  clearDemoStorage();
+}
+
+// ---------- 演示模式命名空间 ----------
+
+/** 演示模式是否激活（跨刷新持久，退出时清除） */
+export function loadDemoActive(): boolean {
+  return readJson<boolean>(DEMO_KEYS.active) === true;
+}
+
+export function saveDemoActive(v: boolean): void {
+  writeJson(DEMO_KEYS.active, v);
+}
+
+export function loadDemoRecords(): AssessmentRecord[] {
+  const list = readJson<AssessmentRecord[]>(DEMO_KEYS.records);
+  if (!Array.isArray(list)) return [];
+  return list.filter(isValidRecordShallow);
+}
+
+export function saveDemoRecords(records: AssessmentRecord[]): void {
+  writeJson(DEMO_KEYS.records, records);
+}
+
+export function loadDemoTrial(): TrialConfig {
+  const t = readJson<Partial<TrialConfig>>(DEMO_KEYS.trial);
+  return { ...DEFAULT_TRIAL, ...t };
+}
+
+export function saveDemoTrial(t: TrialConfig): void {
+  writeJson(DEMO_KEYS.trial, t);
+}
+
+/** 退出演示：整个演示命名空间一次性清除，真实数据从头到尾未被触碰。 */
+export function clearDemoStorage(): void {
+  for (const key of Object.values(DEMO_KEYS)) store().removeItem(key);
 }
 
 // ---------- 导出 / 导入 ----------

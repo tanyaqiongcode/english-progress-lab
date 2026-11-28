@@ -23,6 +23,7 @@ import { useStore } from "../store";
 import { useLang } from "../lib/i18n";
 import { DIMENSIONS, type AssessmentRecord } from "../lib/types";
 import { trialCompletion, toLocalDateStr } from "../lib/trial";
+import { progressComparison } from "../lib/progress";
 import { Card, EmptyState, SectionTitle, Badge } from "../components/ui";
 
 type RangeKey = 7 | 14 | 30 | 90 | 0;
@@ -208,7 +209,9 @@ export default function Progress() {
           </SectionTitle>
           {phaseScores.length > 0 ? (
             <ul className="space-y-3">
-              {phaseScores.map(({ type, record }) => (
+              {phaseScores.map(({ type, record }) => {
+                const cmp = progressComparison(records, record);
+                return (
                 <li key={type}>
                   <div className="flex items-baseline justify-between text-sm">
                     <span className="text-ink">{t(type === "baseline" ? "commonBaseline" : type === "midpoint" ? "commonMidpoint" : "commonFinal")}</span>
@@ -217,11 +220,17 @@ export default function Progress() {
                       <span className="text-xs font-normal text-ink2">/100 · {record.assessmentDate}</span>
                     </span>
                   </div>
+                  {cmp.delta !== null && cmp.subject ? (
+                    <p className={`mt-0.5 text-xs ${cmp.delta >= 0 ? "text-ok" : "text-warn"}`}>
+                      {cmp.delta >= 0 ? "+" : ""}{cmp.delta.toFixed(1)} · {lang === "zh" ? cmp.subject.zh : cmp.subject.en}
+                    </p>
+                  ) : null}
                   <div className="scorebar mt-1.5">
                     <span style={{ width: `${record.overall}%` }} />
                   </div>
                 </li>
-              ))}
+                );
+              })}
             </ul>
           ) : (
             <p className="text-sm text-ink2">{t("prNeedMore")}</p>

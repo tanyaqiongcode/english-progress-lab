@@ -154,7 +154,15 @@ export default function Onboarding({ onDone }: { onDone: () => void }) {
       </Card>
 
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <button type="button" onClick={onDone} className="text-sm text-ink2 underline-offset-2 hover:underline">
+        <button
+          type="button"
+          onClick={() => {
+            // 跳过也要记住：否则刷新或退出演示后会再次弹出引导
+            updateSettings({ onboarded: true });
+            onDone();
+          }}
+          className="text-sm text-ink2 underline-offset-2 hover:underline"
+        >
           {t("obSkip")}
         </button>
         <div className="flex gap-2">

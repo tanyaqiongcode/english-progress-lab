@@ -1,15 +1,26 @@
 /**
  * 14 天英语进阶实验：训练日计算、阶段划分、每日日程按时长版本缩放。
- * 用户从任意日期开始自己的 Day 1，不绑定固定日历日期。
+ * 用户从任意日期开始自己的 Day 1，不绑定固定日历。
  */
 
-import type { TrialConfig } from "./types";
+import type { AssessmentType, TrialConfig } from "./types";
 
 export interface PhaseInfo {
   day: number;
   phase: "baseline" | "targeted" | "midpoint" | "adaptive" | "final";
   phaseEn: string;
   phaseZh: string;
+}
+
+/** 检查点日 → 应完成的测评类型。检查点成绩只认对应类型 + 本实验周期内的记录。 */
+export const CHECKPOINT_TYPE: Readonly<Record<number, AssessmentType>> = {
+  1: "baseline",
+  7: "midpoint",
+  14: "final",
+};
+
+export function isCheckpointDay(day: number): boolean {
+  return day === 1 || day === 7 || day === 14;
 }
 
 export function phaseOf(day: number): Omit<PhaseInfo, "day"> {
@@ -41,8 +52,10 @@ export function trainingDayOnDate(trial: TrialConfig, dateStr: string): number |
     (new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime() -
       new Date(start.getFullYear(), start.getMonth(), start.getDate()).getTime()) / 86400000
   );
-  if (diffDays < 0) return null;
-  return Math.min(14, diffDays + 1);
+  // 开始之前，或超出 14 天实验周期（D15+）：都不属于本实验的任何训练日。
+  // 修复点：此前 Math.min(14, …) 会把 D15+ 的记录错误地归入 D14 槽位。
+  if (diffDays < 0 || diffDays > 13) return null;
+  return diffDays + 1;
 }
 
 /** YYYY-MM-DD → 本地时区 Date（避免 new Date("2026-01-01") 被当成 UTC） */
@@ -115,10 +128,25 @@ export interface TrialDayStatus {
   day: number; // 1–14
   date: string; // YYYY-MM-DD
   state: TrialDayState;
-  /** 该训练日最新一次有效评估的综合分（无记录为 null） */
+  /** 该训练日最新一次有效评估的综合分（无记录为 null）；任何类型都算“当天有训练” */
   overall: number | null;
   /** Day 1 / 7 / 14 为基线 / 中期 / 最终测评日 */
   isCheckpoint: boolean;
+  /**
+   * 检查点成绩：只取「类型匹配 CHECKPOINT_TYPE 且落在本训练日」的记录。
+   * 普通练习不会冒充检查点成绩；无匹配记录为 null（待完成）。
+   * 非检查点日恒为 null。
+   */
+  checkpointScore: number | null;
+  /** 该日期是否是今天（独立于 state：有记录的“今天”同时是 done + isToday） */
+  isToday: boolean;
+}
+
+export interface TrackerRecord {
+  assessmentDate: string;
+  overall: number | null;
+  /** 检查点匹配需要类型信息；缺省按 practice 对待（不影响检查点成绩） */
+  assessmentType?: AssessmentType;
 }
 
 /**
@@ -128,7 +156,7 @@ export interface TrialDayStatus {
  */
 export function trialDayStatuses(
   trial: TrialConfig,
-  records: Array<{ assessmentDate: string; overall: number | null }>,
+  records: TrackerRecord[],
   today = new Date()
 ): TrialDayStatus[] {
   const todayDay = currentTrainingDay(trial, today);
@@ -137,11 +165,17 @@ export function trialDayStatuses(
 
   // day → 该日最新 overall（按日期排序后取末条）
   const byDay = new Map<number, number | null>();
+  // day → 该日最新「类型匹配检查点」的 overall
+  const checkpointByDay = new Map<number, number | null>();
   const sorted = [...records].sort((a, b) => a.assessmentDate.localeCompare(b.assessmentDate));
   for (const r of sorted) {
     const day = trainingDayOnDate(trial, r.assessmentDate);
     if (day === null) continue;
     byDay.set(day, r.overall);
+    const want = CHECKPOINT_TYPE[day];
+    if (want && (r.assessmentType ?? "practice") === want) {
+      checkpointByDay.set(day, r.overall);
+    }
   }
 
   const start = parseLocalDate(trial.startDate)!;
@@ -163,7 +197,9 @@ export function trialDayStatuses(
       date,
       state,
       overall: byDay.get(day) ?? null,
-      isCheckpoint: day === 1 || day === 7 || day === 14,
+      isCheckpoint: isCheckpointDay(day),
+      checkpointScore: checkpointByDay.get(day) ?? null,
+      isToday: date === todayStr,
     });
   }
   return out;

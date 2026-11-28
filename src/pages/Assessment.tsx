@@ -29,7 +29,7 @@ type DraftDims = Record<DimensionId, string>;
 const emptyDims: DraftDims = { fluency: "", grammar: "", vocabulary: "", listening: "", reasoning: "" };
 
 export default function Assessment() {
-  const { addRecord, mergeRecords, loadDemoData, trial, records } = useStore();
+  const { addRecord, mergeRecords, loadDemoData, clearDemoData, demoActive, trial, records } = useStore();
   const { t, lang } = useLang();
   const [copied, setCopied] = useState<"prompt" | null>(null);
 
@@ -219,8 +219,8 @@ export default function Assessment() {
           </li>
           <li className="flex items-center justify-between gap-2">
             <span className="text-ink">{t("asModeATitle")}</span>
-            <Button variant="ghost" className="!px-2.5 !py-1 text-xs" onClick={() => { loadDemoData(); window.alert(t("asDemoLoaded")); }}>
-              {t("asDemoLoad")}
+            <Button variant="ghost" className="!px-2.5 !py-1 text-xs" onClick={() => { if (demoActive) { clearDemoData(); } else { loadDemoData(); window.alert(t("asDemoLoaded")); } }}>
+              {demoActive ? t("demoExit") : t("demoEnter")}
             </Button>
           </li>
           <li className="flex items-center justify-between gap-2">

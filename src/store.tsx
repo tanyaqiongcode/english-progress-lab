@@ -1,5 +1,9 @@
 /**
  * 全局状态：records / settings / trial，全部持久化到 localStorage（local-first）。
+ *
+ * 演示隔离（2026-11-28 口径修订）：演示记录与演示时间线写入独立命名空间
+ * （epl.v1.demo.*），退出演示整体清除；真实实验的 joined / startDate /
+ * 记录 / 趋势从头到尾不被触碰。载入演示不再写入真实 trial。
  */
 
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
@@ -10,15 +14,27 @@ import {
   saveSettings,
   loadTrial,
   saveTrial,
+  loadDemoActive,
+  saveDemoActive,
+  loadDemoRecords,
+  saveDemoRecords,
+  loadDemoTrial,
+  saveDemoTrial,
+  clearDemoStorage,
   genId,
 } from "./lib/storage";
 import { demoRecords } from "./lib/demo";
 import type { AssessmentRecord, Settings, TrialConfig } from "./lib/types";
 
 interface AppStore {
+  /** 有效记录：演示模式下是演示沙箱内容，否则是真实记录 */
   records: AssessmentRecord[];
   settings: Settings;
+  /** 有效 trial：演示模式下是演示时间线，否则是真实实验配置 */
   trial: TrialConfig;
+  demoActive: boolean;
+  /** 真实记录条数（退出演示后可见；供 UI 判断真实实验是否已开始） */
+  realRecordCount: number;
   addRecord: (r: Omit<AssessmentRecord, "id" | "createdAt">) => AssessmentRecord;
   replaceRecords: (records: AssessmentRecord[]) => void;
   mergeRecords: (records: AssessmentRecord[]) => void;
@@ -32,33 +48,59 @@ interface AppStore {
 const StoreContext = createContext<AppStore | null>(null);
 
 export function StoreProvider({ children }: { children: ReactNode }) {
-  const [records, setRecords] = useState<AssessmentRecord[]>(() => loadRecords());
+  const [demoActive, setDemoActive] = useState<boolean>(() => loadDemoActive());
+  const [realRecords, setRealRecords] = useState<AssessmentRecord[]>(() => {
+    const real = loadRecords();
+    // 一次性迁移：V1.0 曾把演示记录混入真实记录列表（同数组 + isDemo 标记）。
+    // 搬进演示命名空间（不自动激活演示）；真实列表从此只存真实记录。
+    const demo = real.filter((r) => r.isDemo);
+    if (demo.length > 0) {
+      if (loadDemoRecords().length === 0) saveDemoRecords(demo);
+      const cleaned = real.filter((r) => !r.isDemo);
+      saveRecords(cleaned);
+      return cleaned;
+    }
+    return real;
+  });
   const [settings, setSettings] = useState<Settings>(() => loadSettings());
-  const [trial, setTrial] = useState<TrialConfig>(() => loadTrial());
+  const [realTrial, setRealTrial] = useState<TrialConfig>(() => loadTrial());
+  const [demoRecordsState, setDemoRecordsState] = useState<AssessmentRecord[]>(() => loadDemoRecords());
+  const [demoTrial, setDemoTrial] = useState<TrialConfig>(() => loadDemoTrial());
 
-  useEffect(() => saveRecords(records), [records]);
+  useEffect(() => saveRecords(realRecords), [realRecords]);
+  useEffect(() => saveTrial(realTrial), [realTrial]);
   useEffect(() => saveSettings(settings), [settings]);
-  useEffect(() => saveTrial(trial), [trial]);
+  useEffect(() => saveDemoRecords(demoRecordsState), [demoRecordsState]);
+  useEffect(() => saveDemoTrial(demoTrial), [demoTrial]);
+  useEffect(() => saveDemoActive(demoActive), [demoActive]);
 
   const store = useMemo<AppStore>(() => {
+    const active = demoActive;
     return {
-      records,
+      records: active ? demoRecordsState : realRecords,
       settings,
-      trial,
+      trial: active ? demoTrial : realTrial,
+      demoActive: active,
+      realRecordCount: realRecords.length,
       addRecord(r) {
         const full: AssessmentRecord = {
           ...r,
+          // 沙箱内新增的记录永远标记 isDemo，防止沙箱内容被误当作真实成绩
+          isDemo: active || r.isDemo,
           id: genId(),
           createdAt: new Date().toISOString(),
         };
-        setRecords((prev) => [full, ...prev]);
+        if (active) setDemoRecordsState((prev) => [full, ...prev]);
+        else setRealRecords((prev) => [full, ...prev]);
         return full;
       },
       replaceRecords(rs) {
-        setRecords(rs);
+        if (active) setDemoRecordsState(rs);
+        else setRealRecords(rs);
       },
       mergeRecords(rs) {
-        setRecords((prev) => {
+        const target = active ? setDemoRecordsState : setRealRecords;
+        target((prev) => {
           const byId = new Map(prev.map((r) => [r.id, r]));
           for (const r of rs) byId.set(r.id, r);
           return [...byId.values()].sort((a, b) =>
@@ -69,40 +111,39 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         });
       },
       deleteRecord(id) {
-        setRecords((prev) => prev.filter((r) => r.id !== id));
+        if (active) setDemoRecordsState((prev) => prev.filter((r) => r.id !== id));
+        else setRealRecords((prev) => prev.filter((r) => r.id !== id));
       },
       clearDemoData() {
-        setRecords((prev) => prev.filter((r) => !r.isDemo));
+        setDemoActive(false);
+        clearDemoStorage();
       },
       loadDemoData() {
-        setRecords((prev) => {
-          const keep = prev.filter((r) => !r.isDemo);
-          return [...demoRecords(), ...keep];
-        });
-        // 演示模式配套：未加入实验时按演示时间线开启（基线 6 天前 = Day 1），
-        // 让 14 格 Tracker 一起展示；用户已自行加入实验时不动其配置。
-        if (!trial.joined) {
-          const d = new Date();
-          d.setDate(d.getDate() - 6);
-          const mm = String(d.getMonth() + 1).padStart(2, "0");
-          const dd = String(d.getDate()).padStart(2, "0");
-          setTrial((prev) =>
-            prev.joined
-              ? prev
-              : { ...prev, joined: true, startDate: `${d.getFullYear()}-${mm}-${dd}` }
-          );
-        }
+        // 只播种演示命名空间；真实 records / trial 一概不动
+        setDemoRecordsState(demoRecords());
+        setDemoTrial({ joined: true, startDate: demoStartDate(), dailyMinutes: 90 });
+        setDemoActive(true);
       },
       updateSettings(patch) {
         setSettings((prev) => ({ ...prev, ...patch }));
       },
       updateTrial(patch) {
-        setTrial((prev) => ({ ...prev, ...patch }));
+        if (active) setDemoTrial((prev) => ({ ...prev, ...patch }));
+        else setRealTrial((prev) => ({ ...prev, ...patch }));
       },
     };
-  }, [records, settings, trial]);
+  }, [demoActive, demoRecordsState, demoTrial, realRecords, realTrial, settings]);
 
   return <StoreContext.Provider value={store}>{children}</StoreContext.Provider>;
+}
+
+/** 演示时间线的 Day 1 = 6 天前（与 demo.ts 的记录日期保持一致） */
+function demoStartDate(): string {
+  const d = new Date();
+  d.setDate(d.getDate() - 6);
+  const mm = String(d.getMonth() + 1).padStart(2, "0");
+  const dd = String(d.getDate()).padStart(2, "0");
+  return `${d.getFullYear()}-${mm}-${dd}`;
 }
 
 export function useStore(): AppStore {

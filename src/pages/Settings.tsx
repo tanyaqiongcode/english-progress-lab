@@ -15,7 +15,7 @@ const ACCENTS = ["obAccentUS", "obAccentGB", "obAccentAU", "obAccentMix"];
 const LEVELS = ["obLevelA1", "obLevelA2", "obLevelB1", "obLevelB2", "obLevelC1", "obLevelC2"];
 
 export default function SettingsPage() {
-  const { settings, updateSettings, trial, updateTrial, records, replaceRecords, clearDemoData } = useStore();
+  const { settings, updateSettings, trial, updateTrial, records, replaceRecords, clearDemoData, demoActive } = useStore();
   const { t, lang, setLang } = useLang();
   const [msg, setMsg] = useState("");
   const [importWarn, setImportWarn] = useState<string[]>([]);
@@ -236,8 +236,8 @@ export default function SettingsPage() {
               e.target.value = "";
             }}
           />
-          {records.some((r) => r.isDemo) ? (
-            <Button variant="ghost" onClick={() => { clearDemoData(); flash("Demo cleared"); }}>
+          {demoActive || records.some((r) => r.isDemo) ? (
+            <Button variant="ghost" onClick={() => { clearDemoData(); flash(t("demoExit") + " ✓"); }}>
               {t("stClearDemo")}
             </Button>
           ) : null}

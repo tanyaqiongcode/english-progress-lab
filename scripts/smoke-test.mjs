@@ -52,6 +52,10 @@ const browser = await chromium.launch({ channel: "chrome", headless: true });
   check("IELTS 预估显示 5.5–6.0", ielts > 0);
   const provisional = await page.getByText("Provisional assessment", { exact: false }).count() + (await page.getByText("非官方预估评分").count());
   check("Provisional 标注存在", provisional > 0);
+  const banner = await page.getByText("演示模式").count();
+  check("演示模式全局横幅可见", banner > 0);
+  const evidence = await page.getByText("已评 3/4 项").count();
+  check("IELTS 证据状态显示已评 3/4 项", evidence > 0);
 
   // 五维评分行在 Dashboard 上渲染
   const dimRows = await page.locator("li:has(.scorebar)").count();
@@ -115,6 +119,18 @@ const browser = await chromium.launch({ channel: "chrome", headless: true });
   await page.goto(base + "#/speaking", { waitUntil: "networkidle" });
   const v11 = await page.getByText("V1.1", { exact: false }).count();
   check("Speaking 未上线功能明确标注", v11 > 0);
+
+  // P0-1 演示隔离：退出演示 → 回到真实空状态，真实数据未被污染
+  await page.goto(base + "#/", { waitUntil: "networkidle" });
+  await page.getByText("退出演示").first().click();
+  await page.waitForTimeout(800);
+  await page.waitForTimeout(200);
+  const emptyAfterExit = await page.getByText("还没有测评记录").count();
+  check("P0-1 退出演示回到真实空状态", emptyAfterExit > 0);
+  const bannerGone = await page.getByText("演示模式").count();
+  check("P0-1 退出后演示横幅消失", bannerGone === 0);
+  const noFakeAfterExit = await page.getByText("73.2").count();
+  check("P0-1 退出后无演示分数残留", noFakeAfterExit === 0);
 
   check("15. 无页面 JS 错误（桌面）", pageErrors.length === 0, pageErrors.join("; "));
   await ctx.close();

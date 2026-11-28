@@ -153,3 +153,46 @@ describe("trialDayStatuses（14 格 Day Tracker）", () => {
     expect(statuses[6]).toMatchObject({ day: 7, state: "missed" });
   });
 });
+
+describe("trainingDayOnDate（D15+ 不再归入 D14）", () => {
+  it("D14 边界保持，D15+ → null", () => {
+    const t = trial("2026-11-27");
+    expect(trainingDayOnDate(t, "2026-12-10")).toBe(14);
+    expect(trainingDayOnDate(t, "2026-12-11")).toBeNull();
+    expect(trainingDayOnDate(t, "2026-12-20")).toBeNull();
+  });
+});
+
+
+describe("trialDayStatuses 检查点口径（按测评类型取值）", () => {
+  const t = trial("2026-11-27");
+  const today = new Date(2026, 11, 1); // Day 5
+
+  it("D7 只有普通练习 → 当日 done 但检查点待完成", () => {
+    const statuses = trialDayStatuses(t, [
+      { assessmentDate: "2026-11-27", overall: 71.2, assessmentType: "baseline" },
+      { assessmentDate: "2026-12-03", overall: 72.8, assessmentType: "practice" },
+    ], today);
+    expect(statuses[6]).toMatchObject({ day: 7, state: "done", overall: 72.8, checkpointScore: null });
+  });
+
+  it("D7 同时有练习和中测 → 检查点取中测成绩", () => {
+    const statuses = trialDayStatuses(t, [
+      { assessmentDate: "2026-11-27", overall: 71.2, assessmentType: "baseline" },
+      { assessmentDate: "2026-12-03", overall: 72.8, assessmentType: "practice" },
+      { assessmentDate: "2026-12-03", overall: 73.2, assessmentType: "midpoint" },
+    ], today);
+    // 网格 overall 取当日末条记录；检查点只认中测
+    expect(statuses[6].checkpointScore).toBe(73.2);
+  });
+
+  it("D15+ 记录不影响任何检查点（不再被归入 D14）", () => {
+    const statuses = trialDayStatuses(t, [
+      { assessmentDate: "2026-12-03", overall: 73.2, assessmentType: "midpoint" },
+      { assessmentDate: "2026-12-11", overall: 80.0, assessmentType: "final" },
+      { assessmentDate: "2026-12-12", overall: 90.0, assessmentType: "practice" },
+    ], today);
+    expect(statuses[13]).toMatchObject({ day: 14, state: "upcoming", checkpointScore: null });
+    expect(trainingDayOnDate(t, "2026-12-12")).toBeNull();
+  });
+});

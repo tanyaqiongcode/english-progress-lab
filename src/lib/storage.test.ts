@@ -10,6 +10,12 @@ import {
   clearAllData,
   exportBundle,
   parseImported,
+  loadDemoActive,
+  saveDemoActive,
+  loadDemoRecords,
+  saveDemoRecords,
+  loadDemoTrial,
+  saveDemoTrial,
   type StorageLike,
 } from "./storage";
 import { computeOverall, DEMO_DIMENSION_SCORES } from "./scoring";
@@ -164,5 +170,34 @@ describe("导出→导入一致性", () => {
     const r2 = r.records.find((x) => x.id === "r2")!;
     expect(r2.overallComplete).toBe(false);
     expect(r2.overall).toBe(72); // 72/0.25 = 72 归一化
+  });
+});
+
+describe("演示命名空间隔离（epl.v1.demo.*）", () => {
+  let s: ReturnType<typeof mockStorage>;
+  beforeEach(() => {
+    s = mockStorage();
+    setStorageBackend(s);
+  });
+
+  it("demo 键与真实键互不重叠", () => {
+    saveRecords([{ ...makeDemoBaseline(), isDemo: false, source: "manual", id: "real-1" }]);
+    saveDemoRecords([makeDemoBaseline()]);
+    saveTrial({ startDate: "2026-11-01", joined: true, dailyMinutes: 90 });
+    saveDemoTrial({ startDate: "2026-11-22", joined: true, dailyMinutes: 90 });
+    expect(loadRecords()).toHaveLength(1);
+    expect(loadRecords()[0].isDemo).toBe(false);
+    expect(loadDemoRecords()).toHaveLength(1);
+    expect(loadTrial().startDate).toBe("2026-11-01");
+    expect(loadDemoTrial().startDate).toBe("2026-11-22");
+  });
+
+  it("clearAllData 连演示命名空间一起清", () => {
+    saveDemoRecords([makeDemoBaseline()]);
+    saveDemoActive(true);
+    clearAllData();
+    expect(loadDemoRecords()).toHaveLength(0);
+    expect(loadDemoActive()).toBe(false);
+    expect(loadRecords()).toHaveLength(0);
   });
 });

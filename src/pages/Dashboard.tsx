@@ -6,7 +6,7 @@
 import { Link } from "react-router-dom";
 import { useStore } from "../store";
 import { useLang } from "../lib/i18n";
-import { deltaVsComparable } from "../lib/scoring";
+import { progressComparison } from "../lib/progress";
 import { currentTrainingDay, scaledSchedule, phaseOf, trialCompletion } from "../lib/trial";
 import { DIMENSIONS } from "../lib/types";
 import { OverallPanel, DimensionRows } from "../components/ScoreDisplay";
@@ -67,30 +67,10 @@ export default function Dashboard() {
     );
   }
 
-  // 与上一次可比测评（同角色、同规则版本、同辅助条件）比较
-  let previous = null as (typeof sorted)[number] | null;
-  for (let i = sorted.length - 2; i >= 0; i--) {
-    const cand = sorted[i];
-    if (
-      cand.rubricVersion === latest.rubricVersion &&
-      cand.assistanceStatus === latest.assistanceStatus &&
-      ((["baseline", "midpoint", "final"].includes(latest.assessmentType) &&
-        ["baseline", "midpoint", "final"].includes(cand.assessmentType)) ||
-        cand.assessmentType === latest.assessmentType)
-    ) {
-      previous = cand;
-      break;
-    }
-  }
-  const delta =
-    latest.overall !== null
-      ? deltaVsComparable(
-          { overall: latest.overall, assessmentType: latest.assessmentType, rubricVersion: latest.rubricVersion, assistanceStatus: latest.assistanceStatus },
-          previous && previous.overall !== null
-            ? { overall: previous.overall, assessmentType: previous.assessmentType, rubricVersion: previous.rubricVersion, assistanceStatus: previous.assistanceStatus }
-            : null
-        )
-      : null;
+  // 与上一次可比测评比较：口径由 lib/progress.ts 统一（三页共用）
+  const comparison = progressComparison(records, latest);
+  const delta = comparison.delta;
+  const deltaSubject = comparison.subject;
 
   // 主要短板 = 最新记录中最低分维度（需 ≥2 个已评估维度才有意义）
   const assessedDims = DIMENSIONS.filter((d) => latest.dimensionScores[d.id] !== null);
@@ -119,7 +99,7 @@ export default function Dashboard() {
           <p className="text-sm text-ink2">{dateLine}</p>
           <h1 className="mt-1 text-2xl font-bold text-ink">{t("dashTitle")}</h1>
           <p className="mt-1 text-sm text-ink2">
-            {day ? t("dayOf14Short", { n: day }) : t("dashTrainDays", { n: completion.daysDone })}
+            {day ? t("dashDayCounter", { n: day, done: completion.daysDone }) : t("dashTrainDays", { n: completion.daysDone })}
             {/* 阶段名与测评类型同名时只显示一次 */}
             {[
               phase ? (lang === "zh" ? phase.phaseZh : phase.phaseEn) : null,
@@ -133,15 +113,15 @@ export default function Dashboard() {
         {latest.isDemo ? <Badge tone="warn">{t("commonDemo")}</Badge> : null}
       </div>
 
-      <OverallPanel record={latest} delta={delta} />
+      <OverallPanel record={latest} delta={delta} deltaSubject={deltaSubject} />
 
-      <Card className="px-5 py-2 sm:px-7">
-        <DimensionRows record={latest} />
-      </Card>
+      {trial.joined ? (
+        <TrialTracker trial={trial} records={records} />
+      ) : null}
 
       {weakest ? (
         <Card className="p-5">
-          <SectionTitle>{t("dashWeakness")}</SectionTitle>
+          <SectionTitle>{t("dashWeaknessAndNext")}</SectionTitle>
           <p className="text-sm leading-relaxed text-ink">
             {lang === "zh" ? `${weakest.zh}（${weakest.en}）` : weakest.en}
             <span className="ml-2 font-semibold text-warn">
@@ -178,11 +158,11 @@ export default function Dashboard() {
           </p>
         )}
         <div className="mt-4 flex flex-wrap gap-3">
-          <Link to="/assessment">
+          <Link to={weakest?.id === "listening" ? "/listening" : "/speaking"}>
             <Button>{t("dashStartPractice")}</Button>
           </Link>
-          <Link to="/card">
-            <Button variant="ghost">{t("dashGenerateReport")}</Button>
+          <Link to="/assessment">
+            <Button variant="ghost">{t("asAssessEntry")}</Button>
           </Link>
           <Link to={`/reports/${latest.id}`}>
             <Button variant="ghost">{t("dashOpenReport")}</Button>
@@ -190,9 +170,10 @@ export default function Dashboard() {
         </div>
       </Card>
 
-      {trial.joined ? (
-        <TrialTracker trial={trial} records={records} />
-      ) : null}
+      <Card className="px-5 py-2 sm:px-7">
+        <DimensionRows record={latest} />
+      </Card>
+
     </div>
   );
 }

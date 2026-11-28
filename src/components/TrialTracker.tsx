@@ -5,7 +5,7 @@
  */
 
 import type { TrialConfig } from "../lib/types";
-import { trialDayStatuses } from "../lib/trial";
+import { trialDayStatuses, type TrackerRecord } from "../lib/trial";
 import { useLang } from "../lib/i18n";
 import { Card, SectionTitle } from "./ui";
 
@@ -14,15 +14,15 @@ export function TrialTracker({
   records,
 }: {
   trial: TrialConfig;
-  records: Array<{ assessmentDate: string; overall: number | null }>;
+  records: TrackerRecord[];
 }) {
   const { t, lang } = useLang();
   const statuses = trialDayStatuses(trial, records);
   if (statuses.length === 0) return null;
 
-  const checkpointScore = (idx: number): string => {
+  const checkpointText = (idx: number): string => {
     const s = statuses[idx];
-    return s.overall !== null ? s.overall.toFixed(1) : t("trackerPending");
+    return s.checkpointScore !== null ? s.checkpointScore.toFixed(1) : t("trackerPending");
   };
 
   return (
@@ -55,7 +55,7 @@ export function TrialTracker({
               key={s.day}
               title={title}
               aria-label={title}
-              className={`flex flex-col items-center gap-1 rounded-md border py-1.5 text-[10px] leading-none ${
+              className={`flex flex-col items-center gap-1 rounded-md border py-1.5 text-[10px] leading-none ${s.isToday ? "ring-1 ring-accent/40" : ""} ${
                 s.state === "done"
                   ? "border-accent/60 bg-accent/15 text-accent"
                   : s.state === "today"
@@ -87,12 +87,19 @@ export function TrialTracker({
         })}
       </div>
 
+      <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-ink2">
+        <span className="inline-flex items-center gap-1"><span className="h-2.5 w-2.5 rounded border border-accent/60 bg-accent/15" />{t("trackerLegendDone")}</span>
+        <span className="inline-flex items-center gap-1"><span className="h-2.5 w-2.5 rounded border border-accent bg-card ring-1 ring-accent/40" />{t("trackerLegendToday")}</span>
+        <span className="inline-flex items-center gap-1"><span className="h-2.5 w-2.5 rounded border border-line bg-page" />{t("trackerLegendMissed")}</span>
+        <span className="inline-flex items-center gap-1"><span className="h-2.5 w-2.5 rounded border border-line bg-card" />{t("trackerLegendUpcoming")}</span>
+        <span className="inline-flex items-center gap-1"><span className="h-[2px] w-3 rounded-full bg-warn/70" />{t("trackerLegendCheckpoint")}</span>
+      </div>
       <p className="mt-3 text-sm text-ink2">
-        <span className="font-medium text-ink">{t("commonBaseline")}:</span> {checkpointScore(0)}
+        <span className="font-medium text-ink">{t("commonBaseline")}:</span> {checkpointText(0)}
         <span className="mx-2 text-line">·</span>
-        <span className="font-medium text-ink">{t("commonMidpoint")}:</span> {checkpointScore(6)}
+        <span className="font-medium text-ink">{t("commonMidpoint")}:</span> {checkpointText(6)}
         <span className="mx-2 text-line">·</span>
-        <span className="font-medium text-ink">{t("commonFinal")}:</span> {checkpointScore(13)}
+        <span className="font-medium text-ink">{t("commonFinal")}:</span> {checkpointText(13)}
       </p>
 
       <p className="mt-2 text-[11px] leading-relaxed text-ink2">
