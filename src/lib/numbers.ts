@@ -9,7 +9,7 @@
 
 import type { StorageLike } from "./storage";
 
-export type NumberCategory = "teen_ty" | "percent" | "date" | "price" | "duration" | "big";
+export type NumberCategory = "teen_ty" | "percent" | "points" | "date" | "price" | "duration" | "big";
 
 export interface NumberDrill {
   id: string;
@@ -82,6 +82,18 @@ export function generateDrill(category: NumberCategory, seed: number): NumberDri
     return {
       id, category, speak: words, display,
       accept: [normalizeAnswer(display), normalizeAnswer(words), normalizeAnswer(`${display.replace("%", " percent")}`)],
+    };
+  }
+  if (category === "points") {
+    // 百分比 vs 百分点（percentage points）：PRD 第 8 节要求的最易混对
+    const base = rng(10, 60);
+    const shift = rng(2, 8);
+    const up = rng(0, 1) === 0;
+    const display = up ? `+${shift} percentage points` : `-${shift} percentage points`;
+    const spoken = `support ${up ? "rose" : "fell"} from ${base} percent to ${base + (up ? shift : -shift)} percent — a change of ${shift} percentage ${shift === 1 ? "point" : "points"}`;
+    return {
+      id, category, speak: spoken, display,
+      accept: [normalizeAnswer(display), normalizeAnswer(`${shift} percentage points`), normalizeAnswer(`${shift} points`)],
     };
   }
   if (category === "date") {

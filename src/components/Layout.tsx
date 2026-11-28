@@ -14,6 +14,7 @@ const NAV = [
   { to: "/assessment", key: "navAssessment", icon: "✎", bottom: true },
   { to: "/progress", key: "navProgress", icon: "↗", bottom: true },
   { to: "/reports", key: "navReports", icon: "▤", bottom: true },
+  { to: "/playbook", key: "navPlaybook", icon: "📖", bottom: false },
   { to: "/settings", key: "navSettings", icon: "⚙", bottom: false },
   { to: "/listening", key: "navListening", icon: "🎧", bottom: false },
 ];

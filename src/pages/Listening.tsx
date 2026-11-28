@@ -27,7 +27,11 @@ import {
 import { Button, Card, SectionTitle, inputCls } from "../components/ui";
 
 const FEEDS_URL = `${import.meta.env.BASE_URL}data/latest.json`;
-const isSafeUrl = (u: string | undefined): u is string => typeof u === "string" && /^https:\/\//i.test(u);
+/** 官方直链统一升级为 https（BBC RSS 仍下发 http://，服务端支持 HTTPS） */
+function safeMediaUrl(u: string | undefined): string | null {
+  if (typeof u !== "string" || !/^https?:\/\//i.test(u)) return null;
+  return u.replace(/^http:\/\//i, "https://");
+}
 
 interface FeedItem {
   title: string;
@@ -46,6 +50,7 @@ function FeedsPanel() {
   const { t } = useLang();
   const [feeds, setFeeds] = useState<Feed[] | null>(null);
   const [failed, setFailed] = useState(false);
+  const [audioErrors, setAudioErrors] = useState<string[]>([]);
 
   useEffect(() => {
     let alive = true;
@@ -91,13 +96,25 @@ function FeedsPanel() {
                 <li key={i} className="rounded-lg border border-line bg-page p-2.5 text-sm">
                   <p className="leading-snug text-ink">{it.title}</p>
                   <p className="mt-0.5 text-xs text-ink2">{it.date || ""}</p>
-                  {isSafeUrl(it.audio) ? (
-                    <audio controls preload="none" src={it.audio} className="mt-1.5 w-full" style={{ height: 36 }} />
-                  ) : (
-                    <p className="mt-1 text-xs text-warn">{t("liFeedsError")}</p>
-                  )}
-                  {isSafeUrl(it.link) ? (
-                    <a href={it.link} target="_blank" rel="noopener" className="mt-1 inline-block text-xs text-accent underline-offset-2 hover:underline">
+                  {(() => {
+                    const audioUrl = safeMediaUrl(it.audio);
+                    const broken = audioErrors.includes(`${f.id}:${i}`);
+                    if (audioUrl && !broken) {
+                      return (
+                        <audio
+                          controls
+                          preload="none"
+                          src={audioUrl}
+                          className="mt-1.5 w-full"
+                          style={{ height: 36 }}
+                          onError={() => setAudioErrors((prev) => [...prev, `${f.id}:${i}`])}
+                        />
+                      );
+                    }
+                    return <p className="mt-1 text-xs text-warn">{t("liFeedsError")}</p>;
+                  })()}
+                  {safeMediaUrl(it.link) ? (
+                    <a href={safeMediaUrl(it.link)!} target="_blank" rel="noopener" className="mt-1 inline-block text-xs text-accent underline-offset-2 hover:underline">
                       {t("liOfficial")}
                     </a>
                   ) : null}
@@ -212,8 +229,8 @@ function DictationBench() {
 
   function showAll() {
     setAssisted(true);
+    setRevealed(true);
     markDictationAssisted(currentStorage());
-    setLines((prev) => prev.map((l) => ({ ...l, status: l.status })));
     setHistVersion((v) => v + 1);
   }
 
@@ -382,7 +399,7 @@ function DictationBench() {
               <ul className="max-h-56 space-y-0.5 overflow-y-auto text-xs">
                 {lines.map((l, i) => {
                   const icon = l.status === "ok" ? "✅" : l.status === "close" ? "🟡" : l.status === "miss" ? "❌" : "·";
-                  const text = l.status || revealed && i === idx ? l.text : "……";
+                  const text = assisted || l.status || (revealed && i === idx) ? l.text : "……";
                   return (
                     <li key={i}>
                       <button
@@ -442,6 +459,7 @@ function NumberTrainer() {
   const [input, setInput] = useState("");
   const [judged, setJudged] = useState<{ correct: boolean } | null>(null);
   const [replays, setReplays] = useState(0);
+  const [playedOnce, setPlayedOnce] = useState(false);
   const [assisted, setAssisted] = useState(false);
   const [correctCount, setCorrectCount] = useState(0);
   const [done, setDone] = useState(false);
@@ -454,7 +472,7 @@ function NumberTrainer() {
 
   function start() {
     // 混合出题：六类各取种子错开
-    const cats = ["teen_ty", "percent", "date", "price", "duration", "big"] as const;
+    const cats = ["teen_ty", "percent", "points", "date", "price", "duration", "big"] as const;
     const list: NumberDrill[] = [];
     for (let i = 0; i < 10; i++) list.push(generateDrill(cats[i % cats.length], Date.now() % 100000 + i * 13));
     setDrills(list);
@@ -462,6 +480,7 @@ function NumberTrainer() {
     setInput("");
     setJudged(null);
     setReplays(0);
+    setPlayedOnce(false);
     setAssisted(false);
     setCorrectCount(0);
     setDone(false);
@@ -470,6 +489,7 @@ function NumberTrainer() {
 
   /** 按 Settings 口音偏好挑 TTS voice（美/英/澳），mix 轮换 */
   function speakDrill(drill: NumberDrill, isReplay: boolean) {
+    if (!isReplay && playedOnce) return; // 独立模式首播仅 1 次，再听必须走「重播（记为辅助）」
     const synth = window.speechSynthesis;
     if (!synth) return;
     const voices = synth.getVoices().filter((v) => /^en/i.test(v.lang));
@@ -490,6 +510,8 @@ function NumberTrainer() {
     if (isReplay) {
       setReplays((v) => v + 1);
       setAssisted(true);
+    } else {
+      setPlayedOnce(true);
     }
     synth.speak(u);
   }
@@ -507,6 +529,7 @@ function NumberTrainer() {
       setInput("");
       setJudged(null);
       setReplays(0);
+      setPlayedOnce(false);
     } else {
       setDone(true);
       saveNumberSession(storage, { ...sessionResult, dateKey: "" });
@@ -533,7 +556,7 @@ function NumberTrainer() {
             {assisted ? <span className="ml-2 text-warn">{t("liNumAssistedTag")}</span> : null}
           </p>
           <div className="flex flex-wrap items-center gap-2">
-            <Button variant="ghost" className="!px-2.5 !py-1 text-xs" onClick={() => speakDrill(current, false)} disabled={replays > 0}>
+            <Button variant="ghost" className="!px-2.5 !py-1 text-xs" onClick={() => speakDrill(current, false)} disabled={playedOnce}>
               {t("liNumPlay")}
             </Button>
             <Button variant="ghost" className="!px-2.5 !py-1 text-xs" onClick={() => speakDrill(current, true)}>
@@ -558,7 +581,6 @@ function NumberTrainer() {
           {judged ? (
             <p className={`text-sm ${judged.correct ? "text-ok" : "text-warn"}`}>
               {judged.correct ? t("liNumRight") : `${t("liNumAnswer")}: ${current.display}`}
-              {judged.correct ? "" : ` · ${current.display}`}
             </p>
           ) : null}
           <div className="flex flex-wrap gap-2">

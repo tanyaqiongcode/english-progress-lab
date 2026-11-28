@@ -12,6 +12,7 @@ import SettingsPage from "./pages/Settings";
 import Speaking from "./pages/Speaking";
 import Listening from "./pages/Listening";
 import Placement from "./pages/Placement";
+import Playbook from "./pages/Playbook";
 const ScoreCard = lazy(() => import("./pages/ScoreCard"));
 import Onboarding from "./pages/Onboarding";
 
@@ -49,6 +50,7 @@ function Shell() {
             <Route path="/speaking" element={<Speaking />} />
             <Route path="/listening" element={<Listening />} />
             <Route path="/placement" element={<Placement />} />
+            <Route path="/playbook" element={<Playbook />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
           </Suspense>

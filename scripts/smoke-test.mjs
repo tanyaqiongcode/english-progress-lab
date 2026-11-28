@@ -150,6 +150,31 @@ const browser = await chromium.launch({ channel: "chrome", headless: true });
   const bridgeEntry = await page.getByText("听写工作台").count();
   check("姊妹站听写台入口存在", bridgeEntry > 0);
 
+  // Playbook：直达处方
+  await page.goto(base + "#/playbook", { waitUntil: "networkidle" });
+  await page.waitForTimeout(300);
+  const pb = await page.getByText("精听四步法").count();
+  check("Playbook 渲染（精听四步法）", pb > 0);
+  const tiers = await page.getByText("三档画像与毕业标准").count();
+  check("Playbook 三档画像", tiers > 0);
+
+  // 延迟回忆卡（演示基线 6 天前，语法纠错已到期）+ 执行摘要 + 编辑入口
+  await page.goto(base + "#/", { waitUntil: "networkidle" });
+  await page.waitForTimeout(400);
+  const recall = await page.getByText("今日延迟回忆激活").count();
+  check("延迟回忆激活卡（演示数据已到期）", recall > 0);
+  await page.goto(base + "#/reports", { waitUntil: "networkidle" });
+  await page.locator("a[href*='/reports/']").first().click();
+  await page.waitForTimeout(300);
+  const exec = await page.getByText("执行摘要").count();
+  check("报告执行摘要渲染", exec > 0);
+  const editBtn = await page.getByText("编辑", { exact: true }).count();
+  check("报告编辑入口", editBtn > 0);
+  await page.goto(base + "#/card", { waitUntil: "networkidle" });
+  await page.waitForTimeout(400);
+  const trackerToggle = await page.getByText("展示 14 天打卡进度格").count();
+  check("分享卡 14 天微缩条开关", trackerToggle > 0);
+
   // P0-1 演示隔离：退出演示 → 回到真实空状态，真实数据未被污染
   await page.goto(base + "#/", { waitUntil: "networkidle" });
   await page.getByText("退出演示").first().click();

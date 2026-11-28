@@ -68,11 +68,12 @@ export default function Placement() {
   }
 
   function generate() {
+    // 原样传入（未作答保持 -1）——让 lib/placement.ts 的完成度强校验真正拦截
     const res = placementResult({
-      vocabRows: vocabRows.map((v) => (v === 1 ? 1 : 0)),
-      listenMarks: listenMarks.map((v) => (v === -1 ? -1 : v)),
-      playCounts,
-      speakMarks: speakMarks.map((v) => (v === 1 ? 1 : 0)),
+      vocabRows: [...vocabRows],
+      listenMarks: [...listenMarks],
+      playCounts: [...playCounts],
+      speakMarks: [...speakMarks],
     });
     if (!res.complete) {
       setMissing(res.missing);

@@ -7,6 +7,7 @@
  */
 
 import { useMemo, useRef, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { useStore } from "../store";
 import { useLang, dimName } from "../lib/i18n";
 import { computeOverall, ieltsSpeakingDisplay, ieltsListeningBand, roundToHalf } from "../lib/scoring";
@@ -29,7 +30,10 @@ type DraftDims = Record<DimensionId, string>;
 const emptyDims: DraftDims = { fluency: "", grammar: "", vocabulary: "", listening: "", reasoning: "" };
 
 export default function Assessment() {
-  const { addRecord, mergeRecords, loadDemoData, clearDemoData, demoActive, trial, records } = useStore();
+  const { addRecord, updateRecord, mergeRecords, loadDemoData, clearDemoData, demoActive, trial, records } = useStore();
+  const [search] = useSearchParams();
+  // 编辑模式：/assessment?edit=<id> 回填原记录，保存后原地更新（保持原 id）
+  const editRecord = search.get("edit") ? (records.find((r) => r.id === search.get("edit")) ?? null) : null;
   const { t, lang } = useLang();
   const [copied, setCopied] = useState<"prompt" | null>(null);
 
@@ -41,19 +45,33 @@ export default function Assessment() {
   const fileRef = useRef<HTMLInputElement>(null);
 
   // 手动录入区
-  const [date, setDate] = useState(() => localToday());
-  const [type, setType] = useState<AssessmentType>("baseline");
-  const [assistance, setAssistance] = useState<AssistanceStatus>("independent");
-  const [dims, setDims] = useState<DraftDims>(emptyDims);
-  const [ielts, setIelts] = useState({ fc: "", lr: "", gra: "", p: "" });
-  const [listeningCorrect, setListeningCorrect] = useState("");
-  const [trainingDayOverride, setTrainingDayOverride] = useState("");
-  const [minutes, setMinutes] = useState("");
-  const [strengths, setStrengths] = useState("");
-  const [weaknesses, setWeaknesses] = useState("");
-  const [grammar, setGrammar] = useState("");
-  const [vocab, setVocab] = useState("");
-  const [notes, setNotes] = useState("");
+  const [date, setDate] = useState(() => editRecord?.assessmentDate ?? localToday());
+  const [type, setType] = useState<AssessmentType>(editRecord?.assessmentType ?? "baseline");
+  const [assistance, setAssistance] = useState<AssistanceStatus>(editRecord?.assistanceStatus ?? "independent");
+  const [dims, setDims] = useState<DraftDims>(() => {
+    const d: DraftDims = { ...emptyDims };
+    if (editRecord) {
+      for (const dim of DIMENSIONS) {
+        const v = editRecord.dimensionScores[dim.id];
+        d[dim.id] = v === null || v === undefined ? "" : String(v);
+      }
+    }
+    return d;
+  });
+  const [ielts, setIelts] = useState(() => ({
+    fc: editRecord?.ieltsSpeaking?.fluencyCoherence?.toString() ?? "",
+    lr: editRecord?.ieltsSpeaking?.lexicalResource?.toString() ?? "",
+    gra: editRecord?.ieltsSpeaking?.grammaticalRangeAccuracy?.toString() ?? "",
+    p: editRecord?.ieltsSpeaking?.pronunciation?.toString() ?? "",
+  }));
+  const [listeningCorrect, setListeningCorrect] = useState(editRecord?.ieltsListening ? String(editRecord.ieltsListening.correct) : "");
+  const [trainingDayOverride, setTrainingDayOverride] = useState(editRecord?.trainingDay ? String(editRecord.trainingDay) : "");
+  const [minutes, setMinutes] = useState(editRecord?.practiceMinutes ? String(editRecord.practiceMinutes) : "");
+  const [strengths, setStrengths] = useState(() => (editRecord?.strengths ?? []).join("\n"));
+  const [weaknesses, setWeaknesses] = useState(() => (editRecord?.weaknesses ?? []).join("\n"));
+  const [grammar, setGrammar] = useState(() => (editRecord?.grammarCorrections ?? []).join("\n"));
+  const [vocab, setVocab] = useState(() => (editRecord?.vocabularyRecommendations ?? []).join("\n"));
+  const [notes, setNotes] = useState(editRecord?.notes ?? "");
   const [savedMsg, setSavedMsg] = useState("");
 
   const trialDay = currentTrainingDay(trial);
@@ -125,8 +143,24 @@ export default function Assessment() {
       isDemo: false,
       practiceMinutes: minutes.trim() !== "" && Number(minutes) > 0 ? Number(minutes) : null,
     };
-    addRecord(record);
-    setSavedMsg(t("asSaved"));
+    if (editRecord) {
+      // 原地更新：保持原 id 与 createdAt；表单没有的字段（评分依据、转录等）原样保留
+      updateRecord(editRecord.id, {
+        ...record,
+        dimensionDetails: editRecord.dimensionDetails,
+        transcript: editRecord.transcript,
+        improvedAnswer: editRecord.improvedAnswer,
+        improvementSuggestions: editRecord.improvementSuggestions,
+        nextSessionPlan: editRecord.nextSessionPlan,
+        assessmentLimitations: editRecord.assessmentLimitations,
+        source: editRecord.source,
+        isDemo: editRecord.isDemo,
+      });
+      setSavedMsg(t("asUpdateSaved"));
+    } else {
+      addRecord(record);
+      setSavedMsg(t("asSaved"));
+    }
     setDims(emptyDims);
     setIelts({ fc: "", lr: "", gra: "", p: "" });
     setListeningCorrect("");
@@ -208,6 +242,11 @@ export default function Assessment() {
       <div>
         <h1 className="text-2xl font-bold text-ink">{t("asTitle")}</h1>
         <p className="mt-1 text-sm leading-relaxed text-ink2">{t("asIntro")}</p>
+        {editRecord ? (
+          <div className="mt-2 rounded-lg border border-warn/30 bg-warn/5 p-2.5 text-xs text-warn">
+            {t("asEditBanner", { date: editRecord.assessmentDate })}
+          </div>
+        ) : null}
       </div>
 
       {/* 模式状态 */}
@@ -432,7 +471,7 @@ export default function Assessment() {
 
         <div className="mt-5 flex flex-wrap items-center gap-3">
           <Button onClick={saveManual} disabled={liveOverall.overall === null}>
-            {t("asSaveRecord")}
+            {editRecord ? t("asUpdateSave") : t("asSaveRecord")}
           </Button>
           {savedMsg ? <span className="text-sm text-ok">{savedMsg} ✓</span> : null}
         </div>

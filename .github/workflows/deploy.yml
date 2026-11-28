@@ -4,6 +4,12 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # GITHUB_TOKEN 推送的 commit（每日素材 bot）不会触发 on:push——
+  # 用 workflow_run 桥接，素材更新完成后自动重建部署 Pages
+  workflow_run:
+    workflows: ["Update listening feeds (daily podcasts)"]
+    types: [completed]
+    branches: [main]
 
 permissions:
   contents: read
@@ -16,6 +22,8 @@ concurrency:
 
 jobs:
   build:
+    # push 触发直接构建；workflow_run 触发仅在上游成功时构建
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

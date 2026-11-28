@@ -4,6 +4,7 @@
  */
 
 import { Link } from "react-router-dom";
+import { useMemo, useState } from "react";
 import { useStore } from "../store";
 import { useLang } from "../lib/i18n";
 import { progressComparison } from "../lib/progress";
@@ -11,10 +12,13 @@ import { currentTrainingDay, scaledSchedule, phaseOf, trialCompletion } from "..
 import { DIMENSIONS } from "../lib/types";
 import { OverallPanel, DimensionRows } from "../components/ScoreDisplay";
 import { TrialTracker } from "../components/TrialTracker";
+import { DIMENSION_PRESCRIPTION } from "../lib/playbook";
+import { collectRecallDue, markRecallActivated, readRecallState } from "../lib/recall";
+import { currentStorage } from "../lib/storage";
 import { Button, Card, EmptyState, SectionTitle, Badge } from "../components/ui";
 
 export default function Dashboard() {
-  const { records, trial, loadDemoData } = useStore();
+  const { records, trial, loadDemoData, demoActive } = useStore();
   const { t, lang } = useLang();
 
   const today = new Date();
@@ -81,7 +85,31 @@ export default function Dashboard() {
         )
       : null;
 
+  const prescription = weakest ? DIMENSION_PRESCRIPTION[weakest.id] : null;
   const schedule = scaledSchedule(trial.dailyMinutes);
+
+  // 延迟回忆队列（+1/+3/+7 天三阶，epl.v1.recall）
+  const [recallVersion, setRecallVersion] = useState(0);
+  const [demoHiddenRecall, setDemoHiddenRecall] = useState<string[]>([]);
+  const dueRecall = useMemo(
+    () =>
+      collectRecallDue(
+        records,
+        readRecallState(currentStorage()),
+        today,
+        demoActive ? new Set(demoHiddenRecall) : undefined
+      ),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [records, recallVersion, demoActive, demoHiddenRecall]
+  );
+  const [revealedRecall, setRevealedRecall] = useState<string[]>([]);
+  function activateRecall(key: string, stage: 1 | 3 | 7) {
+    // 演示模式的激活只记内存（不污染真实 recall 状态）
+    if (!demoActive) markRecallActivated(currentStorage(), key, stage);
+    setDemoHiddenRecall((prev) => (demoActive ? [...prev, key] : prev));
+    setRecallVersion((v) => v + 1);
+    setRevealedRecall((prev) => prev.filter((k) => k !== key));
+  }
   const phase = day ? phaseOf(day) : null;
   const typeName =
     latest.assessmentType === "baseline"
@@ -124,7 +152,7 @@ export default function Dashboard() {
         <TrialTracker trial={trial} records={records} />
       ) : null}
 
-      {weakest ? (
+      {weakest && prescription ? (
         <Card className="p-5">
           <SectionTitle>{t("dashWeaknessAndNext")}</SectionTitle>
           <p className="text-sm leading-relaxed text-ink">
@@ -138,6 +166,59 @@ export default function Dashboard() {
               {latest.dimensionDetails[weakest.id]!.suggestion}
             </p>
           ) : null}
+          <p className="mt-2.5 text-sm">
+            <span className="text-ink2">{t("dashPrescription", { name: lang === "zh" ? prescription.label.zh : prescription.label.en })} </span>
+            <Link to={`/playbook#${prescription.anchor}`} className="text-accent underline-offset-2 hover:underline">
+              {lang === "zh" ? "训练指南" : "Playbook"} →
+            </Link>
+            <span className="text-line"> · </span>
+            <Link to={prescription.tool} className="text-accent underline-offset-2 hover:underline">
+              {prescription.tool === "/listening" ? t("navListening") : t("navSpeaking")} →
+            </Link>
+          </p>
+        </Card>
+      ) : null}
+
+      {dueRecall.length > 0 ? (
+        <Card className="p-5">
+          <SectionTitle hint={t("recallHint")}>{t("recallTitle")}</SectionTitle>
+          <ul className="space-y-2.5">
+            {dueRecall.slice(0, 6).map((item) => {
+              const revealedItem = revealedRecall.includes(item.key);
+              return (
+                <li key={item.key} className="rounded-lg border border-line bg-page p-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-sm font-medium text-ink line-through decoration-warn/60">{item.wrong}</span>
+                    <Badge tone="neutral">
+                      {item.kind === "grammar" ? (lang === "zh" ? "语法" : "Grammar") : lang === "zh" ? "词汇" : "Vocab"} · {t("recallStage", { stage: item.stage })}
+                    </Badge>
+                  </div>
+                  <div className="mt-1.5 flex flex-wrap items-center gap-2.5">
+                    {revealedItem ? (
+                      <span className="text-sm font-medium text-ok">{item.right}</span>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => setRevealedRecall((prev) => [...prev, item.key])}
+                        className="rounded-full border border-accent/40 bg-accent/10 px-3 py-1 text-xs font-medium text-accent"
+                      >
+                        {t("recallReveal")}
+                      </button>
+                    )}
+                    {revealedItem ? (
+                      <Button variant="ghost" className="!px-2.5 !py-1 text-xs" onClick={() => activateRecall(item.key, item.stage)}>
+                        {t("recallActivate")}
+                      </Button>
+                    ) : null}
+                    <Link to={`/reports/${item.recordId}`} className="text-xs text-ink2 underline-offset-2 hover:underline">
+                      {lang === "zh" ? "出处" : "source"}
+                    </Link>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+          {dueRecall.length > 6 ? <p className="mt-2 text-xs text-ink2">+{dueRecall.length - 6}…</p> : null}
         </Card>
       ) : null}
 

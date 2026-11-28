@@ -52,9 +52,11 @@ def fetch_feed(feed):
             link = enclosure.get("url", "")
         items.append({
             "title": title,
-            "link": link,
+            # BBC 官方 RSS 仍下发 http:// 直链（服务端支持 HTTPS）——入库统一升级，
+            # 避免 HTTPS 页面下 Mixed Content 拦截播放器与原文链接
+            "link": link.replace("http://", "https://", 1),
             "date": (item.findtext("pubDate") or "").strip(),
-            "audio": enclosure.get("url", "") if enclosure is not None else "",
+            "audio": (enclosure.get("url", "") if enclosure is not None else "").replace("http://", "https://", 1),
         })
         if len(items) >= MAX_ITEMS:
             break

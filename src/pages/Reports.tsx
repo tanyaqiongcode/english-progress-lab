@@ -10,7 +10,7 @@ import { useLang } from "../lib/i18n";
 import { RUBRIC_VERSION, type AssessmentRecord } from "../lib/types";
 import { ieltsSpeakingDisplay } from "../lib/scoring";
 import { progressComparison } from "../lib/progress";
-import { buildTextReport, exportWord, limitationsOf } from "../lib/report";
+import { buildBilingualTextReport, buildTextReport, buildExecSummary, exportWord, limitationsOf } from "../lib/report";
 import { DimensionRows, OverallPanel } from "../components/ScoreDisplay";
 import { Badge, Button, Card, EmptyState, SectionTitle } from "../components/ui";
 
@@ -35,6 +35,8 @@ export default function Reports() {
   const { id } = useParams();
   const navigate = useNavigate();
   const [copied, setCopied] = useState(false);
+  const [viewLang, setViewLang] = useState<"zh" | "en" | "bi">(lang === "en" ? "en" : "zh");
+
 
   const sorted = useMemo(
     () => [...records].sort((a, b) => (b.assessmentDate + b.createdAt).localeCompare(a.assessmentDate + a.createdAt)),
@@ -42,8 +44,8 @@ export default function Reports() {
   );
   const current: AssessmentRecord | null = id ? (sorted.find((r) => r.id === id) ?? null) : null;
 
-  async function copyReport(r: AssessmentRecord) {
-    const text = buildTextReport(r, lang);
+  async function copyReport() {
+    const text = reportText;
     try {
       await navigator.clipboard.writeText(text);
     } catch {
@@ -118,6 +120,8 @@ export default function Reports() {
   const limits = limitationsOf(r, lang);
   // 与 Dashboard / 进步页同一套可比口径（lib/progress.ts）
   const comparison = progressComparison(records, r);
+  const execLines = buildExecSummary(r, comparison, lang);
+  const reportText = viewLang === "bi" ? buildBilingualTextReport(r, comparison) : buildTextReport(r, viewLang, comparison);
 
   return (
     <div className="space-y-5">
@@ -125,6 +129,9 @@ export default function Reports() {
         <button type="button" onClick={() => navigate("/reports")} className="text-sm text-accent">
           ← {t("rpTitle")}
         </button>
+        <Link to={`/assessment?edit=${r.id}`}>
+          <Button variant="ghost" className="!px-3 !py-1.5 text-xs">{t("rpEdit")}</Button>
+        </Link>
         <Button
           variant="danger"
           className="!px-3 !py-1.5 text-xs"
@@ -152,6 +159,13 @@ export default function Reports() {
           </div>
         ) : null}
       </div>
+
+      <Card className="p-5">
+        <SectionTitle>{t("rpExecSummary")}</SectionTitle>
+        <ul className="list-inside list-disc space-y-1 text-sm leading-relaxed text-ink">
+          {execLines.map((line, i) => <li key={i}>{line}</li>)}
+        </ul>
+      </Card>
 
       <Card className="p-5 sm:p-7">
         <OverallPanel record={r} delta={comparison.delta} deltaSubject={comparison.subject} scoreLabel={t("dashFinalScore")} embedded />
@@ -269,15 +283,40 @@ export default function Reports() {
       ) : null}
 
       <Card className="p-5 no-print">
+        <SectionTitle
+          hint={
+            <span className="flex gap-1.5" role="group" aria-label={t("rpReportText")}>
+              {(["zh", "en", "bi"] as const).map((v) => (
+                <button
+                  key={v}
+                  type="button"
+                  aria-pressed={viewLang === v}
+                  onClick={() => setViewLang(v)}
+                  className={`rounded-full border px-2.5 py-0.5 text-xs font-medium ${
+                    viewLang === v ? "border-accent bg-accent/10 text-accent" : "border-line bg-card text-ink2"
+                  }`}
+                >
+                  {t(v === "zh" ? "rpLangZh" : v === "en" ? "rpLangEn" : "rpLangBi")}
+                </button>
+              ))}
+            </span>
+          }
+        >
+          {t("rpReportText")}
+        </SectionTitle>
+        <pre className="max-h-96 overflow-y-auto whitespace-pre-wrap text-xs leading-relaxed text-ink">{reportText}</pre>
+      </Card>
+
+      <Card className="p-5 no-print">
         <SectionTitle hint={`rubric v${RUBRIC_VERSION}`}>Export</SectionTitle>
         <div className="flex flex-wrap gap-2.5">
-          <Button variant="ghost" onClick={() => copyReport(r)}>
+          <Button variant="ghost" onClick={copyReport}>
             {copied ? t("commonCopied") + " ✓" : t("rpCopyReport")}
           </Button>
           <Button variant="ghost" onClick={() => window.print()}>
             {t("rpPrintPdf")}
           </Button>
-          <Button variant="ghost" onClick={() => exportWord(r, lang)}>
+          <Button variant="ghost" onClick={() => exportWord(r, lang, comparison)}>
             {t("rpExportWord")}
           </Button>
           <Link to={`/card?id=${r.id}`}>

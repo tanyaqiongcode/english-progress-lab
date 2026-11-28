@@ -41,6 +41,7 @@ interface AppStore {
   deleteRecord: (id: string) => void;
   clearDemoData: () => void;
   loadDemoData: () => void;
+  updateRecord: (id: string, patch: Partial<AssessmentRecord>) => void;
   updateSettings: (patch: Partial<Settings>) => void;
   updateTrial: (patch: Partial<TrialConfig>) => void;
 }
@@ -123,6 +124,12 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         setDemoRecordsState(demoRecords());
         setDemoTrial({ joined: true, startDate: demoStartDate(), dailyMinutes: 90 });
         setDemoActive(true);
+      },
+      updateRecord(id, patch) {
+        const dispatch = active ? setDemoRecordsState : setRealRecords;
+        dispatch((prev) =>
+          prev.map((r) => (r.id === id ? { ...r, ...patch, id: r.id, createdAt: r.createdAt } : r))
+        );
       },
       updateSettings(patch) {
         setSettings((prev) => ({ ...prev, ...patch }));

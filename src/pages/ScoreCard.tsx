@@ -8,6 +8,7 @@ import { useSearchParams } from "react-router-dom";
 import { useStore } from "../store";
 import { useLang } from "../lib/i18n";
 import { progressComparison } from "../lib/progress";
+import { trialDayStatuses } from "../lib/trial";
 import {
   drawScoreCard,
   exportCardPng,
@@ -20,7 +21,7 @@ import { Button, Card, EmptyState, inputCls } from "../components/ui";
 import type { AssessmentRecord } from "../lib/types";
 
 export default function ScoreCard() {
-  const { records } = useStore();
+  const { records, trial } = useStore();
   const { t, lang } = useLang();
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -36,6 +37,11 @@ export default function ScoreCard() {
   const [cardLang, setCardLang] = useState<CardLang>("bi");
   const [summary, setSummary] = useState("");
   const [pngUrl, setPngUrl] = useState<string | null>(null);
+  const [showTracker, setShowTracker] = useState(false);
+  const trackerStrip = useMemo(
+    () => (trial.joined && showTracker ? trialDayStatuses(trial, records) : undefined),
+    [trial, records, showTracker]
+  );
   const [savedMsg, setSavedMsg] = useState("");
 
   const record: AssessmentRecord | null = sorted.find((r) => r.id === selectedId) ?? sorted[sorted.length - 1] ?? null;
@@ -48,7 +54,7 @@ export default function ScoreCard() {
 
   useEffect(() => {
     if (!record || !canvasRef.current) return;
-    drawScoreCard(canvasRef.current, record, { ratio, theme, lang: cardLang, summary, delta })
+    drawScoreCard(canvasRef.current, record, { ratio, theme, lang: cardLang, summary, delta, trackerStrip })
       .then(() => {
         // 生成 dataURL：手机端长按 <img> 即可保存到相册（<a download> 在 iOS/微信里体验差）
         try {
@@ -167,10 +173,22 @@ export default function ScoreCard() {
         </div>
       ) : null}
 
+      {trial.joined ? (
+        <label className="flex items-center gap-2 text-sm text-ink">
+          <input
+            type="checkbox"
+            checked={showTracker}
+            onChange={(e) => setShowTracker(e.target.checked)}
+            className="h-4 w-4 accent-[#7897BB]"
+          />
+          {t("scShowTracker")}
+        </label>
+      ) : null}
+
       <div className="flex flex-wrap items-center gap-3">
         <Button
           onClick={() => {
-            exportCardPng(record, { ratio, theme, lang: cardLang, summary, delta }, `english-progress-${record.assessmentDate}-${ratio.replace(":", "x")}.png`);
+            exportCardPng(record, { ratio, theme, lang: cardLang, summary, delta, trackerStrip }, `english-progress-${record.assessmentDate}-${ratio.replace(":", "x")}.png`);
             setSavedMsg("PNG ✓");
             window.setTimeout(() => setSavedMsg(""), 3000);
           }}

@@ -5,6 +5,7 @@
  */
 
 import { DIMENSIONS, RUBRIC_VERSION, type AssessmentRecord } from "./types";
+import type { ProgressComparison } from "./progress";
 import { ieltsSpeakingDisplay } from "./scoring";
 import { translate, pick, dimName } from "./i18n";
 import type { UiLanguage } from "./types";
@@ -32,6 +33,40 @@ function typeLabel(type: string, lang: UiLanguage): string {
   return map[type] ? t(map[type], lang) : type;
 }
 
+/** 执行摘要：总分、可比变化、强弱维度、首要行动（报告详情/导出共用） */
+export function buildExecSummary(
+  r: AssessmentRecord,
+  comparison: ProgressComparison | null,
+  lang: UiLanguage
+): string[] {
+  const L: string[] = [];
+  const scored = DIMENSIONS.filter((d) => r.dimensionScores[d.id] !== null);
+  if (r.overall !== null) {
+    L.push(
+      lang === "zh"
+        ? `综合评分 ${r.overall.toFixed(1)}/100${r.overallComplete ? "" : `（${t("commonPartial", lang)}）`}`
+        : `Overall ${r.overall.toFixed(1)}/100${r.overallComplete ? "" : ` (${t("commonPartial", lang)})`}`
+    );
+  }
+  if (comparison?.delta !== null && comparison?.delta !== undefined && comparison.subject) {
+    const subject = lang === "zh" ? comparison.subject.zh : comparison.subject.en;
+    const sign = comparison.delta >= 0 ? "+" : "";
+    L.push(lang === "zh" ? `${translate("commonCompareSubject", lang, { subject })} ${sign}${comparison.delta.toFixed(1)}` : `${sign}${comparison.delta.toFixed(1)} vs ${subject}`);
+  }
+  if (scored.length >= 2) {
+    const best = scored.reduce((a, b) => ((r.dimensionScores[b.id] as number) > (r.dimensionScores[a.id] as number) ? b : a));
+    const worst = scored.reduce((a, b) => ((r.dimensionScores[b.id] as number) < (r.dimensionScores[a.id] as number) ? b : a));
+    L.push(
+      lang === "zh"
+        ? `最强 ${best.en} ${r.dimensionScores[best.id]}；最弱 ${worst.en} ${r.dimensionScores[worst.id]}`
+        : `Strongest ${best.en} ${r.dimensionScores[best.id]}; weakest ${worst.en} ${r.dimensionScores[worst.id]}`
+    );
+    const action = r.dimensionDetails?.[worst.id]?.suggestion ?? r.improvementSuggestions?.[0];
+    if (action) L.push(lang === "zh" ? `首要行动：${action}` : `First action: ${action}`);
+  }
+  return L;
+}
+
 export function limitationsOf(r: AssessmentRecord, lang: UiLanguage): string[] {
   const out: string[] = [];
   if (r.isDemo) out.push(t("rpLimitationDemo", lang));
@@ -43,10 +78,18 @@ export function limitationsOf(r: AssessmentRecord, lang: UiLanguage): string[] {
 }
 
 /** 纯文本 / Markdown 报告（用于复制） */
-export function buildTextReport(r: AssessmentRecord, lang: UiLanguage): string {
+export function buildTextReport(r: AssessmentRecord, lang: UiLanguage, comparison?: ProgressComparison | null): string {
   const L: string[] = [];
   const title = lang === "zh" ? "每日英语练习回顾与评估" : "Daily English Practice Review & Evaluation";
   L.push(`# ${title}`);
+  if (comparison) {
+    const exec = buildExecSummary(r, comparison, lang);
+    if (exec.length > 0) {
+      L.push(`## ${t("rpExecSummary", lang)}`);
+      exec.forEach((line) => L.push(`- ${line}`));
+      L.push("");
+    }
+  }
   L.push(`${r.assessmentDate} · ${typeLabel(r.assessmentType, lang)} · ${assistanceLabel(r.assistanceStatus, lang)}${r.trainingDay ? ` · ${t("commonDay", lang).replace("{n}", String(r.trainingDay))}/14` : ""}`);
   L.push("");
   L.push(`## ${t("rpDimensions", lang)}`);
@@ -115,7 +158,12 @@ function esc(s: string): string {
 }
 
 /** Word (.doc) 报告：HTML in doc，Word/Pages 可直接打开 */
-export function buildWordHtml(r: AssessmentRecord, lang: UiLanguage): string {
+/** 双语对照报告：中文全文 + 分隔 + 英文全文 */
+export function buildBilingualTextReport(r: AssessmentRecord, comparison?: ProgressComparison | null): string {
+  return `${buildTextReport(r, "zh", comparison)}\n\n${"---".repeat(12)}\n\n${buildTextReport(r, "en", comparison)}`;
+}
+
+export function buildWordHtml(r: AssessmentRecord, lang: UiLanguage, comparison?: ProgressComparison | null): string {
   const rows = DIMENSIONS.map((d) => {
     const s = r.dimensionScores[d.id];
     const det = r.dimensionDetails?.[d.id];
@@ -136,6 +184,7 @@ export function buildWordHtml(r: AssessmentRecord, lang: UiLanguage): string {
 <head><meta charset="utf-8"><title>${esc(r.assessmentDate)}</title></head>
 <body style="font-family:'Helvetica Neue',Arial,'PingFang SC',sans-serif;max-width:680px;margin:0 auto;color:#171717">
   <h1>${esc(lang === "zh" ? "每日英语练习回顾与评估" : "Daily English Practice Review & Evaluation")}</h1>
+  ${comparison ? `<h2>${esc(t("rpExecSummary", lang))}</h2><ul>${buildExecSummary(r, comparison, lang).map((line) => `<li>${esc(line)}</li>`).join("")}</ul>` : ""}
   <p>${esc(r.assessmentDate)} · ${esc(typeLabel(r.assessmentType, lang))} · ${esc(assistanceLabel(r.assistanceStatus, lang))}${r.trainingDay ? ` · ${esc(t("commonDay", lang).replace("{n}", String(r.trainingDay)))}/14` : ""}</p>
   <h2>${esc(t("dashFinalScore", lang))}: ${r.overall !== null ? r.overall.toFixed(1) : esc(t("commonNotAssessed", lang))}/100${r.overallComplete ? "" : ` (${esc(t("commonPartial", lang))})`}</h2>
   <table border="1" cellspacing="0" cellpadding="6" style="border-collapse:collapse;width:100%;font-size:12px">
@@ -181,7 +230,7 @@ export function downloadBlob(blob: Blob, filename: string): void {
   window.setTimeout(() => URL.revokeObjectURL(url), 4000);
 }
 
-export function exportWord(r: AssessmentRecord, lang: UiLanguage): void {
-  const html = buildWordHtml(r, lang);
+export function exportWord(r: AssessmentRecord, lang: UiLanguage, comparison?: ProgressComparison | null): void {
+  const html = buildWordHtml(r, lang, comparison);
   downloadBlob(new Blob(["\ufeff", html], { type: "application/msword" }), `english-progress-${r.assessmentDate}.doc`);
 }

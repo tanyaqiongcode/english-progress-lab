@@ -32,6 +32,49 @@ export interface CardOptions {
   summary?: string;
   /** 与上次可比测评的变化，null 表示无可比记录 */
   delta?: number | null;
+  /** 14 天打卡微缩条（可选；加入实验后才展示开关） */
+  trackerStrip?: Array<{ day: number; state: "done" | "today" | "missed" | "upcoming"; overall: number | null }> | null;
+}
+
+/** 14 天打卡微缩条：done 填充蓝 / today 描边 / missed 浅灰 / upcoming 空框 */
+function drawTrackerStrip(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  k: number,
+  strip: NonNullable<CardOptions["trackerStrip"]>,
+  p: Palette
+): void {
+  const size = 13 * k;
+  const gap = 4 * k;
+  ctx.fillStyle = p.ink2;
+  ctx.font = font(16 * k, 600);
+  ctx.fillText("14-DAY TRACKER", x, y - 8 * k);
+  strip.forEach((d, i) => {
+    const cx = x + i * (size + gap);
+    if (d.state === "done") {
+      ctx.fillStyle = p.accent;
+      ctx.fillRect(cx, y, size, size);
+    } else if (d.state === "today") {
+      ctx.strokeStyle = p.accent;
+      ctx.lineWidth = 2 * k;
+      ctx.strokeRect(cx, y, size, size);
+    } else if (d.state === "missed") {
+      ctx.fillStyle = p.line;
+      ctx.fillRect(cx, y, size, size);
+    } else {
+      ctx.strokeStyle = p.line;
+      ctx.lineWidth = 1.5 * k;
+      ctx.strokeRect(cx, y, size, size);
+    }
+    if (d.state === "done" || d.state === "today") {
+      // 测评日（D1/D7/D14）画暖色下划点
+      if (d.day === 1 || d.day === 7 || d.day === 14) {
+        ctx.fillStyle = "#D97706";
+        ctx.fillRect(cx, y + size + 2 * k, size, 2.5 * k);
+      }
+    }
+  });
 }
 
 interface Palette {
@@ -249,6 +292,9 @@ export async function drawScoreCard(
     ctx.font = font(24 * k, 600);
     ctx.fillText(appUrl(), pad, h - pad - 20 * k);
 
+    if (opts.trackerStrip && opts.trackerStrip.length === 14) {
+      drawTrackerStrip(ctx, pad, h - pad - 86 * k, k, opts.trackerStrip, p);
+    }
     // QR
     const qrSize = 170 * k;
     ctx.drawImage(qrImg, w - pad - qrSize, h - pad - qrSize - 30 * k, qrSize, qrSize);
@@ -328,6 +374,9 @@ export async function drawScoreCard(
         ctx.fillText(ln, pad, y + 30 * k);
         y += 40 * k;
       }
+    }
+    if (opts.trackerStrip && opts.trackerStrip.length === 14) {
+      drawTrackerStrip(ctx, pad, h - pad - qrSize - 64 * k, k, opts.trackerStrip, p);
     }
     ctx.fillStyle = p.accent;
     ctx.font = font(20 * k, 600);
