@@ -49,7 +49,9 @@ IELTS Listening：只有完整 40 题测试才允许填写 correct（0–40 答�
 - 50–59：频繁停顿，句子结构不完整，需借助提示才能继续；
 - 0–49：难以组成可理解的完整句子。
 
-最终请只输出如下 JSON（不要额外文字）：
+输出分两部分：
+第一部分（正文）：用中文给出完整的教练式评估——逐维度引用原文证据、指出错误、给出改进建议，并针对你最没把握的判断提出 2–3 个追问，让我补充回答后再修正分数。这部分可以自由对话。
+第二部分（末尾）：把最终结果附在回复末尾，用如下 JSON 写进 \`\`\`json 代码块（供平台导入，不要改动字段名）：
 {
   "assessment_type": "baseline | midpoint | final | practice",
   "assistance_status": "independent | assisted | reading_aloud | immediate_repetition | delayed_recall",
@@ -125,7 +127,9 @@ Band anchors (observable performance):
 - 50-59: frequent pauses, incomplete structures, needs prompts to continue;
 - 0-49: struggles to produce comprehensible complete sentences.
 
-Finally output ONLY the following JSON (no extra text):
+Structure your reply in two parts.
+Part 1 (the body): a full coaching assessment in English — per-dimension evidence from the original answer, errors, suggestions, plus 2-3 follow-up questions about the judgements you are least sure of, so the learner can respond before scores are finalised. Free conversation is fine here.
+Part 2 (at the end): append the final result as the following JSON inside a \`\`\`json code block (field names must stay exactly as below, for platform import):
 {
   "assessment_type": "baseline | midpoint | final | practice",
   "assistance_status": "independent | assisted | reading_aloud | immediate_repetition | delayed_recall",

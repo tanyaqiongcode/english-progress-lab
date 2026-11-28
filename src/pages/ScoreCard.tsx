@@ -4,9 +4,10 @@
  */
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { useStore } from "../store";
 import { useLang } from "../lib/i18n";
-import { deltaVsComparable } from "../lib/scoring";
+import { progressComparison } from "../lib/progress";
 import {
   drawScoreCard,
   exportCardPng,
@@ -27,7 +28,9 @@ export default function ScoreCard() {
     () => [...records].sort((a, b) => (a.assessmentDate + a.createdAt).localeCompare(b.assessmentDate + b.createdAt)),
     [records]
   );
-  const [selectedId, setSelectedId] = useState(sorted[sorted.length - 1]?.id ?? "");
+  const [search] = useSearchParams();
+  // 从报告详情跳转时带上 ?id=，分享卡默认选中该条记录
+  const [selectedId, setSelectedId] = useState(search.get("id") ?? sorted[sorted.length - 1]?.id ?? "");
   const [ratio, setRatio] = useState<CardRatio>("3:4");
   const [theme, setTheme] = useState<CardTheme>("light");
   const [cardLang, setCardLang] = useState<CardLang>("bi");
@@ -36,30 +39,10 @@ export default function ScoreCard() {
 
   const record: AssessmentRecord | null = sorted.find((r) => r.id === selectedId) ?? sorted[sorted.length - 1] ?? null;
 
+  // 与全站统一的可比口径（lib/progress.ts）：仅完整分 + 仅 independent
   const delta = useMemo(() => {
     if (!record || record.overall === null) return null;
-    const idx = sorted.findIndex((r) => r.id === record.id);
-    let prev = null as AssessmentRecord | null;
-    for (let i = idx - 1; i >= 0; i--) {
-      const c = sorted[i];
-      if (
-        c.overall !== null &&
-        c.rubricVersion === record.rubricVersion &&
-        c.assistanceStatus === record.assistanceStatus &&
-        ((["baseline", "midpoint", "final"].includes(record.assessmentType) &&
-          ["baseline", "midpoint", "final"].includes(c.assessmentType)) ||
-          c.assessmentType === record.assessmentType)
-      ) {
-        prev = c;
-        break;
-      }
-    }
-    return deltaVsComparable(
-      { overall: record.overall, assessmentType: record.assessmentType, rubricVersion: record.rubricVersion, assistanceStatus: record.assistanceStatus },
-      prev && prev.overall !== null
-        ? { overall: prev.overall, assessmentType: prev.assessmentType, rubricVersion: prev.rubricVersion, assistanceStatus: prev.assistanceStatus }
-        : null
-    );
+    return progressComparison(sorted, record).delta;
   }, [record, sorted]);
 
   useEffect(() => {

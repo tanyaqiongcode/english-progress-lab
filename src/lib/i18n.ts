@@ -392,6 +392,16 @@ export function useLang(): LangCtx {
   return useContext(LangContext);
 }
 
+/** 旧版本把翻译后的文本存进设置 value（切语言后下拉失配）——把存量值归一化为稳定枚举 key */
+export function normalizeEnumValue(value: string, keys: string[]): string {
+  if (!value || keys.includes(value)) return value;
+  for (const k of keys) {
+    const entry = STR[k];
+    if (entry && (entry.zh === value || entry.en === value)) return k;
+  }
+  return value;
+}
+
 /** 维度名的双语选择 */
 export function dimName(id: string, lang: UiLanguage): string {
   const d = DIMENSIONS.find((x) => x.id === id);

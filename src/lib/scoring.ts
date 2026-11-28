@@ -44,10 +44,12 @@ export interface OverallResult {
  * 计算综合评分。
  * - 五维齐全：加权求和，保留一位小数；
  * - 部分完成：按已完成维度权重重新归一化得到暂定分（PRD 规则）。
- *   仅当已完成权重 ≥ 0.5 时采用归一化——权重太低时归一化会过度外推
- *   （例如单看 0.2 权重的 50 分会外推为 250），此时退化为已完成维度的
- *   简单平均（等权重维度下两者数学上一致）。两种暂定分都必须由调用方
- *   标注 Partial Assessment，不得与完整评分混用；
+ *   仅当已完成权重 ≥ 0.5 时采用归一化，否则退化为已完成维度的简单
+ *   平均——数学上归一化恒在 [0,100] 内（此前注释里“外推出 250”的
+ *   例子有误），但低覆盖时已评估维度往往偏科，等权平均比加权归一化
+ *   更保守、跨过 0.5 阈值前后的口径差异也是刻意为之的保守取舍。
+ *   两种暂定分都必须由调用方标注 Partial Assessment，不得与完整
+ *   评分混用（比较守门见 isComparablePair）；
  * - 结果始终夹取到 [0, 100]；
  * - 全部缺失：null（Not Assessed），绝不返回 0。
  */
@@ -160,11 +162,6 @@ export function ieltsListeningBand(correct: number): number | null {
   return 2.0;
 }
 
-/** 与上一次"可比"记录的分数差。
- * 可比条件 = 同规则版本 + 同辅助条件 + 同类评估角色：
- * - 实验前后测（baseline / midpoint / final）彼此可比——这是 14 天实验的设计目的；
- * - practice 记录只与 practice 记录可比。
- */
 const TRIAL_TYPES = new Set(["baseline", "midpoint", "final"]);
 
 export function isComparableRole(a: string, b: string): boolean {
@@ -172,16 +169,44 @@ export function isComparableRole(a: string, b: string): boolean {
   return a === b;
 }
 
+/**
+ * 两条记录是否可用于“能力进步”比较（唯一守门实现，progress.ts 与
+ * 分享卡共用）：
+ * - 两边都必须是完整评分（五维齐全）——完整与部分评估不得混比；
+ * - 双方辅助条件一致且必须为 independent——types.ts 的既定设计：
+ *   “只有 independent 才计入独立能力对比”，两次看稿朗读之间的
+ *   差值不是能力进步；
+ * - 同规则版本 + 同类评估角色（前后测彼此可比，practice 只比 practice）。
+ */
+export interface ComparablePairInput {
+  overall: number;
+  overallComplete: boolean;
+  assessmentType: string;
+  rubricVersion: string;
+  assistanceStatus: string;
+}
+
+export function isComparablePair(
+  current: ComparablePairInput,
+  previous: ComparablePairInput
+): boolean {
+  return (
+    current.overallComplete === true &&
+    previous.overallComplete === true &&
+    current.assistanceStatus === "independent" &&
+    previous.assistanceStatus === "independent" &&
+    previous.rubricVersion === current.rubricVersion &&
+    isComparableRole(previous.assessmentType, current.assessmentType)
+  );
+}
+
+/** 与上一次“可比”记录的分数差。守门见 isComparablePair。 */
 export function deltaVsComparable(
-  current: { overall: number; assessmentType: string; rubricVersion: string; assistanceStatus: string },
-  previous: { overall: number; assessmentType: string; rubricVersion: string; assistanceStatus: string } | null
+  current: ComparablePairInput,
+  previous: ComparablePairInput | null
 ): number | null {
   if (!previous) return null;
-  if (
-    previous.rubricVersion !== current.rubricVersion ||
-    previous.assistanceStatus !== current.assistanceStatus ||
-    !isComparableRole(previous.assessmentType, current.assessmentType)
-  ) {
+  if (!isComparablePair(current, previous)) {
     // 条件不可比时明确返回 null，调用方不得宣称进步或退步
     return null;
   }

@@ -277,7 +277,10 @@ function buildRecord(o: Record<string, unknown>): { record: AssessmentRecord | n
     ? (o.assessmentType ?? o.assessment_type)
     : "practice";
 
-  const detailsRaw = (o.dimensionDetails ?? o.dimension_evidence) as
+  // 提示词与示例 JSON 用 snake_case（dimension_details）；兼容 camelCase 与
+  // 历史 key dimension_evidence。此前漏掉 dimension_details 导致导入的
+  // 评分依据被整体静默丢弃。
+  const detailsRaw = (o.dimension_details ?? o.dimensionDetails ?? o.dimension_evidence) as
     | Record<string, unknown>
     | undefined;
   const dimensionDetails: Partial<Record<DimensionId, DimensionDetail>> = {};
@@ -347,6 +350,11 @@ function buildRecord(o: Record<string, unknown>): { record: AssessmentRecord | n
     grammarCorrections: strArray(o.grammarCorrections ?? o.grammar_corrections),
     vocabularyRecommendations: strArray(o.vocabularyRecommendations ?? o.vocabulary_recommendations),
     notes: str(o.notes) || undefined,
+    transcript: str(o.transcript) || undefined,
+    improvedAnswer: str(o.improved_answer ?? o.improvedAnswer) || undefined,
+    improvementSuggestions: strArray(o.improvement_suggestions ?? o.improvementSuggestions),
+    nextSessionPlan: strArray(o.next_session_plan ?? o.nextSessionPlan),
+    assessmentLimitations: strArray(o.assessment_limitations ?? o.assessmentLimitations),
     isDemo: o.isDemo === true,
     practiceMinutes: intOrNull(o.practiceMinutes ?? o.practice_minutes),
   };

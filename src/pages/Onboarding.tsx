@@ -54,12 +54,12 @@ export default function Onboarding({ onDone }: { onDone: () => void }) {
         {step === 1 ? (
           <>
             <Field label={t("stCurrentLevel")}>
-              <Select value={level} onChange={setLevel} options={[{ value: "", label: "–" }, ...LEVELS.map((k) => ({ value: t(k), label: t(k) }))]} />
+              <Select value={level} onChange={setLevel} options={[{ value: "", label: "–" }, ...LEVELS.map((k) => ({ value: k, label: t(k) }))]} />
             </Field>
             <Field label={t("stGoals")}>
               <div className="flex flex-wrap gap-1.5">
                 {GOALS.map((g) => {
-                  const v = t(g);
+                  const v = g; // 存稳定枚举 key，渲染时再 t()
                   const active = goals.includes(v);
                   return (
                     <button
@@ -85,7 +85,7 @@ export default function Onboarding({ onDone }: { onDone: () => void }) {
             <Field label={t("stAccent")}>
               <div className="flex flex-wrap gap-1.5">
                 {ACCENTS.map((a) => {
-                  const v = t(a);
+                  const v = a; // 存稳定枚举 key，渲染时再 t()
                   return (
                     <button
                       key={a}

@@ -21,7 +21,7 @@ function rec(partial: Partial<AssessmentRecord>): AssessmentRecord {
     },
     dimensionDetails: undefined,
     overall: partial.overall ?? 71.2,
-    overallComplete: true,
+    overallComplete: partial.overallComplete ?? true,
     ieltsSpeaking: null,
     ieltsListening: null,
     strengths: [],
@@ -73,9 +73,16 @@ describe("progressComparison（三页共用比较口径）", () => {
     expect(c.subject).toBeNull();
   });
 
-  it("partial 分不参与比较（overall null 不存在，但 complete=false 仍可比? 设计为可比）", () => {
+  it("部分评估与完整评分不得混比 → delta=null（PRD 口径）", () => {
     const p = rec({ assessmentDate: "2026-11-25", overall: 74, assessmentType: "midpoint", overallComplete: false });
     const c = progressComparison([base, p], p);
-    expect(c.delta).toBe(2.8);
+    expect(c.delta).toBeNull();
+  });
+
+  it("辅助表达（assisted）记录之间不算能力进步", () => {
+    const a1 = rec({ assessmentDate: "2026-11-23", overall: 70, assessmentType: "practice", assistanceStatus: "assisted" });
+    const a2 = rec({ assessmentDate: "2026-11-25", overall: 80, assessmentType: "practice", assistanceStatus: "assisted" });
+    const c = progressComparison([base, a1, a2], a2);
+    expect(c.delta).toBeNull();
   });
 });

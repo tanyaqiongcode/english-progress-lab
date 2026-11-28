@@ -10,11 +10,11 @@ import { useStore } from "../store";
 
 const NAV = [
   { to: "/", key: "navDashboard", icon: "◎", bottom: true },
+  { to: "/speaking", key: "navSpeaking", icon: "🗣", bottom: true },
   { to: "/assessment", key: "navAssessment", icon: "✎", bottom: true },
   { to: "/progress", key: "navProgress", icon: "↗", bottom: true },
   { to: "/reports", key: "navReports", icon: "▤", bottom: true },
-  { to: "/settings", key: "navSettings", icon: "⚙", bottom: true },
-  { to: "/speaking", key: "navSpeaking", icon: "🗣", bottom: false },
+  { to: "/settings", key: "navSettings", icon: "⚙", bottom: false },
   { to: "/listening", key: "navListening", icon: "🎧", bottom: false },
 ];
 

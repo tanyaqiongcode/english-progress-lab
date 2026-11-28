@@ -196,10 +196,10 @@ export async function drawScoreCard(
     for (const dim of DIMENSIONS) {
       const score = record.dimensionScores[dim.id];
       const assessed = score !== null && score !== undefined;
-      const name = label(dim.zh, dim.en, opts.lang);
+      // 顶行统一英文名（maxWidth 防撞右侧分数）；中文名并入下方权重行
       ctx.fillStyle = assessed ? p.ink : p.ink2;
       ctx.font = font(28 * k, 500);
-      ctx.fillText(name, pad, y + 26 * k);
+      ctx.fillText(dim.en, pad, y + 26 * k, contentW - 150 * k);
       // 分数
       ctx.fillStyle = assessed ? p.ink : p.ink2;
       ctx.font = font(30 * k, 600);
@@ -213,10 +213,13 @@ export async function drawScoreCard(
         ctx.fillStyle = p.accent;
         ctx.fillRect(pad, barY, (contentW * (score as number)) / 100, 6 * k);
       }
-      // 权重
+      // 下行：中文名 · 权重（英文版只保留权重）
       ctx.fillStyle = p.ink2;
       ctx.font = font(20 * k);
-      ctx.fillText(`${T("commonWeight", opts.lang === "en" ? "en" : "zh")}: ${Math.round(dim.weight * 100)}%`, pad, barY + 34 * k);
+      const weightText = opts.lang === "en"
+        ? `${T("commonWeight", "en")}: ${Math.round(dim.weight * 100)}%`
+        : `${dim.zh} · ${T("commonWeight", "zh")}: ${Math.round(dim.weight * 100)}%`;
+      ctx.fillText(weightText, pad, barY + 34 * k);
       y += rowH;
     }
 

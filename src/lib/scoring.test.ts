@@ -136,7 +136,7 @@ describe("ieltsListeningBand（仅完整 40 题测试）", () => {
 });
 
 describe("deltaVsComparable（可比性守门）", () => {
-  const base = { rubricVersion: "1.0", assistanceStatus: "independent" };
+  const base = { rubricVersion: "1.0", assistanceStatus: "independent", overallComplete: true };
   it("基线 → 中期（同为实验前后测）可比", () => {
     const delta = deltaVsComparable(
       { overall: 73.2, assessmentType: "midpoint", ...base },
@@ -153,15 +153,31 @@ describe("deltaVsComparable（可比性守门）", () => {
   });
   it("辅助条件不同不可比 → null", () => {
     const delta = deltaVsComparable(
-      { overall: 80, assessmentType: "baseline", rubricVersion: "1.0", assistanceStatus: "assisted" },
-      { overall: 71.2, assessmentType: "baseline", rubricVersion: "1.0", assistanceStatus: "independent" }
+      { overall: 80, assessmentType: "baseline", rubricVersion: "1.0", assistanceStatus: "assisted", overallComplete: true },
+      { overall: 71.2, assessmentType: "baseline", rubricVersion: "1.0", assistanceStatus: "independent", overallComplete: true }
     );
     expect(delta).toBeNull();
   });
   it("规则版本不同不可比 → null", () => {
     const delta = deltaVsComparable(
-      { overall: 80, assessmentType: "baseline", rubricVersion: "1.1", assistanceStatus: "independent" },
-      { overall: 71.2, assessmentType: "baseline", rubricVersion: "1.0", assistanceStatus: "independent" }
+      { overall: 80, assessmentType: "baseline", rubricVersion: "1.1", assistanceStatus: "independent", overallComplete: true },
+      { overall: 71.2, assessmentType: "baseline", rubricVersion: "1.0", assistanceStatus: "independent", overallComplete: true }
+    );
+    expect(delta).toBeNull();
+  });
+  it("双方都是看稿朗读 → 不算能力进步（仅 independent 参与对比）", () => {
+    const ra = { rubricVersion: "1.0", assistanceStatus: "reading_aloud", overallComplete: true };
+    const delta = deltaVsComparable(
+      { overall: 80, assessmentType: "practice", ...ra },
+      { overall: 71.2, assessmentType: "practice", ...ra }
+    );
+    expect(delta).toBeNull();
+  });
+  it("部分评估与完整评分不得混比 → null", () => {
+    const partial = { overall: 85, assessmentType: "midpoint", rubricVersion: "1.0", assistanceStatus: "independent", overallComplete: false };
+    const delta = deltaVsComparable(
+      partial,
+      { overall: 71.2, assessmentType: "baseline", ...base }
     );
     expect(delta).toBeNull();
   });

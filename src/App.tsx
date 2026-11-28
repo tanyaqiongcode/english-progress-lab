@@ -1,17 +1,17 @@
 import { HashRouter, Routes, Route, Navigate } from "react-router-dom";
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { StoreProvider, useStore } from "./store";
 import { LangContext, translate } from "./lib/i18n";
 import type { UiLanguage } from "./lib/types";
 import { Layout } from "./components/Layout";
 import Dashboard from "./pages/Dashboard";
 import Assessment from "./pages/Assessment";
-import Progress from "./pages/Progress";
+const Progress = lazy(() => import("./pages/Progress"));
 import Reports from "./pages/Reports";
 import SettingsPage from "./pages/Settings";
 import Speaking from "./pages/Speaking";
 import Listening from "./pages/Listening";
-import ScoreCard from "./pages/ScoreCard";
+const ScoreCard = lazy(() => import("./pages/ScoreCard"));
 import Onboarding from "./pages/Onboarding";
 
 function Shell() {
@@ -36,6 +36,7 @@ function Shell() {
         {showOnboarding && records.length === 0 ? (
           <Onboarding onDone={() => setShowOnboarding(false)} />
         ) : (
+          <Suspense fallback={<div className="p-10 text-center text-sm text-ink2">…</div>}>
           <Routes>
             <Route path="/" element={<Dashboard />} />
             <Route path="/assessment" element={<Assessment />} />
@@ -48,6 +49,7 @@ function Shell() {
             <Route path="/listening" element={<Listening />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
+          </Suspense>
         )}
       </Layout>
     </LangContext.Provider>

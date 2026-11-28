@@ -143,7 +143,7 @@ export default function Assessment() {
     setImportError("");
     setParsed(null);
     try {
-      const result = parseImported(JSON.parse(text));
+      const result = parseImported(JSON.parse(extractJsonText(text)));
       if (result.records.length === 0) {
         setImportError(t("asImportBad", { msg: result.warnings[0] ?? "no valid records" }));
         return;
@@ -197,7 +197,7 @@ export default function Assessment() {
     const opts: Array<{ value: string; label: string }> = allowEmpty
       ? [{ value: "", label: t("commonNotAssessed") }]
       : [];
-    for (let v = 4; v <= 9.001; v = Math.round((v + 0.5) * 10) / 10) {
+    for (let v = 2; v <= 9.001; v = Math.round((v + 0.5) * 10) / 10) {
       opts.push({ value: String(v), label: v.toFixed(1) });
     }
     return opts;
@@ -439,6 +439,16 @@ export default function Assessment() {
       </Card>
     </div>
   );
+}
+
+/** ChatGPT 常把 JSON 包在 ```json 围栏或正文里——提取首个平衡的 {...} 再解析 */
+function extractJsonText(raw: string): string {
+  const fence = raw.match(/```(?:json)?\s*([\s\S]*?)```/i);
+  const candidate = fence ? fence[1] : raw;
+  const start = candidate.indexOf("{");
+  const end = candidate.lastIndexOf("}");
+  if (start >= 0 && end > start) return candidate.slice(start, end + 1);
+  return candidate.trim();
 }
 
 function parseBand(v: string): number | null {

@@ -243,7 +243,7 @@ export default function Reports() {
           <Button variant="ghost" onClick={() => exportWord(r, lang)}>
             {t("rpExportWord")}
           </Button>
-          <Link to="/card">
+          <Link to={`/card?id=${r.id}`}>
             <Button variant="ghost">{t("rpExportPng")} / {t("rpShareCard")}</Button>
           </Link>
         </div>

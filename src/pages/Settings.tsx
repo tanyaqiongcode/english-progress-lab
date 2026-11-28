@@ -2,9 +2,9 @@
  * 设置：学习档案（新用户初始化项）、14 天实验、数据与隐私。
  */
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useStore } from "../store";
-import { useLang } from "../lib/i18n";
+import { normalizeEnumValue, useLang } from "../lib/i18n";
 import { exportBundle, parseImported } from "../lib/storage";
 import { BASE_SCHEDULE, scaledSchedule } from "../lib/trial";
 import { RUBRIC_VERSION, type AssessmentRecord, type TrialConfig } from "../lib/types";
@@ -20,6 +20,18 @@ export default function SettingsPage() {
   const [msg, setMsg] = useState("");
   const [importWarn, setImportWarn] = useState<string[]>([]);
   const fileRef = useRef<HTMLInputElement>(null);
+
+  // 一次性迁移：旧版本把“中级 / 雅思备考 / 美音”这类翻译文本存为 value，
+  // 切换中英后下拉匹配不到而重置。统一改存稳定枚举 key。
+  useEffect(() => {
+    updateSettings({
+      currentLevel: normalizeEnumValue(settings.currentLevel, LEVELS),
+      targetLevel: normalizeEnumValue(settings.targetLevel, LEVELS),
+      accent: normalizeEnumValue(settings.accent, ACCENTS),
+      goals: settings.goals.map((g) => normalizeEnumValue(g, GOALS)).filter((g) => GOALS.includes(g)),
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   function flash(text: string) {
     setMsg(text);
@@ -85,14 +97,14 @@ export default function SettingsPage() {
             <Select
               value={settings.currentLevel}
               onChange={(v) => updateSettings({ currentLevel: v })}
-              options={[{ value: "", label: "–" }, ...LEVELS.map((k) => ({ value: t(k), label: t(k) }))]}
+              options={[{ value: "", label: "–" }, ...LEVELS.map((k) => ({ value: k, label: t(k) }))]}
             />
           </Field>
           <Field label={t("stTargetLevel")}>
             <Select
               value={settings.targetLevel}
               onChange={(v) => updateSettings({ targetLevel: v })}
-              options={[{ value: "", label: "–" }, ...LEVELS.map((k) => ({ value: t(k), label: t(k) }))]}
+              options={[{ value: "", label: "–" }, ...LEVELS.map((k) => ({ value: k, label: t(k) }))]}
             />
           </Field>
           <Field label={t("stTargetBand")}>
@@ -139,7 +151,7 @@ export default function SettingsPage() {
           <Field label={t("stGoals")}>
             <div className="flex flex-wrap gap-1.5">
               {GOALS.map((g) => {
-                const v = t(g);
+                const v = g; // 存稳定枚举 key，渲染时再 t()
                 const active = settings.goals.includes(v);
                 return (
                   <button
@@ -165,7 +177,7 @@ export default function SettingsPage() {
             <Select
               value={settings.accent}
               onChange={(v) => updateSettings({ accent: v })}
-              options={[{ value: "", label: "–" }, ...ACCENTS.map((k) => ({ value: t(k), label: t(k) }))]}
+              options={[{ value: "", label: "–" }, ...ACCENTS.map((k) => ({ value: k, label: t(k) }))]}
             />
           </Field>
         </div>

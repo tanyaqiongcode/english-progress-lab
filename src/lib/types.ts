@@ -89,6 +89,16 @@ export interface AssessmentRecord {
   grammarCorrections: string[];
   vocabularyRecommendations: string[];
   notes?: string;
+  /** 原始回答转录（PRD：评估必须引用原始回答） */
+  transcript?: string;
+  /** AI 给出的地道改写 */
+  improvedAnswer?: string;
+  /** 针对性改进建议（提示词 improvement_suggestions） */
+  improvementSuggestions?: string[];
+  /** 下一次训练计划（提示词 next_session_plan） */
+  nextSessionPlan?: string[];
+  /** 评估局限性说明（提示词 assessment_limitations） */
+  assessmentLimitations?: string[];
   /** 演示数据永远不允许与真实记录混淆 */
   isDemo: boolean;
   /** 本次练习时长（分钟），可选 */

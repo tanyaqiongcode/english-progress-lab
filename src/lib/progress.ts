@@ -7,7 +7,7 @@
  * "无可比历史记录"（硬编码 delta={null}）就是口径分裂的结果。
  */
 
-import { isComparableRole, round1 } from "./scoring";
+import { isComparablePair, round1 } from "./scoring";
 import type { AssessmentRecord } from "./types";
 
 export interface ComparisonSubject {
@@ -53,19 +53,28 @@ export function findComparablePrevious(
   records: AssessmentRecord[],
   current: AssessmentRecord
 ): AssessmentRecord | null {
+  if (current.overall === null || !current.overallComplete) return null;
+  const cur = {
+    overall: current.overall,
+    overallComplete: current.overallComplete,
+    assessmentType: current.assessmentType,
+    rubricVersion: current.rubricVersion,
+    assistanceStatus: current.assistanceStatus,
+  };
   const asc = sortByDateAsc(records);
   const idx = asc.findIndex((r) => r.id === current.id);
   const before = idx >= 0 ? asc.slice(0, idx) : asc.filter((r) => r.id !== current.id);
   for (let i = before.length - 1; i >= 0; i--) {
     const cand = before[i];
-    if (cand.overall === null) continue;
-    if (
-      cand.rubricVersion === current.rubricVersion &&
-      cand.assistanceStatus === current.assistanceStatus &&
-      isComparableRole(cand.assessmentType, current.assessmentType)
-    ) {
-      return cand;
-    }
+    if (cand.overall === null || !cand.overallComplete) continue;
+    const prevInput = {
+      overall: cand.overall,
+      overallComplete: cand.overallComplete,
+      assessmentType: cand.assessmentType,
+      rubricVersion: cand.rubricVersion,
+      assistanceStatus: cand.assistanceStatus,
+    };
+    if (isComparablePair(cur, prevInput)) return cand;
   }
   return null;
 }
