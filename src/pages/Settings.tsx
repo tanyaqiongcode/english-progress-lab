@@ -4,6 +4,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useStore } from "../store";
+import { Link } from "react-router-dom";
 import { normalizeEnumValue, useLang } from "../lib/i18n";
 import { exportBundle, parseImported } from "../lib/storage";
 import { BASE_SCHEDULE, scaledSchedule } from "../lib/trial";
@@ -229,6 +230,9 @@ export default function SettingsPage() {
             90 min = {BASE_SCHEDULE.map((m) => m.minutes).join(" + ")}
           </p>
         </div>
+        <p className="mt-3 text-xs leading-relaxed text-ink2">
+          <Link to="/placement" className="text-accent underline-offset-2 hover:underline">{t("liPlacementLink")}</Link>
+        </p>
         <p className="mt-3 text-xs leading-relaxed text-ink2">{t("stTrialNote", { v: RUBRIC_VERSION })}</p>
       </Card>
 

@@ -95,9 +95,6 @@ export function Layout({ children }: { children: ReactNode }) {
               >
                 <span aria-hidden className="mr-2">{n.icon}</span>
                 {t(n.key)}
-                {(n.to === "/speaking" || n.to === "/listening") && (
-                  <span className="ml-2 text-xs text-ink2">V1.1</span>
-                )}
               </Link>
             ))}
           </nav>

@@ -1,0 +1,173 @@
+{
+  "updated": "2026-11-27T08:57:53.690738+00:00",
+  "feeds": [
+    {
+      "id": "bbc-6me",
+      "name": "BBC 6 Minute English",
+      "url": "https://podcasts.files.bbci.co.uk/p02pc9tn.rss",
+      "items": [
+        {
+          "title": "Is Gen Z getting less intelligent?",
+          "link": "http://www.bbc.co.uk/programmes/p0ppzy2r",
+          "date": "Thu, 26 Nov 2026 09:31:00 +0000",
+          "audio": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0ppzxv4.mp3"
+        },
+        {
+          "title": "Are microplastics harming us?",
+          "link": "http://www.bbc.co.uk/programmes/p0pnt62q",
+          "date": "Thu, 19 Nov 2026 10:07:00 +0000",
+          "audio": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pnsz8p.mp3"
+        },
+        {
+          "title": "Learning from different generations",
+          "link": "http://www.bbc.co.uk/programmes/p0pmkr5c",
+          "date": "Thu, 12 Nov 2026 09:59:00 +0000",
+          "audio": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pmkqml.mp3"
+        },
+        {
+          "title": "Could vaccines cure cancer?",
+          "link": "http://www.bbc.co.uk/programmes/p0pldm3h",
+          "date": "Thu, 05 Nov 2026 09:36:00 +0000",
+          "audio": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pldlfg.mp3"
+        },
+        {
+          "title": "Is aircon the answer to a heating world?",
+          "link": "http://www.bbc.co.uk/programmes/p0pk7d0p",
+          "date": "Thu, 29 Oct 2026 09:09:00 +0000",
+          "audio": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pk7c8b.mp3"
+        },
+        {
+          "title": "What should you eat for a better night’s sleep?",
+          "link": "http://www.bbc.co.uk/programmes/p0phz9z7",
+          "date": "Thu, 22 Oct 2026 09:56:00 +0000",
+          "audio": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0phyzz9.mp3"
+        },
+        {
+          "title": "Why has gold got so expensive?",
+          "link": "http://www.bbc.co.uk/programmes/p0pgs2w6",
+          "date": "Thu, 15 Oct 2026 09:24:00 +0000",
+          "audio": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pgs15w.mp3"
+        },
+        {
+          "title": "Are people drinking less alcohol?",
+          "link": "http://www.bbc.co.uk/programmes/p0pflmn5",
+          "date": "Thu, 08 Oct 2026 08:28:00 +0000",
+          "audio": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pfllv6.mp3"
+        }
+      ],
+      "fetched_at": "2026-11-27T08:57:53.690738+00:00"
+    },
+    {
+      "id": "bbc-globalnews",
+      "name": "BBC Global News Podcast",
+      "url": "https://downloads.bbc.co.uk/podcasts/worldservice/globalnews/rss.xml",
+      "items": [
+        {
+          "title": "President Zelensky voices his frustration with the US",
+          "link": "http://www.bbc.co.uk/programmes/p0pq5lhm",
+          "date": "Fri, 27 Nov 2026 05:20:00 +0000",
+          "audio": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pq5lc7.mp3"
+        },
+        {
+          "title": "Net migration to UK at lowest level since 1997",
+          "link": "http://www.bbc.co.uk/programmes/p0pq2ymt",
+          "date": "Thu, 26 Nov 2026 16:09:00 +0000",
+          "audio": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pq2tz0.mp3"
+        },
+        {
+          "title": "Trump approves Elon Musk's plan for data centres in space",
+          "link": "http://www.bbc.co.uk/programmes/p0ppz1kd",
+          "date": "Thu, 26 Nov 2026 05:34:00 +0000",
+          "audio": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0ppz1cj.mp3"
+        },
+        {
+          "title": "US announces new tariffs on China and other countries",
+          "link": "http://www.bbc.co.uk/programmes/p0ppwqrn",
+          "date": "Wed, 25 Nov 2026 16:47:00 +0000",
+          "audio": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0ppwplz.mp3"
+        },
+        {
+          "title": "Huawei has been found guilty of bank fraud in the US",
+          "link": "http://www.bbc.co.uk/programmes/p0pprc4x",
+          "date": "Wed, 25 Nov 2026 06:05:00 +0000",
+          "audio": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0ppr6k6.mp3"
+        },
+        {
+          "title": "Is Jensen Huang's reinstatement good news for China?",
+          "link": "http://www.bbc.co.uk/programmes/p0ppp111",
+          "date": "Tue, 24 Nov 2026 16:47:00 +0000",
+          "audio": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0ppnzlx.mp3"
+        },
+        {
+          "title": "Stock markets jump after Nvidia boss reinstated",
+          "link": "http://www.bbc.co.uk/programmes/p0ppkqn5",
+          "date": "Tue, 24 Nov 2026 05:48:00 +0000",
+          "audio": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0ppkq65.mp3"
+        },
+        {
+          "title": "Jensen Huang reinstated as Nvidia CEO",
+          "link": "http://www.bbc.co.uk/programmes/p0pphgd5",
+          "date": "Mon, 23 Nov 2026 16:08:00 +0000",
+          "audio": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pphdx7.mp3"
+        }
+      ],
+      "fetched_at": "2026-11-27T08:57:53.690738+00:00"
+    },
+    {
+      "id": "cnn10",
+      "name": "CNN 10",
+      "url": "https://feeds.megaphone.fm/WMHY2232473209",
+      "items": [
+        {
+          "title": "26 Years Later: The US Loses Its Measles-Free Status",
+          "link": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/swap.fm/track/2nzGkisFXQswLYT5s325/traffic.megaphone.fm/WMHY4396426804.mp3",
+          "date": "Fri, 20 Nov 2026 12:38:00 -0000",
+          "audio": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/swap.fm/track/2nzGkisFXQswLYT5s325/traffic.megaphone.fm/WMHY4396426804.mp3"
+        },
+        {
+          "title": "How a California Freeway Ban Could Impact a Self-Driving Car Company",
+          "link": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/swap.fm/track/2nzGkisFXQswLYT5s325/traffic.megaphone.fm/WMHY3862194444.mp3",
+          "date": "Thu, 19 Nov 2026 14:25:00 -0000",
+          "audio": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/swap.fm/track/2nzGkisFXQswLYT5s325/traffic.megaphone.fm/WMHY3862194444.mp3"
+        },
+        {
+          "title": "A New Octopus Study Spotlights Nature’s Most Extreme Escape Artists",
+          "link": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/swap.fm/track/2nzGkisFXQswLYT5s325/traffic.megaphone.fm/WMHY7345720081.mp3",
+          "date": "Wed, 18 Nov 2026 11:59:00 -0000",
+          "audio": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/swap.fm/track/2nzGkisFXQswLYT5s325/traffic.megaphone.fm/WMHY7345720081.mp3"
+        },
+        {
+          "title": "Spacex’s Starship Makes History With Midair Catch Upon Return to Earth",
+          "link": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/swap.fm/track/2nzGkisFXQswLYT5s325/traffic.megaphone.fm/WMHY3321612276.mp3",
+          "date": "Tue, 17 Nov 2026 12:56:00 -0000",
+          "audio": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/swap.fm/track/2nzGkisFXQswLYT5s325/traffic.megaphone.fm/WMHY3321612276.mp3"
+        },
+        {
+          "title": "A Rare Nationwide Ground Stop Brings All US Air Traffic to a Standstill",
+          "link": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/swap.fm/track/2nzGkisFXQswLYT5s325/traffic.megaphone.fm/WMHY4210096965.mp3",
+          "date": "Mon, 16 Nov 2026 12:21:00 -0000",
+          "audio": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/swap.fm/track/2nzGkisFXQswLYT5s325/traffic.megaphone.fm/WMHY4210096965.mp3"
+        },
+        {
+          "title": "A Desk Drawer Discovery Sheds New Light on 'I Have a Dream' Speech",
+          "link": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/swap.fm/track/2nzGkisFXQswLYT5s325/traffic.megaphone.fm/WMHY4632923948.mp3",
+          "date": "Fri, 13 Nov 2026 15:37:00 -0000",
+          "audio": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/swap.fm/track/2nzGkisFXQswLYT5s325/traffic.megaphone.fm/WMHY4632923948.mp3"
+        },
+        {
+          "title": "US Traffic Fatalities Reach Their Lowest Point in More Than a Decade",
+          "link": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/swap.fm/track/2nzGkisFXQswLYT5s325/traffic.megaphone.fm/WMHY8258533932.mp3",
+          "date": "Thu, 12 Nov 2026 14:10:00 -0000",
+          "audio": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/swap.fm/track/2nzGkisFXQswLYT5s325/traffic.megaphone.fm/WMHY8258533932.mp3"
+        },
+        {
+          "title": "Why a History-Making Ocean Liner Is Being Sunk on Purpose",
+          "link": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/swap.fm/track/2nzGkisFXQswLYT5s325/traffic.megaphone.fm/WMHY6932755406.mp3",
+          "date": "Wed, 11 Nov 2026 14:51:00 -0000",
+          "audio": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/swap.fm/track/2nzGkisFXQswLYT5s325/traffic.megaphone.fm/WMHY6932755406.mp3"
+        }
+      ],
+      "fetched_at": "2026-11-27T08:57:53.690738+00:00"
+    }
+  ]
+}

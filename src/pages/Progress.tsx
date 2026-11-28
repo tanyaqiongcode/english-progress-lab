@@ -21,6 +21,7 @@ import {
 } from "recharts";
 import { useStore } from "../store";
 import { currentStorage } from "../lib/storage";
+import { readNumberHistory } from "../lib/numbers";
 import { useLang } from "../lib/i18n";
 import { DIMENSIONS, type AssessmentRecord } from "../lib/types";
 import { trialCompletion, toLocalDateStr } from "../lib/trial";
@@ -110,6 +111,15 @@ export default function Progress() {
 
   // 同源数据桥：雅思听口站（ielts-listen-speak-7plus）的打卡/听写/定位数据（只读）
   const ls7 = useMemo(() => readLs7Bridge(currentStorage()), []);
+  const numberHistory = useMemo(() => readNumberHistory(currentStorage()), []);
+  const numberLatest = useMemo(() => {
+    const dates = Object.keys(numberHistory).sort();
+    const last = dates[dates.length - 1];
+    if (!last) return null;
+    const h = numberHistory[last];
+    const pct = (x: { c: number; t: number }) => (x.t > 0 ? Math.round((x.c / x.t) * 100) : null);
+    return { date: last, ind: pct(h.ind), asst: pct(h.asst) };
+  }, [numberHistory]);
 
   const completion = trialCompletion(
     records.filter((r) => r.overall !== null).map((r) => r.assessmentDate),
@@ -243,6 +253,23 @@ export default function Progress() {
               <p className="mt-1 text-[11px] text-ink2">{t("bridgeDictation")}</p>
             </div>
           ) : null}
+        </Card>
+      ) : null}
+
+      {numberLatest ? (
+        <Card className="p-5">
+          <SectionTitle hint={numberLatest.date}>{t("liNumAcc")}</SectionTitle>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div className="rounded-lg border border-line bg-page p-3 text-center">
+              <p className="big-number text-2xl text-ink">{numberLatest.ind !== null ? `${numberLatest.ind}%` : "–"}</p>
+              <p className="mt-1 text-xs text-ink2">{t("commonIndependent")}</p>
+            </div>
+            <div className="rounded-lg border border-line bg-page p-3 text-center">
+              <p className="big-number text-2xl text-ink">{numberLatest.asst !== null ? `${numberLatest.asst}%` : "–"}</p>
+              <p className="mt-1 text-xs text-ink2">{t("commonAssisted")}*</p>
+            </div>
+          </div>
+          <p className="mt-2 text-xs text-ink2">* {t("commonAssisted")}：{t("liNumHint")}</p>
         </Card>
       ) : null}
 

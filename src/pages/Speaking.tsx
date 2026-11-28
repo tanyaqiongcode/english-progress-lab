@@ -6,6 +6,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import { SisterSwitch } from "./Listening";
 import { useStore } from "../store";
 import { useLang } from "../lib/i18n";
 import {
@@ -74,6 +75,19 @@ export default function Speaking() {
   const [checkedIds, setCheckedIds] = useState<string[]>([]);
   const [copied, setCopied] = useState(false);
 
+  // 组件卸载（切走路由）时释放麦克风轨道与语音识别——否则手机顶部红点常亮
+  useEffect(() => {
+    return () => {
+      try {
+        if (recorderRef.current && recorderRef.current.state === "recording") recorderRef.current.stop();
+      } catch { /* ignore */ }
+      streamRef.current?.getTracks().forEach((tr) => tr.stop());
+      try {
+        recogRef.current?.stop();
+      } catch { /* ignore */ }
+    };
+  }, []);
+
   // 准备倒计时：归零自动进入作答阶段
   useEffect(() => {
     if (phase !== "prep") return;
@@ -100,6 +114,7 @@ export default function Speaking() {
     setAudioUrl(null);
     setCheckedIds([]);
     setCopied(false);
+    setTranscript(""); // 换题/换模式时不残留上一题的转录
     if (audioUrl) URL.revokeObjectURL(audioUrl);
   }
 
@@ -120,7 +135,9 @@ export default function Speaking() {
         if (e.data.size > 0) chunksRef.current.push(e.data);
       };
       recorder.onstop = () => {
-        const blob = new Blob(chunksRef.current, { type: "audio/webm" });
+        // iOS/macOS Safari 的 MediaRecorder 实际产出 audio/mp4——硬编码 webm 会导致回放静音
+        const type = recorder.mimeType || chunksRef.current[0]?.type || "audio/webm";
+        const blob = new Blob(chunksRef.current, { type });
         setAudioUrl(URL.createObjectURL(blob));
         streamRef.current?.getTracks().forEach((tr) => tr.stop());
         setRecording(false);
@@ -226,14 +243,19 @@ export default function Speaking() {
     window.setTimeout(() => setCopied(false), 4000);
   }
 
-  const hintsVisible = phase === "idle" || phase === "done";
+  // 考场规则：cue card 要点在准备/作答阶段全程可见（真实考试如此）；
+  // 只隐藏「套路提示」hint；followUps 是作答结束后的二次训练素材。
+  const hintVisible = phase === "idle" || phase === "done";
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold text-ink">{t("spStationTitle")}</h1>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-bold text-ink">{t("spStationTitle")}</h1>
         <p className="mt-1.5 text-sm leading-relaxed text-ink2">{t("spStationIntro")}</p>
         <p className="mt-1 text-xs text-ink2">{t("spPhaseIdleHint")}</p>
+        </div>
+        <SisterSwitch active="speaking" />
       </div>
 
       {/* 场景选择 */}
@@ -294,7 +316,7 @@ export default function Speaking() {
         </SectionTitle>
         <p className="text-[15px] font-medium leading-relaxed text-ink">{questionText}</p>
         <p className="mt-1 text-xs text-ink2">{question.zh}</p>
-        {hintsVisible && question.points ? (
+        {question.points ? (
           <div className="mt-3 rounded-lg border border-line bg-page p-3">
             <p className="text-xs font-medium text-ink2">{t("spPart2Cue")}</p>
             <ul className="mt-1.5 list-inside list-disc space-y-0.5 text-sm text-ink">
@@ -302,7 +324,7 @@ export default function Speaking() {
             </ul>
           </div>
         ) : null}
-        {hintsVisible && question.hint ? (
+        {hintVisible && question.hint ? (
           <p className="mt-2 text-xs leading-relaxed text-ink2">
             💡 {lang === "zh" ? question.hint.zh : question.hint.en}
           </p>
@@ -352,6 +374,18 @@ export default function Speaking() {
       {/* 完成后：回放 + 自评 + 转录 + 生成材料 */}
       {phase === "done" ? (
         <>
+          {question.followUps?.length ? (
+            <Card className="p-5">
+              <SectionTitle>{lang === "zh" ? "考官追问 · 二次训练" : "Examiner follow-ups · round two"}</SectionTitle>
+              <ul className="list-inside list-disc space-y-1 text-sm text-ink">
+                {question.followUps.map((fq, i) => <li key={i}>{fq}</li>)}
+              </ul>
+              <p className="mt-2 text-xs leading-relaxed text-ink2">
+                {lang === "zh" ? "重新录一遍只回答追问，答完再生成一次评估材料，对比两轮差异。" : "Record a second answer to these follow-ups, then build the material again and compare."}
+              </p>
+            </Card>
+          ) : null}
+
           {audioUrl ? (
             <Card className="p-5">
               <SectionTitle>{lang === "zh" ? "回听录音" : "Playback"}</SectionTitle>

@@ -5,6 +5,7 @@
 
 import { useState } from "react";
 import { useStore } from "../store";
+import { Link } from "react-router-dom";
 import { useLang } from "../lib/i18n";
 import type { UiLanguage } from "../lib/types";
 import { Button, Card, Field, Select } from "../components/ui";
@@ -134,6 +135,9 @@ export default function Onboarding({ onDone }: { onDone: () => void }) {
               {t("stTrialJoin")}
             </label>
             <p className="text-xs leading-relaxed text-ink2">{t("stTrialNote", { v: "1.0" })}</p>
+            <p className="text-xs leading-relaxed text-ink2">
+              <Link to="/placement" className="text-accent underline-offset-2 hover:underline">{t("liPlacementLink")}</Link>
+            </p>
             <div className="flex gap-1.5" role="group" aria-label={t("stLanguage")}>
               {(["zh", "en"] as const).map((l: UiLanguage) => (
                 <button

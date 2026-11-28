@@ -115,6 +115,30 @@ const browser = await chromium.launch({ channel: "chrome", headless: true });
   const svgCount = await page.locator("svg.recharts-surface").count();
   check("Progress 图表渲染", svgCount >= 1, `got ${svgCount}`);
 
+  // Listening（模块 1+2）：素材流 + 听写台 + 数字训练
+  await page.goto(base + "#/listening", { waitUntil: "networkidle" });
+  await page.waitForTimeout(400);
+  const feeds = await page.getByText("每日素材（自动更新）").count();
+  check("每日素材面板渲染", feeds > 0);
+  const dict = await page.getByText("逐句精听听写台").count();
+  check("听写工作台渲染", dict > 0);
+  const numStart = await page.getByText("开始一组训练（10 题）").count();
+  check("数字辨音训练入口", numStart > 0);
+  const placementLink = await page.getByText("3 分钟定位测试").count();
+  check("定位测试入口", placementLink > 0);
+  const noV11 = await page.getByText("V1.1", { exact: false }).count();
+  check("全站无 V1.1 占位标签残留（Listening 页）", noV11 === 0);
+
+  // Placement 页：三模块 + 红线声明
+  await page.goto(base + "#/placement", { waitUntil: "networkidle" });
+  await page.waitForTimeout(300);
+  const placement = await page.getByText("3 分钟水平定位测试").count();
+  check("定位测试页渲染", placement > 0);
+  const vocabModule = await page.getByText("模块 A · 词汇量估算").count();
+  check("模块 A 渲染", vocabModule > 0);
+  const disclaimer = await page.getByText("不是标准化雅思测评", { exact: false }).count();
+  check("非标准化测评红线声明", disclaimer > 0);
+
   // Speaking 练习台（模块 3）：真实工具，不再是 V1.1 占位
   await page.goto(base + "#/speaking", { waitUntil: "networkidle" });
   const studio = await page.getByText("口语练习台").count();

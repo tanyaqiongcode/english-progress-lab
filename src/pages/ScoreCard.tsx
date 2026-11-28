@@ -147,7 +147,10 @@ export default function ScoreCard() {
         </div>
       </Card>
 
-      <div className="overflow-hidden rounded-card border border-line" style={{ background: theme === "dark" ? "#171717" : "#FFFFFF" }}>
+      <div
+        className={`overflow-hidden rounded-card border border-line ${pngUrl ? "hidden md:block" : ""}`}
+        style={{ background: theme === "dark" ? "#171717" : "#FFFFFF" }}
+      >
         <canvas
           ref={canvasRef}
           className="mx-auto h-auto w-full max-w-md"
