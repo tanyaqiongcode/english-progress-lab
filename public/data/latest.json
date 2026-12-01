@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-30T08:56:52.922008+00:00",
+  "updated": "2026-12-01T16:35:16.922810+00:00",
   "feeds": [
     {
       "id": "bbc-6me",
@@ -55,7 +55,7 @@
           "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pfllv6.mp3"
         }
       ],
-      "fetched_at": "2026-11-30T08:56:52.922008+00:00"
+      "fetched_at": "2026-12-01T16:35:16.922810+00:00"
     },
     {
       "id": "bbc-globalnews",
@@ -63,61 +63,67 @@
       "url": "https://downloads.bbc.co.uk/podcasts/worldservice/globalnews/rss.xml",
       "items": [
         {
-          "title": "President Zelensky voices his frustration with the US",
-          "link": "https://www.bbc.co.uk/programmes/p0pq5lhm",
-          "date": "Fri, 27 Nov 2026 05:20:00 +0000",
-          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pq5lc7.mp3"
+          "title": "US judge halts firing squad execution of army killer",
+          "link": "https://www.bbc.co.uk/programmes/p0pqqm0q",
+          "date": "Tue, 01 Dec 2026 05:25:00 +0000",
+          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pqqm0b.mp3"
         },
         {
-          "title": "Net migration to UK at lowest level since 1997",
-          "link": "https://www.bbc.co.uk/programmes/p0pq2ymt",
-          "date": "Thu, 26 Nov 2026 16:09:00 +0000",
-          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pq2tz0.mp3"
+          "title": "Ex-Philippine President Duterte pleads not guilty at ICC",
+          "link": "https://www.bbc.co.uk/programmes/p0pqnv8k",
+          "date": "Mon, 30 Nov 2026 16:37:00 +0000",
+          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pqnsmg.mp3"
         },
         {
-          "title": "Trump approves Elon Musk's plan for data centres in space",
-          "link": "https://www.bbc.co.uk/programmes/p0ppz1kd",
-          "date": "Thu, 26 Nov 2026 05:34:00 +0000",
-          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0ppz1cj.mp3"
+          "title": "Spain's right-wing parties claim election victory",
+          "link": "https://www.bbc.co.uk/programmes/p0pqks2q",
+          "date": "Mon, 30 Nov 2026 05:26:00 +0000",
+          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pqks0q.mp3"
         },
         {
-          "title": "US announces new tariffs on China and other countries",
-          "link": "https://www.bbc.co.uk/programmes/p0ppwqrn",
-          "date": "Wed, 25 Nov 2026 16:47:00 +0000",
-          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0ppwplz.mp3"
+          "title": "The Global Story: How to prove a genocide",
+          "link": "https://www.bbc.co.uk/programmes/p0pq7pk0",
+          "date": "Sun, 29 Nov 2026 20:00:00 +0000",
+          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pq7nsz.mp3"
         },
         {
-          "title": "Huawei has been found guilty of bank fraud in the US",
-          "link": "https://www.bbc.co.uk/programmes/p0pprc4x",
-          "date": "Wed, 25 Nov 2026 06:05:00 +0000",
-          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0ppr6k6.mp3"
+          "title": "Dozens killed in government airstrikes in Myanmar",
+          "link": "https://www.bbc.co.uk/programmes/p0pqgb4r",
+          "date": "Sun, 29 Nov 2026 04:30:00 +0000",
+          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pqgb3b.mp3"
         },
         {
-          "title": "Is Jensen Huang's reinstatement good news for China?",
-          "link": "https://www.bbc.co.uk/programmes/p0ppp111",
-          "date": "Tue, 24 Nov 2026 16:47:00 +0000",
-          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0ppnzlx.mp3"
+          "title": "The Happy Pod: Why birdwatching is good for the brain",
+          "link": "https://www.bbc.co.uk/programmes/p0pq8mwm",
+          "date": "Sat, 28 Nov 2026 12:00:00 +0000",
+          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pq8lhl.mp3"
         },
         {
-          "title": "Stock markets jump after Nvidia boss reinstated",
-          "link": "https://www.bbc.co.uk/programmes/p0ppkqn5",
-          "date": "Tue, 24 Nov 2026 05:48:00 +0000",
-          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0ppkq65.mp3"
+          "title": "US asks Mexicans to contact cartel tip line",
+          "link": "https://www.bbc.co.uk/programmes/p0pqbs0c",
+          "date": "Sat, 28 Nov 2026 04:16:00 +0000",
+          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pqbrz8.mp3"
         },
         {
-          "title": "Jensen Huang reinstated as Nvidia CEO",
-          "link": "https://www.bbc.co.uk/programmes/p0pphgd5",
-          "date": "Mon, 23 Nov 2026 16:08:00 +0000",
-          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pphdx7.mp3"
+          "title": "Can Pedro Sanchez hold on to Spain?",
+          "link": "https://www.bbc.co.uk/programmes/p0pq8vbc",
+          "date": "Fri, 27 Nov 2026 16:13:00 +0000",
+          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pq8rz2.mp3"
         }
       ],
-      "fetched_at": "2026-11-27T08:57:53.690738+00:00"
+      "fetched_at": "2026-12-01T16:35:16.922810+00:00"
     },
     {
       "id": "cnn10",
       "name": "CNN 10",
       "url": "https://feeds.megaphone.fm/WMHY2232473209",
       "items": [
+        {
+          "title": "The World’s Next Chess Prodigies Are Coming From This Asian Nation",
+          "link": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/swap.fm/track/2nzGkisFXQswLYT5s325/traffic.megaphone.fm/WMHY9436633552.mp3",
+          "date": "Mon, 30 Nov 2026 18:03:00 -0000",
+          "audio": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/swap.fm/track/2nzGkisFXQswLYT5s325/traffic.megaphone.fm/WMHY9436633552.mp3"
+        },
         {
           "title": "26 Years Later: The US Loses Its Measles-Free Status",
           "link": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/swap.fm/track/2nzGkisFXQswLYT5s325/traffic.megaphone.fm/WMHY4396426804.mp3",
@@ -159,15 +165,9 @@
           "link": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/swap.fm/track/2nzGkisFXQswLYT5s325/traffic.megaphone.fm/WMHY8258533932.mp3",
           "date": "Thu, 12 Nov 2026 14:10:00 -0000",
           "audio": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/swap.fm/track/2nzGkisFXQswLYT5s325/traffic.megaphone.fm/WMHY8258533932.mp3"
-        },
-        {
-          "title": "Why a History-Making Ocean Liner Is Being Sunk on Purpose",
-          "link": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/swap.fm/track/2nzGkisFXQswLYT5s325/traffic.megaphone.fm/WMHY6932755406.mp3",
-          "date": "Wed, 11 Nov 2026 14:51:00 -0000",
-          "audio": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/swap.fm/track/2nzGkisFXQswLYT5s325/traffic.megaphone.fm/WMHY6932755406.mp3"
         }
       ],
-      "fetched_at": "2026-11-30T08:56:52.922008+00:00"
+      "fetched_at": "2026-12-01T16:35:16.922810+00:00"
     }
   ]
 }
