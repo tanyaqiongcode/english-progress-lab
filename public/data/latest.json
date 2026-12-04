@@ -1,11 +1,17 @@
 {
-  "updated": "2026-12-02T21:58:55.552782+00:00",
+  "updated": "2026-12-04T01:25:41.865884+00:00",
   "feeds": [
     {
       "id": "bbc-6me",
       "name": "BBC 6 Minute English",
       "url": "https://podcasts.files.bbci.co.uk/p02pc9tn.rss",
       "items": [
+        {
+          "title": "Is ignoring someone ever OK?",
+          "link": "https://www.bbc.co.uk/programmes/p0pr6jv8",
+          "date": "Thu, 03 Dec 2026 09:58:00 +0000",
+          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pr6j7k.mp3"
+        },
         {
           "title": "Is Gen Z getting less intelligent?",
           "link": "https://www.bbc.co.uk/programmes/p0ppzy2r",
@@ -47,21 +53,45 @@
           "link": "https://www.bbc.co.uk/programmes/p0pgs2w6",
           "date": "Thu, 15 Oct 2026 09:24:00 +0000",
           "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pgs15w.mp3"
-        },
-        {
-          "title": "Are people drinking less alcohol?",
-          "link": "https://www.bbc.co.uk/programmes/p0pflmn5",
-          "date": "Thu, 08 Oct 2026 08:28:00 +0000",
-          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pfllv6.mp3"
         }
       ],
-      "fetched_at": "2026-12-02T21:58:55.552782+00:00"
+      "fetched_at": "2026-12-04T01:25:41.865884+00:00"
     },
     {
       "id": "bbc-globalnews",
       "name": "BBC Global News Podcast",
       "url": "https://downloads.bbc.co.uk/podcasts/worldservice/globalnews/rss.xml",
       "items": [
+        {
+          "title": "This year's El Niño weather pattern strongest ever",
+          "link": "https://www.bbc.co.uk/programmes/p0pr95bg",
+          "date": "Thu, 03 Dec 2026 16:32:00 +0000",
+          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pr9461.mp3"
+        },
+        {
+          "title": "Execution of US Army mass shooter set to proceed",
+          "link": "https://www.bbc.co.uk/programmes/p0pr5k7w",
+          "date": "Thu, 03 Dec 2026 05:37:00 +0000",
+          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pr5jzp.mp3"
+        },
+        {
+          "title": "US concerned Ukraine war threat is growing",
+          "link": "https://www.bbc.co.uk/programmes/p0pr215s",
+          "date": "Wed, 02 Dec 2026 14:35:00 +0000",
+          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pr1zyd.mp3"
+        },
+        {
+          "title": "British screen legend Michael Caine dies aged 93",
+          "link": "https://www.bbc.co.uk/programmes/p0pqyvr1",
+          "date": "Wed, 02 Dec 2026 05:29:00 +0000",
+          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pqyvdg.mp3"
+        },
+        {
+          "title": "North Korea leader on historic visit to China",
+          "link": "https://www.bbc.co.uk/programmes/p0pqvp84",
+          "date": "Tue, 01 Dec 2026 16:53:00 +0000",
+          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pqvndy.mp3"
+        },
         {
           "title": "US judge halts firing squad execution of army killer",
           "link": "https://www.bbc.co.uk/programmes/p0pqqm0q",
@@ -79,45 +109,21 @@
           "link": "https://www.bbc.co.uk/programmes/p0pqks2q",
           "date": "Mon, 30 Nov 2026 05:26:00 +0000",
           "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pqks0q.mp3"
-        },
-        {
-          "title": "The Global Story: How to prove a genocide",
-          "link": "https://www.bbc.co.uk/programmes/p0pq7pk0",
-          "date": "Sun, 29 Nov 2026 20:00:00 +0000",
-          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pq7nsz.mp3"
-        },
-        {
-          "title": "Dozens killed in government airstrikes in Myanmar",
-          "link": "https://www.bbc.co.uk/programmes/p0pqgb4r",
-          "date": "Sun, 29 Nov 2026 04:30:00 +0000",
-          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pqgb3b.mp3"
-        },
-        {
-          "title": "The Happy Pod: Why birdwatching is good for the brain",
-          "link": "https://www.bbc.co.uk/programmes/p0pq8mwm",
-          "date": "Sat, 28 Nov 2026 12:00:00 +0000",
-          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pq8lhl.mp3"
-        },
-        {
-          "title": "US asks Mexicans to contact cartel tip line",
-          "link": "https://www.bbc.co.uk/programmes/p0pqbs0c",
-          "date": "Sat, 28 Nov 2026 04:16:00 +0000",
-          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pqbrz8.mp3"
-        },
-        {
-          "title": "Can Pedro Sanchez hold on to Spain?",
-          "link": "https://www.bbc.co.uk/programmes/p0pq8vbc",
-          "date": "Fri, 27 Nov 2026 16:13:00 +0000",
-          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pq8rz2.mp3"
         }
       ],
-      "fetched_at": "2026-12-01T16:35:16.922810+00:00"
+      "fetched_at": "2026-12-04T01:25:41.865884+00:00"
     },
     {
       "id": "cnn10",
       "name": "CNN 10",
       "url": "https://feeds.megaphone.fm/WMHY2232473209",
       "items": [
+        {
+          "title": "How the World’s Most Popular Video Game Could Help Save Our Oceans",
+          "link": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/swap.fm/track/2nzGkisFXQswLYT5s325/traffic.megaphone.fm/WMHY9019060146.mp3",
+          "date": "Thu, 03 Dec 2026 17:00:00 -0000",
+          "audio": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/swap.fm/track/2nzGkisFXQswLYT5s325/traffic.megaphone.fm/WMHY9019060146.mp3"
+        },
         {
           "title": "A Trio of Earthquakes Rattles North America From Alaska to Mexico",
           "link": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/swap.fm/track/2nzGkisFXQswLYT5s325/traffic.megaphone.fm/WMHY9502511698.mp3",
@@ -159,15 +165,9 @@
           "link": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/swap.fm/track/2nzGkisFXQswLYT5s325/traffic.megaphone.fm/WMHY3321612276.mp3",
           "date": "Tue, 17 Nov 2026 12:56:00 -0000",
           "audio": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/swap.fm/track/2nzGkisFXQswLYT5s325/traffic.megaphone.fm/WMHY3321612276.mp3"
-        },
-        {
-          "title": "A Rare Nationwide Ground Stop Brings All US Air Traffic to a Standstill",
-          "link": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/swap.fm/track/2nzGkisFXQswLYT5s325/traffic.megaphone.fm/WMHY4210096965.mp3",
-          "date": "Mon, 16 Nov 2026 12:21:00 -0000",
-          "audio": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/swap.fm/track/2nzGkisFXQswLYT5s325/traffic.megaphone.fm/WMHY4210096965.mp3"
         }
       ],
-      "fetched_at": "2026-12-02T21:58:55.552782+00:00"
+      "fetched_at": "2026-12-04T01:25:41.865884+00:00"
     }
   ]
 }
