@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06T08:04:47.354271+00:00",
+  "updated": "2026-12-07T08:52:28.997236+00:00",
   "feeds": [
     {
       "id": "bbc-6me",
@@ -55,7 +55,7 @@
           "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pgs15w.mp3"
         }
       ],
-      "fetched_at": "2026-12-06T08:04:47.354271+00:00"
+      "fetched_at": "2026-12-07T08:52:28.997236+00:00"
     },
     {
       "id": "bbc-globalnews",
@@ -63,55 +63,55 @@
       "url": "https://downloads.bbc.co.uk/podcasts/worldservice/globalnews/rss.xml",
       "items": [
         {
+          "title": "Eisenkot announces new government to oust Netanyahu",
+          "link": "https://www.bbc.co.uk/programmes/p0prvtxp",
+          "date": "Mon, 07 Dec 2026 05:21:00 +0000",
+          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0prvtvt.mp3"
+        },
+        {
+          "title": "The Global Story: The journalist who took on Rodrigo Duterte",
+          "link": "https://www.bbc.co.uk/programmes/p0prgyxf",
+          "date": "Sun, 06 Dec 2026 20:00:00 +0000",
+          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0prgypq.mp3"
+        },
+        {
+          "title": "US military executes Fort Hood killer by firing squad",
+          "link": "https://www.bbc.co.uk/programmes/p0prr3vv",
+          "date": "Sun, 06 Dec 2026 03:50:00 +0000",
+          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0prr3rh.mp3"
+        },
+        {
+          "title": "The Happy Pod: Alone for the holidays? Have lunch with 'Mrs Christmas'",
+          "link": "https://www.bbc.co.uk/programmes/p0prhpss",
+          "date": "Sat, 05 Dec 2026 12:00:00 +0000",
+          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0prhnbf.mp3"
+        },
+        {
+          "title": "Ex-Trump adviser John Bolton jailed",
+          "link": "https://www.bbc.co.uk/programmes/p0prm60c",
+          "date": "Sat, 05 Dec 2026 03:49:00 +0000",
+          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0prm5x6.mp3"
+        },
+        {
+          "title": "Five killed in explosion at Russian nuclear facility",
+          "link": "https://www.bbc.co.uk/programmes/p0prjdxx",
+          "date": "Fri, 04 Dec 2026 16:08:00 +0000",
+          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0prj8wk.mp3"
+        },
+        {
+          "title": "Jensen Huang gets fierce public grilling in Congress",
+          "link": "https://www.bbc.co.uk/programmes/p0prdwhz",
+          "date": "Fri, 04 Dec 2026 05:15:00 +0000",
+          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0prdw9n.mp3"
+        },
+        {
           "title": "This year's El Niño weather pattern strongest ever",
           "link": "https://www.bbc.co.uk/programmes/p0pr95bg",
           "date": "Thu, 03 Dec 2026 16:32:00 +0000",
           "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pr9461.mp3"
-        },
-        {
-          "title": "Execution of US Army mass shooter set to proceed",
-          "link": "https://www.bbc.co.uk/programmes/p0pr5k7w",
-          "date": "Thu, 03 Dec 2026 05:37:00 +0000",
-          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pr5jzp.mp3"
-        },
-        {
-          "title": "US concerned Ukraine war threat is growing",
-          "link": "https://www.bbc.co.uk/programmes/p0pr215s",
-          "date": "Wed, 02 Dec 2026 14:35:00 +0000",
-          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pr1zyd.mp3"
-        },
-        {
-          "title": "British screen legend Michael Caine dies aged 93",
-          "link": "https://www.bbc.co.uk/programmes/p0pqyvr1",
-          "date": "Wed, 02 Dec 2026 05:29:00 +0000",
-          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pqyvdg.mp3"
-        },
-        {
-          "title": "North Korea leader on historic visit to China",
-          "link": "https://www.bbc.co.uk/programmes/p0pqvp84",
-          "date": "Tue, 01 Dec 2026 16:53:00 +0000",
-          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pqvndy.mp3"
-        },
-        {
-          "title": "US judge halts firing squad execution of army killer",
-          "link": "https://www.bbc.co.uk/programmes/p0pqqm0q",
-          "date": "Tue, 01 Dec 2026 05:25:00 +0000",
-          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pqqm0b.mp3"
-        },
-        {
-          "title": "Ex-Philippine President Duterte pleads not guilty at ICC",
-          "link": "https://www.bbc.co.uk/programmes/p0pqnv8k",
-          "date": "Mon, 30 Nov 2026 16:37:00 +0000",
-          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pqnsmg.mp3"
-        },
-        {
-          "title": "Spain's right-wing parties claim election victory",
-          "link": "https://www.bbc.co.uk/programmes/p0pqks2q",
-          "date": "Mon, 30 Nov 2026 05:26:00 +0000",
-          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pqks0q.mp3"
         }
       ],
-      "fetched_at": "2026-12-04T01:25:41.865884+00:00"
+      "fetched_at": "2026-12-07T08:52:28.997236+00:00"
     },
     {
       "id": "cnn10",
@@ -167,7 +167,7 @@
           "audio": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/swap.fm/track/2nzGkisFXQswLYT5s325/traffic.megaphone.fm/WMHY7345720081.mp3"
         }
       ],
-      "fetched_at": "2026-12-06T08:04:47.354271+00:00"
+      "fetched_at": "2026-12-07T08:52:28.997236+00:00"
     }
   ]
 }
