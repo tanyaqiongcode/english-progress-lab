@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08T11:12:19.118574+00:00",
+  "updated": "2026-12-09T11:55:35.740630+00:00",
   "feeds": [
     {
       "id": "bbc-6me",
@@ -55,13 +55,37 @@
           "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pgs15w.mp3"
         }
       ],
-      "fetched_at": "2026-12-08T11:12:19.118574+00:00"
+      "fetched_at": "2026-12-09T11:55:35.740630+00:00"
     },
     {
       "id": "bbc-globalnews",
       "name": "BBC Global News Podcast",
       "url": "https://downloads.bbc.co.uk/podcasts/worldservice/globalnews/rss.xml",
       "items": [
+        {
+          "title": "Chinese executive accused of smuggling Nvidia chips to China",
+          "link": "https://www.bbc.co.uk/programmes/p0ps76x2",
+          "date": "Wed, 09 Dec 2026 05:34:00 +0000",
+          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0ps76k5.mp3"
+        },
+        {
+          "title": "Germany gets first far-right state premier since WW2",
+          "link": "https://www.bbc.co.uk/programmes/p0ps52pp",
+          "date": "Tue, 08 Dec 2026 16:30:00 +0000",
+          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0ps4xnt.mp3"
+        },
+        {
+          "title": "NASA publishes 'magical' first images from new telescope",
+          "link": "https://www.bbc.co.uk/programmes/p0ps164l",
+          "date": "Tue, 08 Dec 2026 05:53:00 +0000",
+          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0ps15m2.mp3"
+        },
+        {
+          "title": "Global battery giant suffers cyber attack",
+          "link": "https://www.bbc.co.uk/programmes/p0pryx8k",
+          "date": "Mon, 07 Dec 2026 16:05:00 +0000",
+          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pryv8h.mp3"
+        },
         {
           "title": "Eisenkot announces new government to oust Netanyahu",
           "link": "https://www.bbc.co.uk/programmes/p0prvtxp",
@@ -85,33 +109,9 @@
           "link": "https://www.bbc.co.uk/programmes/p0prhpss",
           "date": "Sat, 05 Dec 2026 12:00:00 +0000",
           "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0prhnbf.mp3"
-        },
-        {
-          "title": "Ex-Trump adviser John Bolton jailed",
-          "link": "https://www.bbc.co.uk/programmes/p0prm60c",
-          "date": "Sat, 05 Dec 2026 03:49:00 +0000",
-          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0prm5x6.mp3"
-        },
-        {
-          "title": "Five killed in explosion at Russian nuclear facility",
-          "link": "https://www.bbc.co.uk/programmes/p0prjdxx",
-          "date": "Fri, 04 Dec 2026 16:08:00 +0000",
-          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0prj8wk.mp3"
-        },
-        {
-          "title": "Jensen Huang gets fierce public grilling in Congress",
-          "link": "https://www.bbc.co.uk/programmes/p0prdwhz",
-          "date": "Fri, 04 Dec 2026 05:15:00 +0000",
-          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0prdw9n.mp3"
-        },
-        {
-          "title": "This year's El Niño weather pattern strongest ever",
-          "link": "https://www.bbc.co.uk/programmes/p0pr95bg",
-          "date": "Thu, 03 Dec 2026 16:32:00 +0000",
-          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pr9461.mp3"
         }
       ],
-      "fetched_at": "2026-12-07T08:52:28.997236+00:00"
+      "fetched_at": "2026-12-09T11:55:35.740630+00:00"
     },
     {
       "id": "cnn10",
@@ -167,7 +167,7 @@
           "audio": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/swap.fm/track/2nzGkisFXQswLYT5s325/traffic.megaphone.fm/WMHY3862194444.mp3"
         }
       ],
-      "fetched_at": "2026-12-08T11:12:19.118574+00:00"
+      "fetched_at": "2026-12-09T11:55:35.740630+00:00"
     }
   ]
 }
