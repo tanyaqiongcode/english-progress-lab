@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10T14:49:40.246773+00:00",
+  "updated": "2026-12-11T15:42:01.147525+00:00",
   "feeds": [
     {
       "id": "bbc-6me",
@@ -55,7 +55,7 @@
           "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0phyzz9.mp3"
         }
       ],
-      "fetched_at": "2026-12-10T14:49:40.246773+00:00"
+      "fetched_at": "2026-12-11T15:42:01.147525+00:00"
     },
     {
       "id": "bbc-globalnews",
@@ -119,6 +119,18 @@
       "url": "https://feeds.megaphone.fm/WMHY2232473209",
       "items": [
         {
+          "title": "New Data Shows the Planet Just Exceeded an Alarming Milestone for the First Time",
+          "link": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/swap.fm/track/2nzGkisFXQswLYT5s325/traffic.megaphone.fm/WMHY6787253312.mp3",
+          "date": "Fri, 11 Dec 2026 12:56:00 -0000",
+          "audio": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/swap.fm/track/2nzGkisFXQswLYT5s325/traffic.megaphone.fm/WMHY6787253312.mp3"
+        },
+        {
+          "title": "This Cave Painting Has the Oldest Hand Print on the Planet",
+          "link": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/swap.fm/track/2nzGkisFXQswLYT5s325/traffic.megaphone.fm/WMHY4413122454.mp3",
+          "date": "Thu, 10 Dec 2026 17:17:00 -0000",
+          "audio": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/swap.fm/track/2nzGkisFXQswLYT5s325/traffic.megaphone.fm/WMHY4413122454.mp3"
+        },
+        {
           "title": "Nasa’s Newest Telescope Captures Its First Images of the ‘Invisible Universe’",
           "link": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/swap.fm/track/2nzGkisFXQswLYT5s325/traffic.megaphone.fm/WMHY3433766978.mp3",
           "date": "Wed, 09 Dec 2026 15:14:00 -0000",
@@ -153,21 +165,9 @@
           "link": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/swap.fm/track/2nzGkisFXQswLYT5s325/traffic.megaphone.fm/WMHY9502511698.mp3",
           "date": "Wed, 02 Dec 2026 12:30:00 -0000",
           "audio": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/swap.fm/track/2nzGkisFXQswLYT5s325/traffic.megaphone.fm/WMHY9502511698.mp3"
-        },
-        {
-          "title": "Will AI Kill This 100-Year-Old Film Technique? One Director Says It’s up to You",
-          "link": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/swap.fm/track/2nzGkisFXQswLYT5s325/traffic.megaphone.fm/WMHY5601858824.mp3",
-          "date": "Tue, 01 Dec 2026 16:59:00 -0000",
-          "audio": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/swap.fm/track/2nzGkisFXQswLYT5s325/traffic.megaphone.fm/WMHY5601858824.mp3"
-        },
-        {
-          "title": "The World’s Next Chess Prodigies Are Coming From This Asian Nation",
-          "link": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/swap.fm/track/2nzGkisFXQswLYT5s325/traffic.megaphone.fm/WMHY9436633552.mp3",
-          "date": "Mon, 30 Nov 2026 18:03:00 -0000",
-          "audio": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/swap.fm/track/2nzGkisFXQswLYT5s325/traffic.megaphone.fm/WMHY9436633552.mp3"
         }
       ],
-      "fetched_at": "2026-12-10T14:49:40.246773+00:00"
+      "fetched_at": "2026-12-11T15:42:01.147525+00:00"
     }
   ]
 }
