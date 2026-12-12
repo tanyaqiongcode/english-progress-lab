@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11T15:42:01.147525+00:00",
+  "updated": "2026-12-12T15:02:27.640758+00:00",
   "feeds": [
     {
       "id": "bbc-6me",
@@ -55,13 +55,43 @@
           "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0phyzz9.mp3"
         }
       ],
-      "fetched_at": "2026-12-11T15:42:01.147525+00:00"
+      "fetched_at": "2026-12-12T15:02:27.640758+00:00"
     },
     {
       "id": "bbc-globalnews",
       "name": "BBC Global News Podcast",
       "url": "https://downloads.bbc.co.uk/podcasts/worldservice/globalnews/rss.xml",
       "items": [
+        {
+          "title": "The Happy Pod: Birthday wishes to our baby, from the world",
+          "link": "https://www.bbc.co.uk/programmes/p0psrhnh",
+          "date": "Sat, 12 Dec 2026 12:00:00 +0000",
+          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0psrh3n.mp3"
+        },
+        {
+          "title": "Are planned festive ceasefires in Ukraine just a gesture?",
+          "link": "https://www.bbc.co.uk/programmes/p0psvfxb",
+          "date": "Sat, 12 Dec 2026 04:38:00 +0000",
+          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0psxjkv.mp3"
+        },
+        {
+          "title": "Passport hacker: 'I wanted to expose security risk'",
+          "link": "https://www.bbc.co.uk/programmes/p0psrxh3",
+          "date": "Fri, 11 Dec 2026 16:16:00 +0000",
+          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0psrvm5.mp3"
+        },
+        {
+          "title": "Eisenkot ousts Netanyahu as Israeli PM",
+          "link": "https://www.bbc.co.uk/programmes/p0psnwbs",
+          "date": "Fri, 11 Dec 2026 06:02:00 +0000",
+          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0psnkgn.mp3"
+        },
+        {
+          "title": "2027 is predicted to be hottest year on record",
+          "link": "https://www.bbc.co.uk/programmes/p0psjx8c",
+          "date": "Thu, 10 Dec 2026 15:36:00 +0000",
+          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0psjtv8.mp3"
+        },
         {
           "title": "Nvidia cuts Jensen Huang's salary to $1",
           "link": "https://www.bbc.co.uk/programmes/p0psfdyc",
@@ -79,39 +109,9 @@
           "link": "https://www.bbc.co.uk/programmes/p0ps76x2",
           "date": "Wed, 09 Dec 2026 05:34:00 +0000",
           "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0ps76k5.mp3"
-        },
-        {
-          "title": "Germany gets first far-right state premier since WW2",
-          "link": "https://www.bbc.co.uk/programmes/p0ps52pp",
-          "date": "Tue, 08 Dec 2026 16:30:00 +0000",
-          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0ps4xnt.mp3"
-        },
-        {
-          "title": "NASA publishes 'magical' first images from new telescope",
-          "link": "https://www.bbc.co.uk/programmes/p0ps164l",
-          "date": "Tue, 08 Dec 2026 05:53:00 +0000",
-          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0ps15m2.mp3"
-        },
-        {
-          "title": "Global battery giant suffers cyber attack",
-          "link": "https://www.bbc.co.uk/programmes/p0pryx8k",
-          "date": "Mon, 07 Dec 2026 16:05:00 +0000",
-          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pryv8h.mp3"
-        },
-        {
-          "title": "Eisenkot announces new government to oust Netanyahu",
-          "link": "https://www.bbc.co.uk/programmes/p0prvtxp",
-          "date": "Mon, 07 Dec 2026 05:21:00 +0000",
-          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0prvtvt.mp3"
-        },
-        {
-          "title": "The Global Story: The journalist who took on Rodrigo Duterte",
-          "link": "https://www.bbc.co.uk/programmes/p0prgyxf",
-          "date": "Sun, 06 Dec 2026 20:00:00 +0000",
-          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0prgypq.mp3"
         }
       ],
-      "fetched_at": "2026-12-10T14:49:40.246773+00:00"
+      "fetched_at": "2026-12-12T15:02:27.640758+00:00"
     },
     {
       "id": "cnn10",
@@ -167,7 +167,7 @@
           "audio": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/swap.fm/track/2nzGkisFXQswLYT5s325/traffic.megaphone.fm/WMHY9502511698.mp3"
         }
       ],
-      "fetched_at": "2026-12-11T15:42:01.147525+00:00"
+      "fetched_at": "2026-12-12T15:02:27.640758+00:00"
     }
   ]
 }
