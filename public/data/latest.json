@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13T13:48:44.995698+00:00",
+  "updated": "2026-12-14T14:50:02.733161+00:00",
   "feeds": [
     {
       "id": "bbc-6me",
@@ -55,13 +55,25 @@
           "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0phyzz9.mp3"
         }
       ],
-      "fetched_at": "2026-12-13T13:48:44.995698+00:00"
+      "fetched_at": "2026-12-14T14:50:02.733161+00:00"
     },
     {
       "id": "bbc-globalnews",
       "name": "BBC Global News Podcast",
       "url": "https://downloads.bbc.co.uk/podcasts/worldservice/globalnews/rss.xml",
       "items": [
+        {
+          "title": "World leaders gathering in Florida ahead of G20 summit",
+          "link": "https://www.bbc.co.uk/programmes/p0pt39jq",
+          "date": "Mon, 14 Dec 2026 05:31:00 +0000",
+          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pt398s.mp3"
+        },
+        {
+          "title": "The Global Story: The fake transcript that could upend the Ukraine peace talks",
+          "link": "https://www.bbc.co.uk/programmes/p0psq520",
+          "date": "Sun, 13 Dec 2026 20:00:00 +0000",
+          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0psq4hx.mp3"
+        },
         {
           "title": "Serbia in mourning after deadly explosion at weapons factory",
           "link": "https://www.bbc.co.uk/programmes/p0pszkg4",
@@ -97,27 +109,21 @@
           "link": "https://www.bbc.co.uk/programmes/p0psjx8c",
           "date": "Thu, 10 Dec 2026 15:36:00 +0000",
           "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0psjtv8.mp3"
-        },
-        {
-          "title": "Nvidia cuts Jensen Huang's salary to $1",
-          "link": "https://www.bbc.co.uk/programmes/p0psfdyc",
-          "date": "Thu, 10 Dec 2026 05:39:00 +0000",
-          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0psfdqq.mp3"
-        },
-        {
-          "title": "An impromptu public holiday takes place in Iran",
-          "link": "https://www.bbc.co.uk/programmes/p0psbqfn",
-          "date": "Wed, 09 Dec 2026 16:08:00 +0000",
-          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0psbnyg.mp3"
         }
       ],
-      "fetched_at": "2026-12-13T13:48:44.995698+00:00"
+      "fetched_at": "2026-12-14T14:50:02.733161+00:00"
     },
     {
       "id": "cnn10",
       "name": "CNN 10",
       "url": "https://feeds.megaphone.fm/WMHY2232473209",
       "items": [
+        {
+          "title": "Benjamin Netanyahu Ousted as Prime Minister of Israel",
+          "link": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/swap.fm/track/2nzGkisFXQswLYT5s325/traffic.megaphone.fm/WMHY6681530908.mp3",
+          "date": "Mon, 14 Dec 2026 14:03:00 -0000",
+          "audio": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/swap.fm/track/2nzGkisFXQswLYT5s325/traffic.megaphone.fm/WMHY6681530908.mp3"
+        },
         {
           "title": "New Data Shows the Planet Just Exceeded an Alarming Milestone for the First Time",
           "link": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/swap.fm/track/2nzGkisFXQswLYT5s325/traffic.megaphone.fm/WMHY6787253312.mp3",
@@ -159,15 +165,9 @@
           "link": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/swap.fm/track/2nzGkisFXQswLYT5s325/traffic.megaphone.fm/WMHY9019060146.mp3",
           "date": "Thu, 03 Dec 2026 17:00:00 -0000",
           "audio": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/swap.fm/track/2nzGkisFXQswLYT5s325/traffic.megaphone.fm/WMHY9019060146.mp3"
-        },
-        {
-          "title": "A Trio of Earthquakes Rattles North America From Alaska to Mexico",
-          "link": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/swap.fm/track/2nzGkisFXQswLYT5s325/traffic.megaphone.fm/WMHY9502511698.mp3",
-          "date": "Wed, 02 Dec 2026 12:30:00 -0000",
-          "audio": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/swap.fm/track/2nzGkisFXQswLYT5s325/traffic.megaphone.fm/WMHY9502511698.mp3"
         }
       ],
-      "fetched_at": "2026-12-13T13:48:44.995698+00:00"
+      "fetched_at": "2026-12-14T14:50:02.733161+00:00"
     }
   ]
 }
