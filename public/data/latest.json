@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15T19:49:08.829850+00:00",
+  "updated": "2026-12-16T11:54:25.442134+00:00",
   "feeds": [
     {
       "id": "bbc-6me",
@@ -55,13 +55,37 @@
           "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0phyzz9.mp3"
         }
       ],
-      "fetched_at": "2026-12-15T19:49:08.829850+00:00"
+      "fetched_at": "2026-12-16T11:54:25.442134+00:00"
     },
     {
       "id": "bbc-globalnews",
       "name": "BBC Global News Podcast",
       "url": "https://downloads.bbc.co.uk/podcasts/worldservice/globalnews/rss.xml",
       "items": [
+        {
+          "title": "G20 wraps but AI and Ukraine divisions remain",
+          "link": "https://www.bbc.co.uk/programmes/p0pth197",
+          "date": "Wed, 16 Dec 2026 05:44:00 +0000",
+          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pth15r.mp3"
+        },
+        {
+          "title": "Russia and Ukraine begin largest prisoner exchange",
+          "link": "https://www.bbc.co.uk/programmes/p0ptdf2t",
+          "date": "Tue, 15 Dec 2026 15:58:00 +0000",
+          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0ptdd5f.mp3"
+        },
+        {
+          "title": "G20 summit overshadowed by Putin video call",
+          "link": "https://www.bbc.co.uk/programmes/p0pt9dlf",
+          "date": "Tue, 15 Dec 2026 06:00:00 +0000",
+          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pt94hq.mp3"
+        },
+        {
+          "title": "Woman drugged and raped by husband speaks to BBC",
+          "link": "https://www.bbc.co.uk/programmes/p0pt6rqt",
+          "date": "Mon, 14 Dec 2026 16:41:00 +0000",
+          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pt6pnc.mp3"
+        },
         {
           "title": "World leaders gathering in Florida ahead of G20 summit",
           "link": "https://www.bbc.co.uk/programmes/p0pt39jq",
@@ -85,33 +109,9 @@
           "link": "https://www.bbc.co.uk/programmes/p0psrhnh",
           "date": "Sat, 12 Dec 2026 12:00:00 +0000",
           "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0psrh3n.mp3"
-        },
-        {
-          "title": "Are planned festive ceasefires in Ukraine just a gesture?",
-          "link": "https://www.bbc.co.uk/programmes/p0psvfxb",
-          "date": "Sat, 12 Dec 2026 04:38:00 +0000",
-          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0psxjkv.mp3"
-        },
-        {
-          "title": "Passport hacker: 'I wanted to expose security risk'",
-          "link": "https://www.bbc.co.uk/programmes/p0psrxh3",
-          "date": "Fri, 11 Dec 2026 16:16:00 +0000",
-          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0psrvm5.mp3"
-        },
-        {
-          "title": "Eisenkot ousts Netanyahu as Israeli PM",
-          "link": "https://www.bbc.co.uk/programmes/p0psnwbs",
-          "date": "Fri, 11 Dec 2026 06:02:00 +0000",
-          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0psnkgn.mp3"
-        },
-        {
-          "title": "2027 is predicted to be hottest year on record",
-          "link": "https://www.bbc.co.uk/programmes/p0psjx8c",
-          "date": "Thu, 10 Dec 2026 15:36:00 +0000",
-          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0psjtv8.mp3"
         }
       ],
-      "fetched_at": "2026-12-14T14:50:02.733161+00:00"
+      "fetched_at": "2026-12-16T11:54:25.442134+00:00"
     },
     {
       "id": "cnn10",
@@ -167,7 +167,7 @@
           "audio": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/swap.fm/track/2nzGkisFXQswLYT5s325/traffic.megaphone.fm/WMHY2348644276.mp3"
         }
       ],
-      "fetched_at": "2026-12-15T19:49:08.829850+00:00"
+      "fetched_at": "2026-12-16T11:54:25.442134+00:00"
     }
   ]
 }
