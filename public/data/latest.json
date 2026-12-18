@@ -1,11 +1,17 @@
 {
-  "updated": "2026-12-17T06:30:53.851211+00:00",
+  "updated": "2026-12-18T05:50:36.468457+00:00",
   "feeds": [
     {
       "id": "bbc-6me",
       "name": "BBC 6 Minute English",
       "url": "https://podcasts.files.bbci.co.uk/p02pc9tn.rss",
       "items": [
+        {
+          "title": "How to enjoy winter",
+          "link": "https://www.bbc.co.uk/programmes/p0ptq39n",
+          "date": "Thu, 17 Dec 2026 09:01:00 +0000",
+          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0ptq316.mp3"
+        },
         {
           "title": "The future of Vietnam’s coffee",
           "link": "https://www.bbc.co.uk/programmes/p0psgn8p",
@@ -47,15 +53,9 @@
           "link": "https://www.bbc.co.uk/programmes/p0pk7d0p",
           "date": "Thu, 29 Oct 2026 09:09:00 +0000",
           "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pk7c8b.mp3"
-        },
-        {
-          "title": "What should you eat for a better night’s sleep?",
-          "link": "https://www.bbc.co.uk/programmes/p0phz9z7",
-          "date": "Thu, 22 Oct 2026 09:56:00 +0000",
-          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0phyzz9.mp3"
         }
       ],
-      "fetched_at": "2026-12-17T06:30:53.851211+00:00"
+      "fetched_at": "2026-12-18T05:50:36.468457+00:00"
     },
     {
       "id": "bbc-globalnews",
@@ -167,7 +167,7 @@
           "audio": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/swap.fm/track/2nzGkisFXQswLYT5s325/traffic.megaphone.fm/WMHY4816607168.mp3"
         }
       ],
-      "fetched_at": "2026-12-17T06:30:53.851211+00:00"
+      "fetched_at": "2026-12-18T05:50:36.468457+00:00"
     }
   ]
 }
