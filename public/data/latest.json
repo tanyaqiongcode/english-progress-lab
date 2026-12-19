@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T05:50:36.468457+00:00",
+  "updated": "2026-12-19T05:40:34.811837+00:00",
   "feeds": [
     {
       "id": "bbc-6me",
@@ -55,13 +55,37 @@
           "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pk7c8b.mp3"
         }
       ],
-      "fetched_at": "2026-12-18T05:50:36.468457+00:00"
+      "fetched_at": "2026-12-19T05:40:34.811837+00:00"
     },
     {
       "id": "bbc-globalnews",
       "name": "BBC Global News Podcast",
       "url": "https://downloads.bbc.co.uk/podcasts/worldservice/globalnews/rss.xml",
       "items": [
+        {
+          "title": "Luigi Mangione sentenced to 35 years",
+          "link": "https://www.bbc.co.uk/programmes/p0pv3k5v",
+          "date": "Sat, 19 Dec 2026 03:52:00 +0000",
+          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pv3k43.mp3"
+        },
+        {
+          "title": "Japan to overhaul its defence and security",
+          "link": "https://www.bbc.co.uk/programmes/p0pv15kl",
+          "date": "Fri, 18 Dec 2026 16:32:00 +0000",
+          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pv13ml.mp3"
+        },
+        {
+          "title": "Intelligence failures not to blame for Bondi Beach shootings",
+          "link": "https://www.bbc.co.uk/programmes/p0ptxtrv",
+          "date": "Fri, 18 Dec 2026 06:10:00 +0000",
+          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0ptxqvn.mp3"
+        },
+        {
+          "title": "US Congress defies Trump veto on Epstein files",
+          "link": "https://www.bbc.co.uk/programmes/p0pttr5p",
+          "date": "Thu, 17 Dec 2026 16:55:00 +0000",
+          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pttq85.mp3"
+        },
         {
           "title": "UN peacekeepers killed by Israeli artillery in Syria",
           "link": "https://www.bbc.co.uk/programmes/p0ptp7xg",
@@ -85,33 +109,9 @@
           "link": "https://www.bbc.co.uk/programmes/p0ptdf2t",
           "date": "Tue, 15 Dec 2026 15:58:00 +0000",
           "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0ptdd5f.mp3"
-        },
-        {
-          "title": "G20 summit overshadowed by Putin video call",
-          "link": "https://www.bbc.co.uk/programmes/p0pt9dlf",
-          "date": "Tue, 15 Dec 2026 06:00:00 +0000",
-          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pt94hq.mp3"
-        },
-        {
-          "title": "Woman drugged and raped by husband speaks to BBC",
-          "link": "https://www.bbc.co.uk/programmes/p0pt6rqt",
-          "date": "Mon, 14 Dec 2026 16:41:00 +0000",
-          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pt6pnc.mp3"
-        },
-        {
-          "title": "World leaders gathering in Florida ahead of G20 summit",
-          "link": "https://www.bbc.co.uk/programmes/p0pt39jq",
-          "date": "Mon, 14 Dec 2026 05:31:00 +0000",
-          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pt398s.mp3"
-        },
-        {
-          "title": "The Global Story: The fake transcript that could upend the Ukraine peace talks",
-          "link": "https://www.bbc.co.uk/programmes/p0psq520",
-          "date": "Sun, 13 Dec 2026 20:00:00 +0000",
-          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0psq4hx.mp3"
         }
       ],
-      "fetched_at": "2026-12-17T06:30:53.851211+00:00"
+      "fetched_at": "2026-12-19T05:40:34.811837+00:00"
     },
     {
       "id": "cnn10",
@@ -167,7 +167,7 @@
           "audio": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/swap.fm/track/2nzGkisFXQswLYT5s325/traffic.megaphone.fm/WMHY4816607168.mp3"
         }
       ],
-      "fetched_at": "2026-12-18T05:50:36.468457+00:00"
+      "fetched_at": "2026-12-19T05:40:34.811837+00:00"
     }
   ]
 }
