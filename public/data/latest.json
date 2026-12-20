@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19T05:40:34.811837+00:00",
+  "updated": "2026-12-20T05:34:29.084626+00:00",
   "feeds": [
     {
       "id": "bbc-6me",
@@ -55,13 +55,25 @@
           "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pk7c8b.mp3"
         }
       ],
-      "fetched_at": "2026-12-19T05:40:34.811837+00:00"
+      "fetched_at": "2026-12-20T05:34:29.084626+00:00"
     },
     {
       "id": "bbc-globalnews",
       "name": "BBC Global News Podcast",
       "url": "https://downloads.bbc.co.uk/podcasts/worldservice/globalnews/rss.xml",
       "items": [
+        {
+          "title": "Violent anti-government protests in Israel",
+          "link": "https://www.bbc.co.uk/programmes/p0pv76lx",
+          "date": "Sun, 20 Dec 2026 04:30:00 +0000",
+          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pv76jl.mp3"
+        },
+        {
+          "title": "The Happy Pod: The gingerbread man that ran away",
+          "link": "https://www.bbc.co.uk/programmes/p0pv1dyr",
+          "date": "Sat, 19 Dec 2026 12:00:00 +0000",
+          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pv1b2s.mp3"
+        },
         {
           "title": "Luigi Mangione sentenced to 35 years",
           "link": "https://www.bbc.co.uk/programmes/p0pv3k5v",
@@ -97,21 +109,9 @@
           "link": "https://www.bbc.co.uk/programmes/p0ptlgym",
           "date": "Wed, 16 Dec 2026 16:11:00 +0000",
           "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0ptlfdc.mp3"
-        },
-        {
-          "title": "G20 wraps but AI and Ukraine divisions remain",
-          "link": "https://www.bbc.co.uk/programmes/p0pth197",
-          "date": "Wed, 16 Dec 2026 05:44:00 +0000",
-          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pth15r.mp3"
-        },
-        {
-          "title": "Russia and Ukraine begin largest prisoner exchange",
-          "link": "https://www.bbc.co.uk/programmes/p0ptdf2t",
-          "date": "Tue, 15 Dec 2026 15:58:00 +0000",
-          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0ptdd5f.mp3"
         }
       ],
-      "fetched_at": "2026-12-19T05:40:34.811837+00:00"
+      "fetched_at": "2026-12-20T05:34:29.084626+00:00"
     },
     {
       "id": "cnn10",
@@ -167,7 +167,7 @@
           "audio": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/swap.fm/track/2nzGkisFXQswLYT5s325/traffic.megaphone.fm/WMHY4816607168.mp3"
         }
       ],
-      "fetched_at": "2026-12-19T05:40:34.811837+00:00"
+      "fetched_at": "2026-12-20T05:34:29.084626+00:00"
     }
   ]
 }
