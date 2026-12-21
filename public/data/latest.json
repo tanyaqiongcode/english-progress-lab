@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20T05:34:29.084626+00:00",
+  "updated": "2026-12-21T06:11:59.302011+00:00",
   "feeds": [
     {
       "id": "bbc-6me",
@@ -55,13 +55,25 @@
           "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pk7c8b.mp3"
         }
       ],
-      "fetched_at": "2026-12-20T05:34:29.084626+00:00"
+      "fetched_at": "2026-12-21T06:11:59.302011+00:00"
     },
     {
       "id": "bbc-globalnews",
       "name": "BBC Global News Podcast",
       "url": "https://downloads.bbc.co.uk/podcasts/worldservice/globalnews/rss.xml",
       "items": [
+        {
+          "title": "Lebanon's PM pleads for unity after Hezbollah rally",
+          "link": "https://www.bbc.co.uk/programmes/p0pvbfqg",
+          "date": "Mon, 21 Dec 2026 05:22:00 +0000",
+          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pvbfpr.mp3"
+        },
+        {
+          "title": "The Global Story: Why the US is betting on a controversial cancer test",
+          "link": "https://www.bbc.co.uk/programmes/p0ptys9j",
+          "date": "Sun, 20 Dec 2026 20:00:00 +0000",
+          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0ptyrtw.mp3"
+        },
         {
           "title": "Violent anti-government protests in Israel",
           "link": "https://www.bbc.co.uk/programmes/p0pv76lx",
@@ -97,21 +109,9 @@
           "link": "https://www.bbc.co.uk/programmes/p0pttr5p",
           "date": "Thu, 17 Dec 2026 16:55:00 +0000",
           "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pttq85.mp3"
-        },
-        {
-          "title": "UN peacekeepers killed by Israeli artillery in Syria",
-          "link": "https://www.bbc.co.uk/programmes/p0ptp7xg",
-          "date": "Thu, 17 Dec 2026 05:50:00 +0000",
-          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0ptp79h.mp3"
-        },
-        {
-          "title": "Hopes fade for Indian miners missing after blast",
-          "link": "https://www.bbc.co.uk/programmes/p0ptlgym",
-          "date": "Wed, 16 Dec 2026 16:11:00 +0000",
-          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0ptlfdc.mp3"
         }
       ],
-      "fetched_at": "2026-12-20T05:34:29.084626+00:00"
+      "fetched_at": "2026-12-21T06:11:59.302011+00:00"
     },
     {
       "id": "cnn10",
@@ -167,7 +167,7 @@
           "audio": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/swap.fm/track/2nzGkisFXQswLYT5s325/traffic.megaphone.fm/WMHY4816607168.mp3"
         }
       ],
-      "fetched_at": "2026-12-20T05:34:29.084626+00:00"
+      "fetched_at": "2026-12-21T06:11:59.302011+00:00"
     }
   ]
 }
