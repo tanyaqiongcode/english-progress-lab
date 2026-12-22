@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21T06:11:59.302011+00:00",
+  "updated": "2026-12-22T06:59:36.186484+00:00",
   "feeds": [
     {
       "id": "bbc-6me",
@@ -55,13 +55,25 @@
           "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pk7c8b.mp3"
         }
       ],
-      "fetched_at": "2026-12-21T06:11:59.302011+00:00"
+      "fetched_at": "2026-12-22T06:59:36.186484+00:00"
     },
     {
       "id": "bbc-globalnews",
       "name": "BBC Global News Podcast",
       "url": "https://downloads.bbc.co.uk/podcasts/worldservice/globalnews/rss.xml",
       "items": [
+        {
+          "title": "Interim head chosen to lead United Nations",
+          "link": "https://www.bbc.co.uk/programmes/p0pvjqzw",
+          "date": "Tue, 22 Dec 2026 05:40:00 +0000",
+          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pvjqpd.mp3"
+        },
+        {
+          "title": "European team join investigation of Serbia weapons blast",
+          "link": "https://www.bbc.co.uk/programmes/p0pvgb5v",
+          "date": "Mon, 21 Dec 2026 16:51:00 +0000",
+          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pvg7xb.mp3"
+        },
         {
           "title": "Lebanon's PM pleads for unity after Hezbollah rally",
           "link": "https://www.bbc.co.uk/programmes/p0pvbfqg",
@@ -97,21 +109,9 @@
           "link": "https://www.bbc.co.uk/programmes/p0pv15kl",
           "date": "Fri, 18 Dec 2026 16:32:00 +0000",
           "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pv13ml.mp3"
-        },
-        {
-          "title": "Intelligence failures not to blame for Bondi Beach shootings",
-          "link": "https://www.bbc.co.uk/programmes/p0ptxtrv",
-          "date": "Fri, 18 Dec 2026 06:10:00 +0000",
-          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0ptxqvn.mp3"
-        },
-        {
-          "title": "US Congress defies Trump veto on Epstein files",
-          "link": "https://www.bbc.co.uk/programmes/p0pttr5p",
-          "date": "Thu, 17 Dec 2026 16:55:00 +0000",
-          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pttq85.mp3"
         }
       ],
-      "fetched_at": "2026-12-21T06:11:59.302011+00:00"
+      "fetched_at": "2026-12-22T06:59:36.186484+00:00"
     },
     {
       "id": "cnn10",
@@ -167,7 +167,7 @@
           "audio": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/swap.fm/track/2nzGkisFXQswLYT5s325/traffic.megaphone.fm/WMHY4816607168.mp3"
         }
       ],
-      "fetched_at": "2026-12-21T06:11:59.302011+00:00"
+      "fetched_at": "2026-12-22T06:59:36.186484+00:00"
     }
   ]
 }
