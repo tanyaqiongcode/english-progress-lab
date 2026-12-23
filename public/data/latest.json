@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T06:59:36.186484+00:00",
+  "updated": "2026-12-23T06:28:35.644951+00:00",
   "feeds": [
     {
       "id": "bbc-6me",
@@ -55,13 +55,25 @@
           "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pk7c8b.mp3"
         }
       ],
-      "fetched_at": "2026-12-22T06:59:36.186484+00:00"
+      "fetched_at": "2026-12-23T06:28:35.644951+00:00"
     },
     {
       "id": "bbc-globalnews",
       "name": "BBC Global News Podcast",
       "url": "https://downloads.bbc.co.uk/podcasts/worldservice/globalnews/rss.xml",
       "items": [
+        {
+          "title": "Clint Eastwood dies aged 96",
+          "link": "https://www.bbc.co.uk/programmes/p0pvrdtr",
+          "date": "Wed, 23 Dec 2026 06:07:00 +0000",
+          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pvr2y5.mp3"
+        },
+        {
+          "title": "US Congress passes export controls on AI chips",
+          "link": "https://www.bbc.co.uk/programmes/p0pvphsm",
+          "date": "Tue, 22 Dec 2026 17:29:00 +0000",
+          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pvph43.mp3"
+        },
         {
           "title": "Interim head chosen to lead United Nations",
           "link": "https://www.bbc.co.uk/programmes/p0pvjqzw",
@@ -97,21 +109,9 @@
           "link": "https://www.bbc.co.uk/programmes/p0pv1dyr",
           "date": "Sat, 19 Dec 2026 12:00:00 +0000",
           "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pv1b2s.mp3"
-        },
-        {
-          "title": "Luigi Mangione sentenced to 35 years",
-          "link": "https://www.bbc.co.uk/programmes/p0pv3k5v",
-          "date": "Sat, 19 Dec 2026 03:52:00 +0000",
-          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pv3k43.mp3"
-        },
-        {
-          "title": "Japan to overhaul its defence and security",
-          "link": "https://www.bbc.co.uk/programmes/p0pv15kl",
-          "date": "Fri, 18 Dec 2026 16:32:00 +0000",
-          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pv13ml.mp3"
         }
       ],
-      "fetched_at": "2026-12-22T06:59:36.186484+00:00"
+      "fetched_at": "2026-12-23T06:28:35.644951+00:00"
     },
     {
       "id": "cnn10",
@@ -167,7 +167,7 @@
           "audio": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/swap.fm/track/2nzGkisFXQswLYT5s325/traffic.megaphone.fm/WMHY4816607168.mp3"
         }
       ],
-      "fetched_at": "2026-12-22T06:59:36.186484+00:00"
+      "fetched_at": "2026-12-23T06:28:35.644951+00:00"
     }
   ]
 }
