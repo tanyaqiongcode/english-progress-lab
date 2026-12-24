@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T06:28:35.644951+00:00",
+  "updated": "2026-12-24T06:39:03.364149+00:00",
   "feeds": [
     {
       "id": "bbc-6me",
@@ -55,13 +55,25 @@
           "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pk7c8b.mp3"
         }
       ],
-      "fetched_at": "2026-12-23T06:28:35.644951+00:00"
+      "fetched_at": "2026-12-24T06:39:03.364149+00:00"
     },
     {
       "id": "bbc-globalnews",
       "name": "BBC Global News Podcast",
       "url": "https://downloads.bbc.co.uk/podcasts/worldservice/globalnews/rss.xml",
       "items": [
+        {
+          "title": "Ukraine-Russia Christmas ceasefire begins",
+          "link": "https://www.bbc.co.uk/programmes/p0pvxkjz",
+          "date": "Thu, 24 Dec 2026 05:43:00 +0000",
+          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pvxjk0.mp3"
+        },
+        {
+          "title": "Hezbollah attempts to shut down Lebanon's capital",
+          "link": "https://www.bbc.co.uk/programmes/p0pvtzzg",
+          "date": "Wed, 23 Dec 2026 15:03:00 +0000",
+          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pvtwz5.mp3"
+        },
         {
           "title": "Clint Eastwood dies aged 96",
           "link": "https://www.bbc.co.uk/programmes/p0pvrdtr",
@@ -97,21 +109,9 @@
           "link": "https://www.bbc.co.uk/programmes/p0ptys9j",
           "date": "Sun, 20 Dec 2026 20:00:00 +0000",
           "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0ptyrtw.mp3"
-        },
-        {
-          "title": "Violent anti-government protests in Israel",
-          "link": "https://www.bbc.co.uk/programmes/p0pv76lx",
-          "date": "Sun, 20 Dec 2026 04:30:00 +0000",
-          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pv76jl.mp3"
-        },
-        {
-          "title": "The Happy Pod: The gingerbread man that ran away",
-          "link": "https://www.bbc.co.uk/programmes/p0pv1dyr",
-          "date": "Sat, 19 Dec 2026 12:00:00 +0000",
-          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pv1b2s.mp3"
         }
       ],
-      "fetched_at": "2026-12-23T06:28:35.644951+00:00"
+      "fetched_at": "2026-12-24T06:39:03.364149+00:00"
     },
     {
       "id": "cnn10",
@@ -167,7 +167,7 @@
           "audio": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/swap.fm/track/2nzGkisFXQswLYT5s325/traffic.megaphone.fm/WMHY4816607168.mp3"
         }
       ],
-      "fetched_at": "2026-12-23T06:28:35.644951+00:00"
+      "fetched_at": "2026-12-24T06:39:03.364149+00:00"
     }
   ]
 }
