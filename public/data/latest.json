@@ -1,11 +1,17 @@
 {
-  "updated": "2026-12-24T06:39:03.364149+00:00",
+  "updated": "2026-12-25T06:53:28.430989+00:00",
   "feeds": [
     {
       "id": "bbc-6me",
       "name": "BBC 6 Minute English",
       "url": "https://podcasts.files.bbci.co.uk/p02pc9tn.rss",
       "items": [
+        {
+          "title": "What makes a good gift?",
+          "link": "https://www.bbc.co.uk/programmes/p0pvfs6d",
+          "date": "Thu, 24 Dec 2026 11:00:00 +0000",
+          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pvfnw7.mp3"
+        },
         {
           "title": "How to enjoy winter",
           "link": "https://www.bbc.co.uk/programmes/p0ptq39n",
@@ -47,21 +53,27 @@
           "link": "https://www.bbc.co.uk/programmes/p0pldm3h",
           "date": "Thu, 05 Nov 2026 09:36:00 +0000",
           "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pldlfg.mp3"
-        },
-        {
-          "title": "Is aircon the answer to a heating world?",
-          "link": "https://www.bbc.co.uk/programmes/p0pk7d0p",
-          "date": "Thu, 29 Oct 2026 09:09:00 +0000",
-          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pk7c8b.mp3"
         }
       ],
-      "fetched_at": "2026-12-24T06:39:03.364149+00:00"
+      "fetched_at": "2026-12-25T06:53:28.430989+00:00"
     },
     {
       "id": "bbc-globalnews",
       "name": "BBC Global News Podcast",
       "url": "https://downloads.bbc.co.uk/podcasts/worldservice/globalnews/rss.xml",
       "items": [
+        {
+          "title": "Netherlands bans Meta smart glasses",
+          "link": "https://www.bbc.co.uk/programmes/p0pw246q",
+          "date": "Fri, 25 Dec 2026 05:42:00 +0000",
+          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pw23z7.mp3"
+        },
+        {
+          "title": "Ukraine and Russia accuse each other of ceasefire violations",
+          "link": "https://www.bbc.co.uk/programmes/p0pw06ky",
+          "date": "Thu, 24 Dec 2026 15:40:00 +0000",
+          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pw05dk.mp3"
+        },
         {
           "title": "Ukraine-Russia Christmas ceasefire begins",
           "link": "https://www.bbc.co.uk/programmes/p0pvxkjz",
@@ -97,21 +109,9 @@
           "link": "https://www.bbc.co.uk/programmes/p0pvgb5v",
           "date": "Mon, 21 Dec 2026 16:51:00 +0000",
           "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pvg7xb.mp3"
-        },
-        {
-          "title": "Lebanon's PM pleads for unity after Hezbollah rally",
-          "link": "https://www.bbc.co.uk/programmes/p0pvbfqg",
-          "date": "Mon, 21 Dec 2026 05:22:00 +0000",
-          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pvbfpr.mp3"
-        },
-        {
-          "title": "The Global Story: Why the US is betting on a controversial cancer test",
-          "link": "https://www.bbc.co.uk/programmes/p0ptys9j",
-          "date": "Sun, 20 Dec 2026 20:00:00 +0000",
-          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0ptyrtw.mp3"
         }
       ],
-      "fetched_at": "2026-12-24T06:39:03.364149+00:00"
+      "fetched_at": "2026-12-25T06:53:28.430989+00:00"
     },
     {
       "id": "cnn10",
@@ -167,7 +167,7 @@
           "audio": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/swap.fm/track/2nzGkisFXQswLYT5s325/traffic.megaphone.fm/WMHY4816607168.mp3"
         }
       ],
-      "fetched_at": "2026-12-24T06:39:03.364149+00:00"
+      "fetched_at": "2026-12-25T06:53:28.430989+00:00"
     }
   ]
 }
