@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T06:53:28.430989+00:00",
+  "updated": "2026-12-26T06:33:15.192665+00:00",
   "feeds": [
     {
       "id": "bbc-6me",
@@ -55,13 +55,25 @@
           "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pldlfg.mp3"
         }
       ],
-      "fetched_at": "2026-12-25T06:53:28.430989+00:00"
+      "fetched_at": "2026-12-26T06:33:15.192665+00:00"
     },
     {
       "id": "bbc-globalnews",
       "name": "BBC Global News Podcast",
       "url": "https://downloads.bbc.co.uk/podcasts/worldservice/globalnews/rss.xml",
       "items": [
+        {
+          "title": "Explosions in Kyiv as ceasefire ends",
+          "link": "https://www.bbc.co.uk/programmes/p0pw4rbc",
+          "date": "Sat, 26 Dec 2026 04:27:00 +0000",
+          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pw4r8c.mp3"
+        },
+        {
+          "title": "The Happy Pod: The best stories of 2026",
+          "link": "https://www.bbc.co.uk/programmes/p0pvm25h",
+          "date": "Fri, 25 Dec 2026 18:00:00 +0000",
+          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pvlz7b.mp3"
+        },
         {
           "title": "Netherlands bans Meta smart glasses",
           "link": "https://www.bbc.co.uk/programmes/p0pw246q",
@@ -97,21 +109,9 @@
           "link": "https://www.bbc.co.uk/programmes/p0pvphsm",
           "date": "Tue, 22 Dec 2026 17:29:00 +0000",
           "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pvph43.mp3"
-        },
-        {
-          "title": "Interim head chosen to lead United Nations",
-          "link": "https://www.bbc.co.uk/programmes/p0pvjqzw",
-          "date": "Tue, 22 Dec 2026 05:40:00 +0000",
-          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pvjqpd.mp3"
-        },
-        {
-          "title": "European team join investigation of Serbia weapons blast",
-          "link": "https://www.bbc.co.uk/programmes/p0pvgb5v",
-          "date": "Mon, 21 Dec 2026 16:51:00 +0000",
-          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pvg7xb.mp3"
         }
       ],
-      "fetched_at": "2026-12-25T06:53:28.430989+00:00"
+      "fetched_at": "2026-12-26T06:33:15.192665+00:00"
     },
     {
       "id": "cnn10",
@@ -167,7 +167,7 @@
           "audio": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/swap.fm/track/2nzGkisFXQswLYT5s325/traffic.megaphone.fm/WMHY4816607168.mp3"
         }
       ],
-      "fetched_at": "2026-12-25T06:53:28.430989+00:00"
+      "fetched_at": "2026-12-26T06:33:15.192665+00:00"
     }
   ]
 }
