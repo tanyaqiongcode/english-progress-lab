@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T06:26:06.262466+00:00",
+  "updated": "2026-12-28T07:19:18.106586+00:00",
   "feeds": [
     {
       "id": "bbc-6me",
@@ -55,13 +55,31 @@
           "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pldlfg.mp3"
         }
       ],
-      "fetched_at": "2026-12-27T06:26:06.262466+00:00"
+      "fetched_at": "2026-12-28T07:19:18.106586+00:00"
     },
     {
       "id": "bbc-globalnews",
       "name": "BBC Global News Podcast",
       "url": "https://downloads.bbc.co.uk/podcasts/worldservice/globalnews/rss.xml",
       "items": [
+        {
+          "title": "Trump won't sign, or veto, China AI chip bill",
+          "link": "https://www.bbc.co.uk/programmes/p0pwc9wf",
+          "date": "Mon, 28 Dec 2026 05:27:00 +0000",
+          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pwc9hc.mp3"
+        },
+        {
+          "title": "The Global Story: The politics of time",
+          "link": "https://www.bbc.co.uk/programmes/p0pvysvl",
+          "date": "Sun, 27 Dec 2026 20:00:00 +0000",
+          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pvysfh.mp3"
+        },
+        {
+          "title": "Cuban president vows not to surrender to US aggression",
+          "link": "https://www.bbc.co.uk/programmes/p0pw8f8y",
+          "date": "Sun, 27 Dec 2026 04:56:00 +0000",
+          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pw8f4p.mp3"
+        },
         {
           "title": "Explosions in Kyiv as ceasefire ends",
           "link": "https://www.bbc.co.uk/programmes/p0pw4rbc",
@@ -91,27 +109,9 @@
           "link": "https://www.bbc.co.uk/programmes/p0pvxkjz",
           "date": "Thu, 24 Dec 2026 05:43:00 +0000",
           "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pvxjk0.mp3"
-        },
-        {
-          "title": "Hezbollah attempts to shut down Lebanon's capital",
-          "link": "https://www.bbc.co.uk/programmes/p0pvtzzg",
-          "date": "Wed, 23 Dec 2026 15:03:00 +0000",
-          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pvtwz5.mp3"
-        },
-        {
-          "title": "Clint Eastwood dies aged 96",
-          "link": "https://www.bbc.co.uk/programmes/p0pvrdtr",
-          "date": "Wed, 23 Dec 2026 06:07:00 +0000",
-          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pvr2y5.mp3"
-        },
-        {
-          "title": "US Congress passes export controls on AI chips",
-          "link": "https://www.bbc.co.uk/programmes/p0pvphsm",
-          "date": "Tue, 22 Dec 2026 17:29:00 +0000",
-          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pvph43.mp3"
         }
       ],
-      "fetched_at": "2026-12-26T06:33:15.192665+00:00"
+      "fetched_at": "2026-12-28T07:19:18.106586+00:00"
     },
     {
       "id": "cnn10",
@@ -167,7 +167,7 @@
           "audio": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/swap.fm/track/2nzGkisFXQswLYT5s325/traffic.megaphone.fm/WMHY4816607168.mp3"
         }
       ],
-      "fetched_at": "2026-12-27T06:26:06.262466+00:00"
+      "fetched_at": "2026-12-28T07:19:18.106586+00:00"
     }
   ]
 }
