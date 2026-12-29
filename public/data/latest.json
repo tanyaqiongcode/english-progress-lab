@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T07:19:18.106586+00:00",
+  "updated": "2026-12-29T07:37:37.548996+00:00",
   "feeds": [
     {
       "id": "bbc-6me",
@@ -55,13 +55,25 @@
           "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pldlfg.mp3"
         }
       ],
-      "fetched_at": "2026-12-28T07:19:18.106586+00:00"
+      "fetched_at": "2026-12-29T07:37:37.548996+00:00"
     },
     {
       "id": "bbc-globalnews",
       "name": "BBC Global News Podcast",
       "url": "https://downloads.bbc.co.uk/podcasts/worldservice/globalnews/rss.xml",
       "items": [
+        {
+          "title": "What's next after US strikes on Cuba?",
+          "link": "https://www.bbc.co.uk/programmes/p0pwh07v",
+          "date": "Tue, 29 Dec 2026 05:53:00 +0000",
+          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pwgy6m.mp3"
+        },
+        {
+          "title": "US attack on Cuba",
+          "link": "https://www.bbc.co.uk/programmes/p0pwf3sx",
+          "date": "Mon, 28 Dec 2026 13:26:00 +0000",
+          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pwf3f3.mp3"
+        },
         {
           "title": "Trump won't sign, or veto, China AI chip bill",
           "link": "https://www.bbc.co.uk/programmes/p0pwc9wf",
@@ -97,21 +109,9 @@
           "link": "https://www.bbc.co.uk/programmes/p0pw246q",
           "date": "Fri, 25 Dec 2026 05:42:00 +0000",
           "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pw23z7.mp3"
-        },
-        {
-          "title": "Ukraine and Russia accuse each other of ceasefire violations",
-          "link": "https://www.bbc.co.uk/programmes/p0pw06ky",
-          "date": "Thu, 24 Dec 2026 15:40:00 +0000",
-          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pw05dk.mp3"
-        },
-        {
-          "title": "Ukraine-Russia Christmas ceasefire begins",
-          "link": "https://www.bbc.co.uk/programmes/p0pvxkjz",
-          "date": "Thu, 24 Dec 2026 05:43:00 +0000",
-          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pvxjk0.mp3"
         }
       ],
-      "fetched_at": "2026-12-28T07:19:18.106586+00:00"
+      "fetched_at": "2026-12-29T07:37:37.548996+00:00"
     },
     {
       "id": "cnn10",
@@ -167,7 +167,7 @@
           "audio": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/swap.fm/track/2nzGkisFXQswLYT5s325/traffic.megaphone.fm/WMHY4816607168.mp3"
         }
       ],
-      "fetched_at": "2026-12-28T07:19:18.106586+00:00"
+      "fetched_at": "2026-12-29T07:37:37.548996+00:00"
     }
   ]
 }
