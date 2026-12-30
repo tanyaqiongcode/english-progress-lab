@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T07:37:37.548996+00:00",
+  "updated": "2026-12-30T07:09:13.624549+00:00",
   "feeds": [
     {
       "id": "bbc-6me",
@@ -55,13 +55,25 @@
           "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pldlfg.mp3"
         }
       ],
-      "fetched_at": "2026-12-29T07:37:37.548996+00:00"
+      "fetched_at": "2026-12-30T07:09:13.624549+00:00"
     },
     {
       "id": "bbc-globalnews",
       "name": "BBC Global News Podcast",
       "url": "https://downloads.bbc.co.uk/podcasts/worldservice/globalnews/rss.xml",
       "items": [
+        {
+          "title": "US isolated at emergency UN meeting on Cuba",
+          "link": "https://www.bbc.co.uk/programmes/p0pwlkyn",
+          "date": "Wed, 30 Dec 2026 05:15:00 +0000",
+          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pwlksh.mp3"
+        },
+        {
+          "title": "International pressure on US rises after Cuba attack",
+          "link": "https://www.bbc.co.uk/programmes/p0pwjz40",
+          "date": "Tue, 29 Dec 2026 15:30:00 +0000",
+          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pwjyk0.mp3"
+        },
         {
           "title": "What's next after US strikes on Cuba?",
           "link": "https://www.bbc.co.uk/programmes/p0pwh07v",
@@ -97,21 +109,9 @@
           "link": "https://www.bbc.co.uk/programmes/p0pw4rbc",
           "date": "Sat, 26 Dec 2026 04:27:00 +0000",
           "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pw4r8c.mp3"
-        },
-        {
-          "title": "The Happy Pod: The best stories of 2026",
-          "link": "https://www.bbc.co.uk/programmes/p0pvm25h",
-          "date": "Fri, 25 Dec 2026 18:00:00 +0000",
-          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pvlz7b.mp3"
-        },
-        {
-          "title": "Netherlands bans Meta smart glasses",
-          "link": "https://www.bbc.co.uk/programmes/p0pw246q",
-          "date": "Fri, 25 Dec 2026 05:42:00 +0000",
-          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pw23z7.mp3"
         }
       ],
-      "fetched_at": "2026-12-29T07:37:37.548996+00:00"
+      "fetched_at": "2026-12-30T07:09:13.624549+00:00"
     },
     {
       "id": "cnn10",
@@ -167,7 +167,7 @@
           "audio": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/swap.fm/track/2nzGkisFXQswLYT5s325/traffic.megaphone.fm/WMHY4816607168.mp3"
         }
       ],
-      "fetched_at": "2026-12-29T07:37:37.548996+00:00"
+      "fetched_at": "2026-12-30T07:09:13.624549+00:00"
     }
   ]
 }
