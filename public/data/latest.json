@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T07:09:13.624549+00:00",
+  "updated": "2026-12-31T07:12:31.243175+00:00",
   "feeds": [
     {
       "id": "bbc-6me",
@@ -55,13 +55,25 @@
           "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pldlfg.mp3"
         }
       ],
-      "fetched_at": "2026-12-30T07:09:13.624549+00:00"
+      "fetched_at": "2026-12-31T07:12:31.243175+00:00"
     },
     {
       "id": "bbc-globalnews",
       "name": "BBC Global News Podcast",
       "url": "https://downloads.bbc.co.uk/podcasts/worldservice/globalnews/rss.xml",
       "items": [
+        {
+          "title": "Second Ukraine Russia ceasefire underway",
+          "link": "https://www.bbc.co.uk/programmes/p0pwqx28",
+          "date": "Thu, 31 Dec 2026 05:22:00 +0000",
+          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pwqwz1.mp3"
+        },
+        {
+          "title": "Russia bombards Ukraine before New Year ceasefire",
+          "link": "https://www.bbc.co.uk/programmes/p0pwp4hx",
+          "date": "Wed, 30 Dec 2026 15:35:00 +0000",
+          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pwp438.mp3"
+        },
         {
           "title": "US isolated at emergency UN meeting on Cuba",
           "link": "https://www.bbc.co.uk/programmes/p0pwlkyn",
@@ -97,21 +109,9 @@
           "link": "https://www.bbc.co.uk/programmes/p0pvysvl",
           "date": "Sun, 27 Dec 2026 20:00:00 +0000",
           "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pvysfh.mp3"
-        },
-        {
-          "title": "Cuban president vows not to surrender to US aggression",
-          "link": "https://www.bbc.co.uk/programmes/p0pw8f8y",
-          "date": "Sun, 27 Dec 2026 04:56:00 +0000",
-          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pw8f4p.mp3"
-        },
-        {
-          "title": "Explosions in Kyiv as ceasefire ends",
-          "link": "https://www.bbc.co.uk/programmes/p0pw4rbc",
-          "date": "Sat, 26 Dec 2026 04:27:00 +0000",
-          "audio": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pw4r8c.mp3"
         }
       ],
-      "fetched_at": "2026-12-30T07:09:13.624549+00:00"
+      "fetched_at": "2026-12-31T07:12:31.243175+00:00"
     },
     {
       "id": "cnn10",
@@ -167,7 +167,7 @@
           "audio": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/swap.fm/track/2nzGkisFXQswLYT5s325/traffic.megaphone.fm/WMHY4816607168.mp3"
         }
       ],
-      "fetched_at": "2026-12-30T07:09:13.624549+00:00"
+      "fetched_at": "2026-12-31T07:12:31.243175+00:00"
     }
   ]
 }
